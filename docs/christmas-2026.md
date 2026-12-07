@@ -1,0 +1,21 @@
+# Christmas World 2026 — master cross-thread checkpoint
+
+## Delivered
+- Shared seasonal config: hub/christmas/season.js, default auto December 1 to January 6 inclusive (London calendar). Set config.mode=off to globally disable on reload; local modes auto/on/off supported. No media deletion on revert.
+- Original SVG art, scoped TV styling, subtle snow and Christmas countdown (home only, no overlay during playback), reversible Christmas World tile in existing rail, D-pad/back navigation and sections for plans, cinema, booth, memories, faith and device settings.
+- Mobile Christmas portal at /hub/christmas/ with proposed activities, local draft dates, tentative ICS export, suggested films, local-only gallery preview and links to Family Booth and Family TV.
+- Family Booth remains the existing app; no new media catalogue. Schedule entries are proposals, not confirmed family commitments. Suggested films do not assert streaming availability.
+- TV Christmas World is reachable through regular rail when active, and settings support regular mode. Restore a TV local override using /hub/?christmas=auto (or on), reload. Global switch lives in season.js.
+- Public/static files contain only generic ideas and placeholders; no personal photos, calendar records or private assets. No new DB writes.
+
+## Cross-thread contract
+Schedule: existing schedule/calendar remains authoritative. The portal is a draft/ICS handoff, not a second shared calendar. Next: identify the actual schedule provider and display approved events; do not publish dates without confirmation.
+TV: keep existing Watch, worlds, spotlight, D-pad and release mechanism. Christmas skin is additive. Add dedicated Photo Booth playback and Christmas media collection only once household-authenticated catalogue and signed media delivery are verified. No private data through anon Watch.
+Gallery: canonical content_items + existing Family Media architecture. Reserve Christmas 2026, Chessington adventure and Photo Booth grouping; do not duplicate assets or create public buckets. Current gallery preview is device-local, not a saved collection.
+Studio: Family Booth initial 4 templates; versioned reusable assets and audio library remain future. Use approved finished derivatives only. Elsie/Emma worlds and Academy retain their normal identity; festive activity proposals can be routed from the portal without altering existing worlds.
+Control: shared Christmas portal is linked in central control; device setting only, no authenticated household-wide remote setting yet.
+Faith: suggested family reading, gratitude, kindness and carols.
+Privacy: live display is currently display-only/anonymous (surface init bypasses pairing). Do not publish new family images/video to it until household identity, storage RLS, signed delivery and negative auth tests pass. See docs/family-booth-christmas.md and family-media-google-photos.md.
+
+## Acceptance and rollback
+Static syntax checks and matching stamped module content. Physical TV check: boot, existing home/Watch, D-pad enter Christmas, all six sections and Back, animation performance, switch off then restore via URL; verify no playback interruptions. Phone: check portrait layout, planner dates and ICS, local preview, booth link. Actual deployment and device tests pending. Roll back globally with config.mode=off plus a new stamped release, or revert commit; existing media untouched. Calendar sync, private gallery/TV publishing and full template library are not delivered.

@@ -1,0 +1,26 @@
+/* Christmas is entirely opt-in via data-fos-christmas. Nothing overlays active video. */
+html[data-fos-christmas="on"] #view-home .home-hero-gradient{background:linear-gradient(90deg,#081c15d9,transparent 78%),linear-gradient(0deg,#071912 4%,#071912ca 23%,transparent 68%)}
+html[data-fos-christmas="on"] #view-home .rail-card.focused{border-color:#f5db9b;box-shadow:0 0 28px #e4ba6466,0 12px 35px #0009}
+html[data-fos-christmas="on"] #view-home .rail-card[data-dest="christmas"]{border-color:#d9bf85}
+html[data-fos-christmas="on"] .watch-shelves{background:linear-gradient(180deg,#193c3022,transparent)}
+html[data-fos-christmas="on"] .watch-kicker,html[data-fos-christmas="on"] .hero-context{color:#f1d29a}
+#fos-xmas-ambient{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+html[data-fos-christmas="on"] #view-home #fos-xmas-ambient{display:block}
+#fos-xmas-ambient i{position:absolute;top:-4%;color:#fff5d2;opacity:.55;animation:fosSnow linear infinite;font-style:normal}
+@keyframes fosSnow{to{transform:translate(3vw,105vh);opacity:.12}}
+#fos-xmas-count{position:absolute;right:3.6vw;bottom:33vh;color:#f6dfac;font:600 clamp(13px,1.2vw,25px) Georgia,serif;letter-spacing:.04em;text-shadow:0 2px 9px #000;z-index:5;display:none;pointer-events:none}
+html[data-fos-christmas="on"] #view-home #fos-xmas-count{display:block}
+#view-christmas{position:fixed;inset:0;z-index:500;background:#0c231b url('/hub/christmas/art.svg') center/cover;overflow:hidden;color:#fff0d8;padding:5vh 5vw;display:none}
+#view-christmas:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#071b13f2,#0b2418bb 72%,#07191288);pointer-events:none}
+#view-christmas>*{position:relative}
+.xm-kicker{color:#eacb8c;letter-spacing:.2em;text-transform:uppercase;font-size:1.05vw;font-weight:700}
+.xm-title{font:normal 4vw Georgia,serif;margin:1vh 0}
+.xm-sub{font-size:1.25vw;color:#d9d8c4;max-width:75vw;line-height:1.45}
+.xm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw;margin-top:4vh}
+.xm-card{min-height:17vh;padding:1.6vw;text-align:left;background:#214639e8;color:#fff0d8;border:2px solid #d5b47b44;border-radius:1.2vw;font:inherit;cursor:pointer}
+.xm-card strong{display:block;font-size:1.5vw;margin:1vh 0}.xm-card span{font-size:1vw;color:#dddcca}.xm-card b{font-size:1.6vw;color:#edcc89}
+.xm-card.xm-focused{border-color:#f7e1ac;box-shadow:0 0 2vw #f4cd7766;background:#355747}
+.xm-detail{margin-top:3vh;max-width:85vw;display:grid;grid-template-columns:repeat(2,1fr);gap:1.2vh 1vw}
+.xm-detail div{padding:1.3vh 1.2vw;background:#19392fee;border:1px solid #d5b47b38;border-radius:1vw;font-size:1.2vw;line-height:1.45}.xm-detail b{display:block;color:#f2d899;font-size:1.45vw}
+.xm-hint{position:absolute!important;bottom:4vh;left:5vw;color:#d5c9a5;font-size:1vw}
+@media(prefers-reduced-motion:reduce){#fos-xmas-ambient i{animation:none;display:none}}
