@@ -262,3 +262,6 @@ photo is recognised as a duplicate; the final experience never depends on a Goog
 - List/retrieve media items: https://developers.google.com/photos/picker/guides/media-items
 - API limits/quotas: https://developers.google.com/photos/overview/api-limits-quotas
 - OAuth testing-mode / refresh token expiry: https://developers.google.com/identity/protocols/oauth2 (and Google Cloud "Manage App Audience": https://support.google.com/cloud/answer/15549945)
+
+## 7 December 2026 live state correction
+The family-media bucket is currently public, with public SELECT/INSERT/DELETE policies, and content_items has a public ALL policy. The earlier private verification was a historical checkpoint and no longer reflects live state. The owner has authorised a limited temporary Christmas exception; see [exception](christmas-media-exception.md). Security architecture remediation is a January 2027 priority.

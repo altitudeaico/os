@@ -24,3 +24,6 @@ The existing docs describe anon read/write on some tables and nine legacy public
 
 ## Rollout
 Ship isolated local preview first. Device camera/codec tests and household publishing are not verified by static syntax checks. TV and Gallery integration, template asset pipeline, soundtrack selection and persistent sessions are subsequent implementation stages, not represented as working features.
+
+## 7 December owner decision — temporary exception
+See [Christmas media exception](christmas-media-exception.md). The existing bucket is public in the live database; the earlier private-state finding is historical. The exception permits explicitly confirmed non-sensitive finished media only. No automatic upload, no permission widening. Full security gates remain for sensitive content. January 2027 is the remediation priority.

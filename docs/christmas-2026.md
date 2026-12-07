@@ -10,12 +10,12 @@
 
 ## Cross-thread contract
 Schedule: existing schedule/calendar remains authoritative. The portal is a draft/ICS handoff, not a second shared calendar. Next: identify the actual schedule provider and display approved events; do not publish dates without confirmation.
-TV: keep existing Watch, worlds, spotlight, D-pad and release mechanism. Christmas skin is additive. Add dedicated Photo Booth playback and Christmas media collection only once household-authenticated catalogue and signed media delivery are verified. No private data through anon Watch.
+TV: keep existing Watch, worlds, spotlight, D-pad and release mechanism. Christmas skin is additive. Temporary Christmas exception authorised 7 Dec; explicitly reviewed non-sensitive finished media may use existing public pathway. See [exception and January security backlog](christmas-media-exception.md). No sensitive media through anon Watch. Dedicated TV playback still requires implementation.
 Gallery: canonical content_items + existing Family Media architecture. Reserve Christmas 2026, Chessington adventure and Photo Booth grouping; do not duplicate assets or create public buckets. Current gallery preview is device-local, not a saved collection.
 Studio: Family Booth initial 4 templates; versioned reusable assets and audio library remain future. Use approved finished derivatives only. Elsie/Emma worlds and Academy retain their normal identity; festive activity proposals can be routed from the portal without altering existing worlds.
 Control: shared Christmas portal is linked in central control; device setting only, no authenticated household-wide remote setting yet.
 Faith: suggested family reading, gratitude, kindness and carols.
-Privacy: live display is currently display-only/anonymous (surface init bypasses pairing). Do not publish new family images/video to it until household identity, storage RLS, signed delivery and negative auth tests pass. See docs/family-booth-christmas.md and family-media-google-photos.md.
+Privacy: live display is currently display-only/anonymous (surface init bypasses pairing). Temporary owner-authorised exception is limited to reviewed finished media suitable for public access; full household-only architecture remains a January 2027 priority. See docs/family-booth-christmas.md and family-media-google-photos.md.
 
 ## Acceptance and rollback
 Static syntax checks and matching stamped module content. Physical TV check: boot, existing home/Watch, D-pad enter Christmas, all six sections and Back, animation performance, switch off then restore via URL; verify no playback interruptions. Phone: check portrait layout, planner dates and ICS, local preview, booth link. Actual deployment and device tests pending. Roll back globally with config.mode=off plus a new stamped release, or revert commit; existing media untouched. Calendar sync, private gallery/TV publishing and full template library are not delivered.
