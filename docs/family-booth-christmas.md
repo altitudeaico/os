@@ -27,3 +27,6 @@ Ship isolated local preview first. Device camera/codec tests and household publi
 
 ## 7 December owner decision — temporary exception
 See [Christmas media exception](christmas-media-exception.md). The existing bucket is public in the live database; the earlier private-state finding is historical. The exception permits explicitly confirmed non-sensitive finished media only. No automatic upload, no permission widening. Full security gates remain for sensitive content. January 2027 is the remediation priority.
+
+## 7 December continuation
+Approved exception outputs now have a direct local handoff to the review page. The Christmas Gallery and TV Photo Booth browse the same canonical content_items; TV supports photos, videos and Play All. Existing Watch video shelves and Christmas Gallery shortcut are connected. No upload until adult confirmation. Device testing remains outstanding.
