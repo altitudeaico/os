@@ -20,5 +20,6 @@ function active(d,m){var day=londonDay(d||new Date());m=m||mode();return c.mode!
 function days(d){return Math.round((Date.parse(c.christmas)-Date.parse(londonDay(d||new Date())))/86400000);}
 function countdown(){var n=days();return n>0?n+' days until Christmas':n===0?'Merry Christmas!':'Christmas memories';}
 function setMode(m){try{if(m==='auto')localStorage.removeItem('fos-christmas-mode');else if(m==='on'||m==='off')localStorage.setItem('fos-christmas-mode',m);}catch(e){}}
+try{var q=new URLSearchParams(location.search).get('christmas');if(q==='on'||q==='off'||q==='auto'){setMode(q);var url=new URL(location.href);url.searchParams.delete('christmas');history.replaceState(null,'',url.toString());}}catch(e){}
 g.FOSChristmas={config:c,active:active,mode:mode,setMode:setMode,days:days,countdown:countdown,londonDay:londonDay};
 })(window);

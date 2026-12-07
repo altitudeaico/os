@@ -23,4 +23,6 @@ g.fosChristmasRail=rail;g.fosChristmasOpen=function(){if(!view){view=node('secti
 g.fosChristmasKey=function(key,code){var back=key==='Escape'||key==='GoBack'||key==='Backspace'||code===4||code===27||code===461;if(back){if(current){index=0;home();}else{view.style.display='none';g.onWatchExit();}return true;}if(!buttons.length)return true;var d=0;if(key==='ArrowRight'||code===39)d=1;if(key==='ArrowLeft'||code===37)d=-1;if(key==='ArrowUp'||code===38)d=current?-1:-3;if(key==='ArrowDown'||code===40)d=current?1:3;if(d)focus(index+d);if(key==='Enter'||key==='OK'||code===13||code===23||code===66)buttons[index].click();return true;};
 g.fosChristmasCleanup=function(){if(view)view.style.display='none';current=null;buttons=[];};
 mount();
+// Refresh countdown and season boundaries without changing an active destination or playback.
+setInterval(function(){var previous=document.documentElement.getAttribute('data-fos-christmas');var next=X.active()?'on':'off';var count=document.getElementById('fos-xmas-count');if(count)count.textContent=X.countdown();if(previous!==next && typeof _inDestination!=='undefined' && !_inDestination && typeof HOME_CARDS!=='undefined'){var old=HOME_CARDS[_cardIdx]&&HOME_CARDS[_cardIdx].dest;renderRail(HOME_CARDS);var i=HOME_CARDS.findIndex(function(c){return c.dest===old;});if(i>=0)setCardFocus(i,false);}},60000);
 })(window);

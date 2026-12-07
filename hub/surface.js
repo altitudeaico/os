@@ -373,6 +373,7 @@ const WORLD_KEY_HANDLERS = [
   { viewId: 'view-elsie', handlerFn: 'elsieHandleKey' },
   { viewId: 'view-academy', handlerFn: 'acadHandleKey' },
   { viewId: 'view-watch', handlerFn: 'watchHandleKey' },
+  { viewId: 'view-christmas', handlerFn: 'fosChristmasKey' },
 ];
 
 // Hide every World view so a fresh destination always starts from a clean
@@ -381,12 +382,13 @@ const WORLD_KEY_HANDLERS = [
 // World to another (as a pushed navigate command does, bypassing Home)
 // leaves the previous World's screen visible underneath the new one.
 function closeAllWorlds() {
-  ['view-emma', 'view-elsie', 'view-academy', 'view-watch', 'view-destination'].forEach(function (id) {
+  ['view-emma', 'view-elsie', 'view-academy', 'view-watch', 'view-christmas', 'view-destination'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
   if (typeof emmaCleanup === 'function') { try { emmaCleanup(); } catch (e) {} }
   if (typeof elsieCleanup === 'function') { try { elsieCleanup(); } catch (e) {} }
+  if (typeof window.fosChristmasCleanup === 'function') { try { window.fosChristmasCleanup(); } catch (e) {} }
   if (typeof watchCleanup === 'function') { try { watchCleanup(); } catch (e) {} }
   // Hidden Worlds can still have a reel or film playing: silence them.
   document.querySelectorAll('#view-emma video, #view-elsie video, #view-academy video, #view-watch video').forEach(function (v) { try { v.pause(); } catch (e) {} });
@@ -491,6 +493,7 @@ function openDestinationNow(dest, label, opts) {
   if (dest === 'elsie') { openElsieWorld(opts); return; }
   if (dest === 'academy') { openAcademyWorld(opts); return; }
   if (dest === 'watch') { openWatch(opts); return; }
+  if (dest === 'christmas' && typeof window.fosChristmasOpen === 'function' && window.FOSChristmas.active()) { window.fosChristmasOpen(); return; }
   // Other destinations — placeholder for now
   showDestinationPlaceholder(label);
 }
@@ -739,6 +742,7 @@ function activateSpotlight() {
 }
 
 function renderRail(cards) {
+  if (typeof window.fosChristmasRail === 'function') window.fosChristmasRail(cards);
   const rail = document.getElementById('rail-cards');
   if (!rail) return;
   rail.innerHTML = '';
