@@ -23,7 +23,7 @@
 
 const WATCH_API = 'https://fypwabbhxnnwcpfjwrda.supabase.co/rest/v1';
 const WATCH_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5cHdhYmJoeG5ud2NwZmp3cmRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1NDg3ODUsImV4cCI6MjEwNDEyNDc4NX0.BwzgTd8_-lxENXnTu9ukxnHsgh3diguZbJPnzzC7XD4';
-const WATCH_SHELF_ORDER = ['Reels & edits', 'Home videos', 'Cheer'];
+const WATCH_SHELF_ORDER = ['Reels & edits', 'Home videos', 'Christmas Photo Booth', 'Christmas memories', 'Cheer'];
 const WATCH_REEL_SHELF = 'Reels & edits';
 const WATCH_IDLE_RESUME_MS = 45000; // left on the shelves this long, reels roll again
 const WATCH_OSD_MS = 3500;          // controls stay up this long after a key while playing
@@ -111,7 +111,7 @@ async function watchLoadCatalog() {
     var r = await fetch(WATCH_API + '/watch_catalog?select=*&order=dated_at.desc',
       { headers: { apikey: WATCH_KEY, Authorization: 'Bearer ' + WATCH_KEY } });
     var rows = await r.json();
-    return Array.isArray(rows) ? rows : [];
+    return Array.isArray(rows) ? rows.map(function(it){var base='https://fypwabbhxnnwcpfjwrda.supabase.co/storage/v1/object/public/family-media/christmas-2026/';var u=String(it.video_url||'');if(u.indexOf(base+'booth/')===0)it.shelf='Christmas Photo Booth';else if(u.indexOf(base)===0)it.shelf='Christmas memories';return it;}) : [];
   } catch (e) { return []; }
 }
 

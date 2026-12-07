@@ -19,3 +19,9 @@ Privacy: live display is currently display-only/anonymous (surface init bypasses
 
 ## Acceptance and rollback
 Static syntax checks and matching stamped module content. Physical TV check: boot, existing home/Watch, D-pad enter Christmas, all six sections and Back, animation performance, switch off then restore via URL; verify no playback interruptions. Phone: check portrait layout, planner dates and ICS, local preview, booth link. Actual deployment and device tests pending. Roll back globally with config.mode=off plus a new stamped release, or revert commit; existing media untouched. Calendar sync, private gallery/TV publishing and full template library are not delivered.
+
+## Christmas media collections continuation — 7 December
+- Shared read-only catalogue module filters canonical approved, explicitly reviewed exception media to the Christmas namespace. It validates stored path and URL, and reads existing public storage without expanding permissions.
+- Portal Gallery now loads and filters actual published media. TV Christmas Photo Booth and Christmas Memories now browse the same records and offer photo/video playback, mixed Play All, refresh and remote navigation. Watch groups Christmas videos into dedicated shelves while retaining the regular video catalogue. No originals uploaded by this release.
+- Existing schedule.html is a redirect to the root, not an operational shared schedule. Keep the portal's tentative ICS handoff until the authoritative calendar is identified; no unapproved events or public schedule exposure.
+- Live device testing remains outstanding. The exception is not household security; use only reviewed public-suitable files. January backlog remains unchanged.
