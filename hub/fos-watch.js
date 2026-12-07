@@ -131,8 +131,9 @@ function watchEsc(s) {
   });
 }
 
+function watchChristmasShortcut(){return window.FOSChristmas&&window.FOSChristmas.active()?'<div class="watch-shelf"><div class="watch-shelf-name">Christmas photos &amp; films</div><div class="watch-row"><div class="watch-card is-landscape" id="watch-xmas-link"><div class="watch-thumb" style="background-image:url(/hub/christmas/art.svg)"></div><div class="watch-card-t">Open Christmas Gallery</div></div></div></div>':'';}
 function watchBuildHTML() {
-  if (!watchState.items.length) {
+  if (!watchState.items.length && !watchChristmasShortcut()) {
     return '<div class="watch-head"><div class="watch-kicker">Family OS</div><div class="watch-title">Watch</div></div>' +
       '<div class="watch-empty">Nothing to watch yet.<br><span>Approved reels and family videos appear here automatically.</span></div>' +
       '<div class="watch-hint" id="watch-hint">Back  Return home</div>';
@@ -156,7 +157,7 @@ function watchBuildHTML() {
       '<div class="watch-row" data-shelf="' + si + '">' + cards + '</div></div>';
   }).join('');
   return '<div class="watch-head"><div class="watch-kicker">Family OS</div><div class="watch-title">Watch</div></div>' +
-    '<div class="watch-shelves" id="watch-shelves">' + shelvesHtml + '</div>' +
+    '<div class="watch-shelves" id="watch-shelves">' + shelvesHtml + watchChristmasShortcut() + '</div>' +
     '<div class="watch-player" id="watch-player"></div>' +
     '<div class="watch-hint" id="watch-hint">\u25c0\u25b6\u25b2\u25bc  Browse    OK  Play    Back  Home</div>';
 }
@@ -233,13 +234,14 @@ function watchFocusMain(focusId) {
   fm.reset();
   var cards = document.querySelectorAll('#view-watch .watch-card');
   cards.forEach(function (c) {
+    if(c.id==='watch-xmas-link'){fm.register('watch-xmas-link',c,function(){openDestination('christmas','Christmas',{section:'gallery'});});return;}
     var idx = parseInt(c.getAttribute('data-idx'), 10);
     // Play must start synchronously inside the key handler (TV WebView
     // autoplay rule, same fix as the Riri video): no await before play().
     fm.register('wcard-' + idx, c, function () { watchPlay(idx); });
   });
   if (!cards.length) return;
-  if (!(focusId && fm.focus(focusId))) fm.focus('wcard-' + cards[0].getAttribute('data-idx'));
+  if (!(focusId && fm.focus(focusId))) fm.focus(cards[0].id==='watch-xmas-link'?'watch-xmas-link':'wcard-' + cards[0].getAttribute('data-idx'));
 }
 
 /* ── Playlist order: reels loop among themselves; everything else runs

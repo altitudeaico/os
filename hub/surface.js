@@ -493,7 +493,7 @@ function openDestinationNow(dest, label, opts) {
   if (dest === 'elsie') { openElsieWorld(opts); return; }
   if (dest === 'academy') { openAcademyWorld(opts); return; }
   if (dest === 'watch') { openWatch(opts); return; }
-  if (dest === 'christmas' && typeof window.fosChristmasOpen === 'function' && window.FOSChristmas.active()) { window.fosChristmasOpen(); return; }
+  if (dest === 'christmas' && typeof window.fosChristmasOpen === 'function' && window.FOSChristmas.active()) { window.fosChristmasOpen(opts); return; }
   // Other destinations — placeholder for now
   showDestinationPlaceholder(label);
 }

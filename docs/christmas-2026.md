@@ -25,3 +25,5 @@ Static syntax checks and matching stamped module content. Physical TV check: boo
 - Portal Gallery now loads and filters actual published media. TV Christmas Photo Booth and Christmas Memories now browse the same records and offer photo/video playback, mixed Play All, refresh and remote navigation. Watch groups Christmas videos into dedicated shelves while retaining the regular video catalogue. No originals uploaded by this release.
 - Existing schedule.html is a redirect to the root, not an operational shared schedule. Keep the portal's tentative ICS handoff until the authoritative calendar is identified; no unapproved events or public schedule exposure.
 - Live device testing remains outstanding. The exception is not household security; use only reviewed public-suitable files. January backlog remains unchanged.
+
+- Booth review handoff opens a same-origin publishing tab and transfers the rendered Blob locally via postMessage, with source/origin checks. No upload occurs until adult confirmation. Manual file fallback remains. Watch includes a direct shortcut to the Christmas photo/film gallery during the season, in addition to video shelves.
