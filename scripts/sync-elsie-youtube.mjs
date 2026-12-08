@@ -17,7 +17,10 @@ export async function buildFeed(config,api,now=new Date()){
     if(!playlistOk(config.approvedPlaylistId))throw Error('Invalid approved playlist');
     const owner=await api('playlists',{part:'snippet,status',id:config.approvedPlaylistId});
     const p=owner.items?.[0];
-    if(!p||p.snippet?.channelId!==ch.id||p.status?.privacyStatus!=='public')throw Error('Approval playlist must be public and owned by the confirmed channel');
+    if(!p||p.id!==config.approvedPlaylistId||p.status?.privacyStatus!=='public')throw Error('Approval playlist must be the configured public playlist');
+    // An exact parent-confirmed playlist may belong to another family account.
+    // Its entries still must pass the original Elsie channel and public-video checks below.
+    if(p.snippet?.channelId!==ch.id&&(config.approvedPlaylistMode!=='parent-confirmed'||config.approvedPlaylistId!=='PLOx0xz1FWBjk'))throw Error('Approval playlist owner not authorised');
     let page,round=0;
     do{
       const r=await api('playlistItems',{part:'contentDetails',playlistId:config.approvedPlaylistId,maxResults:'50',...(page?{pageToken:page}:{})});
