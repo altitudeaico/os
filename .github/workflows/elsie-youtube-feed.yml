@@ -1,0 +1,42 @@
+name: Refresh The Elsie Edit feed
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['hub/entertainment/elsie-feed-config.json', '.github/workflows/elsie-youtube-feed.yml', 'scripts/sync-elsie-youtube.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: elsie-youtube-feed
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/test-elsie-youtube.mjs
+      - name: Refresh approved public videos
+        env:
+          YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
+        run: |
+          if [ -z "$YOUTUBE_DATA_API_KEY" ]; then
+            echo "YouTube API secret not configured; refresh disabled."
+            exit 1
+          fi
+          node scripts/sync-elsie-youtube.mjs
+      - name: Publish verified snapshot
+        run: |
+          git config user.name "family-os-feed[bot]"
+          git config user.email "family-os-feed[bot]@users.noreply.github.com"
+          git add hub/entertainment/elsie-feed.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh approved YouTube feed"
+          git push origin HEAD:main
