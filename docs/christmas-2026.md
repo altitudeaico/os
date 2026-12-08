@@ -60,3 +60,6 @@ Static syntax checks and matching stamped module content. Physical TV check: boo
 
 ## Calendar API diagnostic improvement
 - Browser connection reached HTTP 403 after token callback. Added allowlisted Google error-reason diagnostics (API disabled, insufficient scopes, quota, policy, forbidden), without rendering raw messages, identifiers, tokens or error metadata. Cache-busted script. Cause remains unconfirmed until user retries or checks actual API enablement. No changes to OAuth configuration, scopes, storage or TV permissions.
+
+## Permanent Calendar infrastructure
+- Live browser proof confirmed by owner screenshot: four events from two calendars, Family account verified; exact calendar identities not visible. Existing family membership schema has two active linked directors. Proposed private gateway uses narrowly scoped Google service account shared with exactly two calendars, validates Supabase user and director membership against configured household, returns minimal event fields without persistence or anonymous access. Calendar service secrets and explicit calendar sharing must be configured before live activation. TV pairing deferred until verified; no changes to public media or existing auth.
