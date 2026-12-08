@@ -1,0 +1,461 @@
+{
+  "id": "fos-christmas-creative-2026",
+  "version": "1.0.0",
+  "license": "Original Family OS assets; reusable in family productions. No third-party imagery or music.",
+  "designs": [
+    {
+      "id": "heritage",
+      "name": "Christmas Heritage",
+      "colours": [
+        "#14382d",
+        "#e4c78c",
+        "#f5efdc"
+      ],
+      "description": "Evergreen sprigs, engraved gold details and a restrained double border."
+    },
+    {
+      "id": "noel",
+      "name": "Noël Editorial",
+      "colours": [
+        "#6e2636",
+        "#c9a374",
+        "#f4e5ce"
+      ],
+      "description": "Cranberry ribbon, delicate stars and an editorial gold edge."
+    },
+    {
+      "id": "winter",
+      "name": "Winter Light",
+      "colours": [
+        "#253e63",
+        "#d0e1ed",
+        "#f9f7ed"
+      ],
+      "description": "Icy botanical geometry and fine silver snowflakes."
+    }
+  ],
+  "dimensions": {
+    "wide": [
+      1280,
+      720
+    ],
+    "portrait": [
+      1080,
+      1920
+    ],
+    "square": [
+      1080,
+      1080
+    ]
+  },
+  "assets": [
+    {
+      "id": "heritage-wide",
+      "type": "frame",
+      "name": "Christmas Heritage",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "frames/heritage-wide.svg",
+      "description": "Evergreen sprigs, engraved gold details and a restrained double border.",
+      "transparent": true
+    },
+    {
+      "id": "heritage-portrait",
+      "type": "frame",
+      "name": "Christmas Heritage",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "frames/heritage-portrait.svg",
+      "description": "Evergreen sprigs, engraved gold details and a restrained double border.",
+      "transparent": true
+    },
+    {
+      "id": "heritage-square",
+      "type": "frame",
+      "name": "Christmas Heritage",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "frames/heritage-square.svg",
+      "description": "Evergreen sprigs, engraved gold details and a restrained double border.",
+      "transparent": true
+    },
+    {
+      "id": "noel-wide",
+      "type": "frame",
+      "name": "Noël Editorial",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "frames/noel-wide.svg",
+      "description": "Cranberry ribbon, delicate stars and an editorial gold edge.",
+      "transparent": true
+    },
+    {
+      "id": "noel-portrait",
+      "type": "frame",
+      "name": "Noël Editorial",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "frames/noel-portrait.svg",
+      "description": "Cranberry ribbon, delicate stars and an editorial gold edge.",
+      "transparent": true
+    },
+    {
+      "id": "noel-square",
+      "type": "frame",
+      "name": "Noël Editorial",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "frames/noel-square.svg",
+      "description": "Cranberry ribbon, delicate stars and an editorial gold edge.",
+      "transparent": true
+    },
+    {
+      "id": "winter-wide",
+      "type": "frame",
+      "name": "Winter Light",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "frames/winter-wide.svg",
+      "description": "Icy botanical geometry and fine silver snowflakes.",
+      "transparent": true
+    },
+    {
+      "id": "winter-portrait",
+      "type": "frame",
+      "name": "Winter Light",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "frames/winter-portrait.svg",
+      "description": "Icy botanical geometry and fine silver snowflakes.",
+      "transparent": true
+    },
+    {
+      "id": "winter-square",
+      "type": "frame",
+      "name": "Winter Light",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "frames/winter-square.svg",
+      "description": "Icy botanical geometry and fine silver snowflakes.",
+      "transparent": true
+    },
+    {
+      "id": "sprig",
+      "type": "sticker",
+      "name": "Evergreen sprig",
+      "width": 256,
+      "height": 256,
+      "path": "stickers/sprig.svg",
+      "transparent": true
+    },
+    {
+      "id": "star",
+      "type": "sticker",
+      "name": "Golden star",
+      "width": 256,
+      "height": 256,
+      "path": "stickers/star.svg",
+      "transparent": true
+    },
+    {
+      "id": "snowflake",
+      "type": "sticker",
+      "name": "Silver snowflake",
+      "width": 256,
+      "height": 256,
+      "path": "stickers/snowflake.svg",
+      "transparent": true
+    },
+    {
+      "id": "ribbon",
+      "type": "sticker",
+      "name": "Cranberry bow",
+      "width": 256,
+      "height": 256,
+      "path": "stickers/ribbon.svg",
+      "transparent": true
+    },
+    {
+      "id": "bauble",
+      "type": "sticker",
+      "name": "Heirloom bauble",
+      "width": 256,
+      "height": 256,
+      "path": "stickers/bauble.svg",
+      "transparent": true
+    },
+    {
+      "id": "gift",
+      "type": "sticker",
+      "name": "Wrapped gift",
+      "width": 256,
+      "height": 256,
+      "path": "stickers/gift.svg",
+      "transparent": true
+    },
+    {
+      "id": "bell",
+      "type": "sticker",
+      "name": "Golden bells",
+      "width": 256,
+      "height": 256,
+      "path": "stickers/bell.svg",
+      "transparent": true
+    },
+    {
+      "id": "sparkles",
+      "type": "sticker",
+      "name": "Little sparkles",
+      "width": 256,
+      "height": 256,
+      "path": "stickers/sparkles.svg",
+      "transparent": true
+    },
+    {
+      "id": "heritage-intro-wide",
+      "type": "title",
+      "role": "intro",
+      "name": "Christmas Heritage intro",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "titles/heritage-intro-wide.svg",
+      "transparent": false
+    },
+    {
+      "id": "heritage-outro-wide",
+      "type": "title",
+      "role": "outro",
+      "name": "Christmas Heritage outro",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "titles/heritage-outro-wide.svg",
+      "transparent": false
+    },
+    {
+      "id": "heritage-intro-portrait",
+      "type": "title",
+      "role": "intro",
+      "name": "Christmas Heritage intro",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "titles/heritage-intro-portrait.svg",
+      "transparent": false
+    },
+    {
+      "id": "heritage-outro-portrait",
+      "type": "title",
+      "role": "outro",
+      "name": "Christmas Heritage outro",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "titles/heritage-outro-portrait.svg",
+      "transparent": false
+    },
+    {
+      "id": "heritage-intro-square",
+      "type": "title",
+      "role": "intro",
+      "name": "Christmas Heritage intro",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "titles/heritage-intro-square.svg",
+      "transparent": false
+    },
+    {
+      "id": "heritage-outro-square",
+      "type": "title",
+      "role": "outro",
+      "name": "Christmas Heritage outro",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "titles/heritage-outro-square.svg",
+      "transparent": false
+    },
+    {
+      "id": "noel-intro-wide",
+      "type": "title",
+      "role": "intro",
+      "name": "Noël Editorial intro",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "titles/noel-intro-wide.svg",
+      "transparent": false
+    },
+    {
+      "id": "noel-outro-wide",
+      "type": "title",
+      "role": "outro",
+      "name": "Noël Editorial outro",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "titles/noel-outro-wide.svg",
+      "transparent": false
+    },
+    {
+      "id": "noel-intro-portrait",
+      "type": "title",
+      "role": "intro",
+      "name": "Noël Editorial intro",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "titles/noel-intro-portrait.svg",
+      "transparent": false
+    },
+    {
+      "id": "noel-outro-portrait",
+      "type": "title",
+      "role": "outro",
+      "name": "Noël Editorial outro",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "titles/noel-outro-portrait.svg",
+      "transparent": false
+    },
+    {
+      "id": "noel-intro-square",
+      "type": "title",
+      "role": "intro",
+      "name": "Noël Editorial intro",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "titles/noel-intro-square.svg",
+      "transparent": false
+    },
+    {
+      "id": "noel-outro-square",
+      "type": "title",
+      "role": "outro",
+      "name": "Noël Editorial outro",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "titles/noel-outro-square.svg",
+      "transparent": false
+    },
+    {
+      "id": "winter-intro-wide",
+      "type": "title",
+      "role": "intro",
+      "name": "Winter Light intro",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "titles/winter-intro-wide.svg",
+      "transparent": false
+    },
+    {
+      "id": "winter-outro-wide",
+      "type": "title",
+      "role": "outro",
+      "name": "Winter Light outro",
+      "ratio": "wide",
+      "width": 1280,
+      "height": 720,
+      "path": "titles/winter-outro-wide.svg",
+      "transparent": false
+    },
+    {
+      "id": "winter-intro-portrait",
+      "type": "title",
+      "role": "intro",
+      "name": "Winter Light intro",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "titles/winter-intro-portrait.svg",
+      "transparent": false
+    },
+    {
+      "id": "winter-outro-portrait",
+      "type": "title",
+      "role": "outro",
+      "name": "Winter Light outro",
+      "ratio": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "path": "titles/winter-outro-portrait.svg",
+      "transparent": false
+    },
+    {
+      "id": "winter-intro-square",
+      "type": "title",
+      "role": "intro",
+      "name": "Winter Light intro",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "titles/winter-intro-square.svg",
+      "transparent": false
+    },
+    {
+      "id": "winter-outro-square",
+      "type": "title",
+      "role": "outro",
+      "name": "Winter Light outro",
+      "ratio": "square",
+      "width": 1080,
+      "height": 1080,
+      "path": "titles/winter-outro-square.svg",
+      "transparent": false
+    }
+  ],
+  "sounds": [
+    {
+      "id": "soft-whoosh",
+      "name": "Soft whoosh",
+      "duration": 0.55
+    },
+    {
+      "id": "paper-rustle",
+      "name": "Paper rustle",
+      "duration": 0.68
+    },
+    {
+      "id": "golden-chime",
+      "name": "Golden chime",
+      "duration": 1.2
+    },
+    {
+      "id": "tiny-pop",
+      "name": "Tiny pop",
+      "duration": 0.18
+    },
+    {
+      "id": "sleigh-shimmer",
+      "name": "Sleigh shimmer",
+      "duration": 1.3
+    },
+    {
+      "id": "camera-click",
+      "name": "Camera click",
+      "duration": 0.15
+    }
+  ],
+  "film": {
+    "introSeconds": 1.4,
+    "outroSeconds": 1.5,
+    "transitionSeconds": 0.32,
+    "transition": "dip-to-theme"
+  },
+  "notes": "Transparent SVG artwork; title SVGs have solid background. Sound effects are deterministic synthesized PCM via sounds.js. No personal media."
+}
