@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "channels": [
+    {
+      "id": "elsie",
+      "title": "Elsie's YouTube channel",
+      "description": "Our own creator channel. Awaiting the family-confirmed channel URL and approved video selection.",
+      "url": null,
+      "videos": []
+    }
+  ],
+  "items": [
+    {
+      "id": "knit",
+      "title": "The Knit Before Christmas",
+      "publisher": "Shaun the Sheep Official",
+      "category": "shorts",
+      "format": "Short film",
+      "youtubeId": "d7m1ZaCMAT8",
+      "season": "christmas",
+      "description": "A festive stop-motion short about kindness."
+    },
+    {
+      "id": "cbeebies",
+      "title": "Festive Fun with Numberblocks, Bluey and Hey Duggee",
+      "publisher": "CBeebies",
+      "category": "kids",
+      "format": "Compilation",
+      "youtubeId": "Wz5z_vLrESw",
+      "season": "christmas",
+      "description": "A selection of festive clips for younger viewers."
+    },
+    {
+      "id": "birth",
+      "title": "The Birth of Jesus: Luke 1–2",
+      "publisher": "BibleProject",
+      "category": "faith",
+      "format": "Animated Bible story",
+      "youtubeId": "_OLezoUvOEQ",
+      "season": "christmas",
+      "description": "Explore the story of Jesus' birth."
+    },
+    {
+      "id": "carols",
+      "title": "Christmas Carols",
+      "publisher": "Brilliant Classics",
+      "category": "music",
+      "format": "Choral music collection",
+      "youtubeId": "MTnjWlC_uwQ",
+      "season": "christmas",
+      "description": "Traditional carols from the Choir of King's College, Cambridge and Holland Boys Choir."
+    },
+    {
+      "id": "klaus",
+      "title": "Klaus",
+      "publisher": "Netflix",
+      "category": "films",
+      "format": "Official trailer",
+      "youtubeId": "taE3PwurhYM",
+      "season": "christmas",
+      "description": "Preview for a family cinema night. Full film requires separate access."
+    },
+    {
+      "id": "snowman",
+      "title": "The Snowman",
+      "publisher": "Aardman",
+      "category": "films",
+      "format": "Film suggestion",
+      "url": "https://aardman.com/distribution/the-snowman/",
+      "season": "christmas",
+      "description": "A short festive classic. Official information, not a streaming link."
+    },
+    {
+      "id": "shaun",
+      "title": "Shaun the Sheep: The Flight Before Christmas",
+      "publisher": "Aardman",
+      "category": "films",
+      "format": "TV special suggestion",
+      "url": "https://www.aardman.com/film-tv-games/shaun-the-sheep/",
+      "season": "christmas",
+      "description": "A festive animated special. Check your usual TV service for availability."
+    }
+  ],
+  "suggestions": [
+    "The Muppet Christmas Carol",
+    "Arthur Christmas",
+    "The Grinch",
+    "A Charlie Brown Christmas"
+  ]
+}
