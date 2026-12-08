@@ -1,0 +1,59 @@
+name: Verify keyless Family Calendar access
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/family-calendar-keyless-check.yml']
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: family-calendar-keyless-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Obtain short-lived read-only Google token
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/534613181414/locations/global/workloadIdentityPools/family-os-github/providers/github-actions
+          service_account: family-os-calendar-reader@olatoye-family-os.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/calendar.events.readonly
+          access_token_lifetime: 600s
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Verify calendar permissions without exposing events
+        env:
+          GOOGLE_CALENDAR_TOKEN: ${{ steps.auth.outputs.access_token }}
+          FAMILY_CALENDAR_SOURCES_JSON: ${{ secrets.FAMILY_CALENDAR_SOURCES_JSON }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          const token=process.env.GOOGLE_CALENDAR_TOKEN;
+          if(!token){console.error('No access token issued.');process.exit(1);}
+          console.log('Keyless Google authentication succeeded.');
+          const raw=process.env.FAMILY_CALENDAR_SOURCES_JSON;
+          if(!raw){console.log('Calendar IDs not configured; calendar access test skipped.');process.exit(0);}
+          let sources;
+          try{sources=JSON.parse(raw);}catch{console.error('Invalid calendar configuration.');process.exit(1);}
+          if(!Array.isArray(sources)||sources.length!==2||new Set(sources.map(c=>c?.key)).size!==2||!sources.every(c=>['family','academy'].includes(c?.key)&&typeof c.id==='string'&&c.id.length>0&&c.id.length<300)||new Set(sources.map(c=>c.id)).size!==2){console.error('Expected exactly two distinct configured calendars.');process.exit(1);}
+          let failed=false;
+          for(const source of sources){
+            try{
+              const url=new URL('https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(source.id)+'/events');
+              url.searchParams.set('maxResults','1');
+              url.searchParams.set('timeMin',new Date().toISOString());
+              url.searchParams.set('fields','accessRole');
+              const r=await fetch(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(12000)});
+              if(!r.ok){console.error(source.key+': Calendar API HTTP '+r.status);failed=true;continue;}
+              const data=await r.json();
+              if(data.accessRole!=='reader'){console.error(source.key+': expected reader access; check sharing permissions.');failed=true;continue;}
+              console.log(source.key+': read-only access verified.');
+            }catch{console.error(source.key+': calendar access check failed.');failed=true;}
+          }
+          if(failed)process.exit(1);
+          JS
