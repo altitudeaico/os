@@ -6,3 +6,5 @@
 .xm-ambient-host .xm-ambient-controls button{font:inherit;color:#fff0d9;background:#234637;border:1px solid #d6b477;border-radius:8px;padding:9px;cursor:pointer}
 .xm-ambient-host .xm-ambient-lyrics{position:absolute!important;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:88%;padding:2.2vw 4vw;background:#081b17e8;border:1px solid #e8c47c70;border-radius:16px;font:clamp(16px,2.2vw,43px)/1.5 Georgia,serif;text-align:center;color:#fff0d9;box-shadow:0 8px 45px #0008}
 @media(max-width:600px){.xm-ambient-host .xm-ambient-lyrics{font-size:clamp(14px,4vw,22px);padding:4vw;top:43%}.xm-ambient-host .xm-ambient-controls{max-width:94%;font-size:12px}}
+
+.xm-ambient-host.xm-controls-hidden .xm-ambient-controls,.xm-ambient-host.xm-controls-hidden .xm-ambient-status{opacity:0;pointer-events:none}.xm-ambient-controls,.xm-ambient-status{transition:opacity .35s ease}@media(prefers-reduced-motion:reduce){.xm-ambient-controls,.xm-ambient-status{transition:none}}
