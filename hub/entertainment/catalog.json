@@ -3,9 +3,9 @@
   "channels": [
     {
       "id": "elsie",
-      "title": "Elsie's YouTube channel",
-      "description": "Our own creator channel. Awaiting the family-confirmed channel URL and approved video selection.",
-      "url": null,
+      "title": "The Elsie Edit",
+      "description": "Family-confirmed YouTube channel. Open the official channel to browse its public uploads; in-app video entries require verified video IDs.",
+      "url": "https://www.youtube.com/@TheElsieEdit-s8h",
       "videos": []
     }
   ],
