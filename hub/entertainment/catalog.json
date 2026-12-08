@@ -4,7 +4,7 @@
     {
       "id": "elsie",
       "title": "The Elsie Edit",
-      "description": "Family-confirmed YouTube channel. Open the official channel to browse its public uploads; in-app video entries require verified video IDs.",
+      "description": "Family-confirmed channel. Approved public uploads are refreshed from a parent-managed playlist once the API and playlist are configured.",
       "url": "https://www.youtube.com/@TheElsieEdit-s8h",
       "videos": []
     }
