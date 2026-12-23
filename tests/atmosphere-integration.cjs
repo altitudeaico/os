@@ -1,0 +1,47 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const adapter=fs.readFileSync('hub/fos-atmosphere.js','utf8');
+const surface=fs.readFileSync('hub/surface.js','utf8');
+const hub=fs.readFileSync('hub/index.html','utf8');
+const christmas=fs.readFileSync('hub/fos-christmas.js','utf8');
+const control=fs.readFileSync('control/index.html','utf8');
+const messages=[],listeners={};let iframe,back=0,removed=0;
+const origin='https://example.test';
+const g={location:{origin},addEventListener:(name,fn)=>listeners[name]=fn,FOSChristmasMedia:{load:async(c)=>{assert.equal(c,'booth');return[{video:true,url:'ignored'},{video:false,url:'approved-photo'}]}}};
+const host={appendChild(f){iframe=f}};
+const ctx={window:g,document:{createElement(){return {style:{},remove(){removed++},contentWindow:{postMessage(m,o){assert.equal(o,origin);messages.push(m);}}}}},Map,Promise,Error,setTimeout,clearTimeout};
+vm.runInNewContext(adapter,ctx);
+const A=g.FOSAtmosphere;const receive=(data,source=iframe.contentWindow,o=origin)=>listeners.message({data,source,origin:o});
+async function main(){
+ assert.throws(()=>A.validate({action:'scene',value:'https://elsewhere.invalid'}));
+ assert.throws(()=>A.validate({action:'publishedPhotos',value:['anything']}));
+ assert.throws(()=>A.validate({action:'volume',value:101}));
+ assert.throws(()=>A.validate({action:'snow',value:'false'}));
+ assert.throws(()=>A.validate({action:'setup',value:'arbitrary'}));
+ await assert.rejects(A.command({action:'scene',value:'heritage'}),/Open Atmosphere/);
+ A.open(host,()=>back++);assert(A.isOpen());assert(A.busy());assert(iframe.src.includes('tv=1'));
+ const first=A.command({action:'scene',value:'heritage'});
+ receive({type:'fos-atmosphere-ready'},{});assert.equal(messages.length,0);
+ receive({type:'fos-atmosphere-ready'},iframe.contentWindow,'https://evil.test');assert.equal(messages.length,0);
+ receive({type:'fos-atmosphere-ready'});assert.equal(messages.length,1);
+ assert.equal(messages[0].action,'scene');receive({type:'fos-atmosphere-ack',id:messages[0].id,ok:true});await first;
+ const change=A.command({action:'scene',value:'unicorn'});assert.equal(messages.at(-1).value,'unicorn');receive({type:'fos-atmosphere-ack',id:messages.at(-1).id,ok:true});await change;
+ const booth=A.command({action:'booth'});await new Promise(setImmediate);assert.equal(messages.at(-1).action,'publishedPhotos');assert.equal(messages.at(-1).value.length,1);receive({type:'fos-atmosphere-ack',id:messages.at(-1).id,ok:true});await booth;
+ const play=A.command({action:'play'});receive({type:'fos-atmosphere-ack',id:messages.at(-1).id,ok:false,error:'Load music on TV'});await assert.rejects(play,/Load music/);
+ A.keys('ArrowRight',39);assert.equal(messages.at(-1).action,'relativeScene');receive({type:'fos-atmosphere-ack',id:messages.at(-1).id,ok:true});
+ A.keys('Escape',27);assert.equal(back,1);assert.equal(removed,1);assert(!A.isOpen());
+ // Existing TV command router with real adapter validation and mocked routing/ack.
+ const route=surface.slice(surface.indexOf('async function handleHubCommand'),surface.indexOf('async function runRefreshCommand'));
+ let ack,opened=0,called=0,open=false;
+ const sctx={log(){},warn(){},HOUSEHOLD_ID:'household',window:{FOSAtmosphere:{validate:A.validate,isOpen:()=>open,command:async()=>{called++}},FOSChristmas:{active:()=>true}},openDestination(dest,label,opts){assert.equal(dest,'christmas');assert.equal(opts.section,'atmosphere');open=true;opened++},_sb:{from:()=>({update:x=>{ack=x;return{eq:()=>Promise.resolve()}}})},Date,Error};
+ vm.createContext(sctx);vm.runInContext(route,sctx);
+ const cmd={id:'test',status:'pending',command_type:'navigate',target_id:'atmosphere',household_id:'household',surface_id:'58f16a85-5af2-4371-8745-5fcd97abfd67',issued_at:new Date().toISOString(),payload:{action:'scene',value:'heritage'}};
+ await sctx.handleHubCommand(cmd);assert.equal(ack.status,'completed');assert.equal(opened,1);assert.equal(called,1);
+ await sctx.handleHubCommand({...cmd,payload:{action:'snow',value:false}});assert.equal(called,2);assert.equal(opened,1);
+ await sctx.handleHubCommand({...cmd,surface_id:'other'});assert.equal(ack.status,'failed');assert.equal(called,2);
+ await sctx.handleHubCommand({...cmd,issued_at:'2020-01-01T00:00:00Z'});assert.equal(ack.status,'failed');
+ await sctx.handleHubCommand({...cmd,payload:{action:'scene',value:'other'}});assert.equal(ack.status,'failed');assert.equal(called,2);
+ assert.match(christmas,/FOSAtmosphere\.open/);assert.match(christmas,/FOSAtmosphere\.cleanup/);assert.match(hub,/fos-atmosphere-r\d+\.js/);assert.match(hub,/FOSAtmosphere\.busy/);
+ assert.match(control,/id="atmosphere"/);assert.match(control,/target_id:'atmosphere'/);assert.match(control,/status==='completed'/);
+ console.log('PASS: adapter routing, command validation, origin/source checks, queued ready/ack, booth filtering, music errors, D-pad, cleanup, scoped and stale command rejection, release wiring and control status.');
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

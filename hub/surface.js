@@ -1172,7 +1172,14 @@ async function handleHubCommand(cmd) {
     } else if (cmd.command_type === 'refresh') {
       await runRefreshCommand(cmd.target_id);
     } else if (cmd.command_type === 'navigate') {
-      openDestination(cmd.target_id || 'home');
+      if(cmd.target_id==='atmosphere'){
+        if(cmd.household_id!==HOUSEHOLD_ID||cmd.surface_id!=='58f16a85-5af2-4371-8745-5fcd97abfd67')throw Error('Wrong Atmosphere surface');
+        if(!Number.isFinite(Date.parse(cmd.issued_at))||Math.abs(Date.now()-Date.parse(cmd.issued_at))>60000)throw Error('Expired Atmosphere command');
+        if(!window.FOSAtmosphere||!window.FOSChristmas.active())throw Error('Christmas Atmosphere is unavailable');
+        const p=window.FOSAtmosphere.validate(cmd.payload);
+        if(p.action==='scene'&&!window.FOSAtmosphere.isOpen())openDestination('christmas','Christmas',{section:'atmosphere'});
+        await window.FOSAtmosphere.command(p);
+      }else openDestination(cmd.target_id || 'home');
     } else if (cmd.command_type === 'play_reel') {
       // Master control "Play on TV": close whatever is showing, open Watch on that reel.
       closeAllWorlds();

@@ -406,6 +406,14 @@ diag('DOM ready');
     </div>
   </div>
 
+<div class="card open" id="atmosphere" style="border:1px solid #c4a36a88">
+<div class="card-header" onclick="toggleCard(this)"><div class="card-icon">✧</div><div><div class="card-title">Olatoye Atmosphere</div><div class="card-sub">Christmas at Home · Living Room TV</div></div><div class="card-chevron">›</div></div>
+<div class="card-body">
+<p style="font-size:13px;color:#c4a36a;line-height:1.5">Pick a scene to open Atmosphere on the TV. Then use the controls below.</p>
+<div><div class="field-label">Atmospheres</div><div class="send-row atm-row"><button class="send-btn both" data-atm="scene" data-val="heritage">Christmas at the Olatoyes</button><button class="send-btn both" data-atm="scene" data-val="butterflii">Butterflii Christmas</button><button class="send-btn both" data-atm="scene" data-val="unicorn">Unicorn Wonderland</button></div></div><div><div class="field-label">Snow</div><div class="send-row atm-row"><button class="send-btn both" data-atm="snow" data-val="true">Snow on</button><button class="send-btn both" data-atm="snow" data-val="false">Snow off</button></div></div><div><div class="field-label">Magical lights</div><div class="send-row atm-row"><button class="send-btn both" data-atm="magical" data-val="true">Lights on</button><button class="send-btn both" data-atm="magical" data-val="false">Lights off</button></div></div><div><div class="field-label">Family logo</div><div class="send-row atm-row"><button class="send-btn both" data-atm="branding" data-val="true">Logo on</button><button class="send-btn both" data-atm="branding" data-val="false">Logo off</button></div></div><div><div class="field-label">Motion</div><div class="send-row atm-row"><button class="send-btn both" data-atm="paused" data-val="false">Resume motion</button><button class="send-btn both" data-atm="paused" data-val="true">Pause motion</button></div></div><div><div class="field-label">Memories</div><div class="send-row atm-row"><button class="send-btn both" data-atm="booth">Show published booth photos</button><button class="send-btn both" data-atm="localMemories">Local photos</button><button class="send-btn both" data-atm="nextMemory">Next photo</button><button class="send-btn both" data-atm="memories" data-val="false">Hide memories</button></div></div><div><div class="field-label">Music – files loaded on TV</div><div class="send-row atm-row"><button class="send-btn both" data-atm="previous">Previous</button><button class="send-btn both" data-atm="play">Play</button><button class="send-btn both" data-atm="pause">Pause</button><button class="send-btn both" data-atm="next">Next</button></div></div><div><div class="field-label">Volume</div><div class="send-row atm-row"><button class="send-btn both" data-atm="volume" data-val="0">Mute</button><button class="send-btn both" data-atm="volume" data-val="25">25%</button><button class="send-btn both" data-atm="volume" data-val="50">50%</button><button class="send-btn both" data-atm="volume" data-val="75">75%</button></div></div><div><div class="field-label">Display</div><div class="send-row atm-row"><button class="send-btn both" data-atm="setup">Setup music & photos on TV</button><button class="send-btn both" data-atm="display">Full screen</button></div></div><div class="send-row"><button class="send-btn both" onclick="lrNavigate('home')">Return TV to Home</button></div>
+<p id="atm-status" role="status" style="font-size:13px;line-height:1.5">Commands use the current Living Room TV connection. Music and local photos stay on the TV device; booth photos must already be approved and published.</p>
+</div></div>
+
   <!-- ── IDLE ── -->
   <div class="card open">
     <div class="card-header" onclick="toggleCard(this)">
@@ -696,6 +704,39 @@ async function lrPush(command_type, target_id, payload) {
   }
 }
 function lrNavigate(dest) { lrPush('navigate', dest, {}); }
+/* Atmosphere: same existing command transport, with explicit delivery acknowledgement. */
+let atmSending=false;
+async function sendAtmosphere(action,value){
+ if(atmSending)return;atmSending=true;
+ const st=document.getElementById('atm-status'),btns=document.querySelectorAll('[data-atm]');
+ btns.forEach(b=>b.disabled=true);st.textContent='Sending to Living Room TV…';
+ const payload={action};if(value!==undefined)payload.value=value;
+ const headers={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+ const row={household_id:LR_HOUSEHOLD_ID,surface_id:LR_SURFACE_ID,command_type:'navigate',target_type:'world',target_id:'atmosphere',payload,status:'pending'};
+ try{
+  // Use a known ID so polling does not need return=representation on insert.
+  const uuid=crypto.randomUUID();row.id=uuid;
+  const r=await fetch(SUPABASE_URL+'/rest/v1/hub_commands',{method:'POST',headers:{...headers,Prefer:'return=minimal'},body:JSON.stringify(row)});
+  if(!r.ok)throw Error('TV command could not be sent ('+r.status+')');
+  st.textContent='Sent. Waiting for the TV…';
+  for(let n=0;n<18;n++){
+   await new Promise(resolve=>setTimeout(resolve,1000));
+   const a=await fetch(SUPABASE_URL+'/rest/v1/hub_commands?id=eq.'+uuid+'&select=status,result',{headers,cache:'no-store'});
+   if(!a.ok)break;
+   const result=(await a.json())[0];
+   if(result?.status==='completed'){st.textContent='TV confirmed the command.';return;}
+   if(result?.status==='failed'){st.textContent='TV could not complete it: '+String(result.result?.error||'Unknown error').slice(0,180);return;}
+  }
+  st.textContent='Sent, but no TV confirmation yet. Check that the TV is online and updated.';
+ }catch(e){st.textContent=String(e.message||e);}
+ finally{atmSending=false;btns.forEach(b=>b.disabled=false);}
+}
+document.querySelectorAll('[data-atm]').forEach(b=>b.addEventListener('click',()=>{
+ const action=b.dataset.atm;let v=b.dataset.val;
+ if(v==='true'||v==='false')v=v==='true';if(action==='volume')v=Number(v);
+ sendAtmosphere(action,v);
+}));
+
 function lrRefresh(target) { lrPush('refresh', target, {}); }
 function lrAnnounce() {
   const headline = document.getElementById('lr-headline').value.trim();
