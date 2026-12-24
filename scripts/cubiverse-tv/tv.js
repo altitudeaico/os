@@ -23,7 +23,7 @@ function norm(k,c){for(var d in DIRS)if(k===d||c===DIRS[d])return d;
  if(k==='Enter'||k==='OK'||k===' '||c===13||c===23||c===66||c===32)return 'ok';
  if(k==='Escape'||k==='GoBack'||k==='BrowserBack'||k==='Backspace'||c===4||c===27||c===8||c===461)return 'back';return ''}
 function shown(e){return !!e&&getComputedStyle(e).display!=='none'&&e.getClientRects().length>0}
-function panel(){var ids=['oops','ask','menu','res'];for(var i=0;i<ids.length;i++)if(shown($(ids[i])))return ids[i];return $('game')&&$('game').classList.contains('on')?'play':'hub'}
+function panel(){var ids=['oops','ask','menu','res','tvLobby'];for(var i=0;i<ids.length;i++)if(shown($(ids[i])))return ids[i];return $('game')&&$('game').classList.contains('on')?'play':'hub'}
 function send(type,key){var e=new KeyboardEvent(type,{key:key,bubbles:true});e.cubiTV=true;window.dispatchEvent(e)}
 function release(){for(var d in held)if(held[d]){held[d]=false;send('keyup',d)}jump(false)}
 function jump(on){if(on===okHeld)return;okHeld=on;var b=$('jumpB');if(b)b.dispatchEvent(new Event(on?'pointerdown':'pointerup',{cancelable:true}))}
@@ -31,9 +31,9 @@ function jump(on){if(on===okHeld)return;okHeld=on;var b=$('jumpB');if(b)b.dispat
 function hop(){var b=$('jonB'),id=(window.__cube&&__cube.G||{}).id;if(id!=='tower'||!b||!b.classList.contains('on'))return false;b.dispatchEvent(new Event('pointerdown',{cancelable:true}));return true}
 function action(){var ids=['actB','buyB','eatB'];for(var i=0;i<ids.length;i++)if(shown($(ids[i])))return $(ids[i]);return null}
 
-function choices(p){var sel={hub:'#tvLook,#gameList>.tv-game',res:'#againB,#homeB',menu:'#menu button',ask:'#askOk,#askNo',oops:'#oops button'}[p];
+function choices(p){var sel={hub:'#tvLook,#gameList>.tv-game',res:'#againB,#homeB',menu:'#menu button',ask:'#askOk,#askNo',oops:'#oops button',tvLobby:'#tvLobby button'}[p];
  return sel?[].slice.call(document.querySelectorAll(sel)).filter(shown):[]}
-function focus(e){if(cur)cur.classList.remove('tv-focus');cur=e;if(e){e.classList.add('tv-focus');if(curPanel==='menu')e.scrollIntoView({block:'nearest'});if(e.dataset.tv)lastGame=e.dataset.tv}}
+function focus(e){if(cur)cur.classList.remove('tv-focus');cur=e;if(e){e.classList.add('tv-focus');if(curPanel==='menu')e.scrollIntoView({block:'nearest'});if(e.dataset.tv&&e.id!=='tvMulti')lastGame=e.dataset.tv}}
 function start(p){var c=choices(p);focus(p==='hub'?(c.find(function(b){return b.dataset.tv===(lastGame||GAMES[0][0])})||c[0]):c[0])}
 function move(p,d){var c=choices(p);if(!cur||c.indexOf(cur)<0){start(p);return}
  var a=cur.getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2,best=null,bs=1e9;
@@ -49,7 +49,7 @@ function tip(h){var t=$('tvTip');if(!t)return;clearTimeout(tipT);t.innerHTML=h;t
 function leave(){release();if(link&&link.up())link.send({t:'tv',gone:1});if(window.parent!==window){try{window.parent.postMessage({type:'cubiverse:exit'},location.origin)}catch(e){}}else if(history.length>1)history.back()}
 
 function back(){var n=Date.now();if(n-backAt<300)return true;backAt=n;sync();var p=curPanel;
- if(p==='menu')$('menu').style.display='none';else if(p==='ask')$('askNo').click();else if(p==='oops')$('oops').style.display='none';
+ if(p==='menu')$('menu').style.display='none';else if(p==='ask')$('askNo').click();else if(p==='oops')$('oops').style.display='none';else if(p==='tvLobby')lobby(false);
  else if(p==='res')$('homeB').click();else if(p==='play')$('leaveB').click();else leave();
  sync();return true}
 function down(k,c,repeat){if((k==='MediaPlayPause'||c===179||c===85)&&panel()==='play'){if(!repeat&&window.CUBI_MP)CUBI_MP.next();return true}
@@ -60,7 +60,7 @@ function down(k,c,repeat){if((k==='MediaPlayPause'||c===179||c===85)&&panel()===
  if(n!=='ok'){move(p,n);return true}
  /* A player still tapping OK to jump must not press a button on a panel that has just appeared. */
  if(repeat||Date.now()-panelAt<(p==='res'?900:250))return true;
- if(cur){var g=cur.dataset.tv,b=cur;b.click();sync();if(g&&curPanel==='play')tip((GAMES.find(function(x){return x[0]===g})||[])[1]+'<br><b>Back</b> to choose another game')}
+ if(cur){var g=cur.dataset.tv,b=cur;b.click();sync();if(curPanel==='tvLobby'&&b.id!=='tvMulti')cur&&focus(cur);if(g&&curPanel==='play')tip((GAMES.find(function(x){return x[0]===g})||[])[1]+'<br><b>Back</b> to choose another game')}
  return true}
 function up(k,c){var n=norm(k,c);if(!n)return false;if(n==='ok')jump(false);else if(held[n]){held[n]=false;send('keyup',n)}return true}
 window.addEventListener('keydown',function(e){if(e.cubiTV)return;if(down(e.key,e.keyCode,e.repeat)){e.preventDefault()}e.stopImmediatePropagation()},true);
@@ -69,7 +69,9 @@ window.addEventListener('blur',release);
 window.CubiTV={down:down,up:up,back:back,state:function(){sync();return {panel:curPanel,focus:cur&&(cur.dataset.tv||cur.id||cur.textContent)}}};
 
 /* The game rebuilds its list whenever the menu opens, so the six TV games are re-marked each time. */
-function mark(){var L=$('gameList');[].forEach.call(L.children,function(b){var t=b.textContent;GAMES.forEach(function(g,i){if(t.indexOf(g[0])===0&&b.dataset.tv!==g[0]){b.dataset.tv=g[0];b.classList.add('tv-game');b.style.order=i;
+function mark(){var L=$('gameList');
+ if(!$('tvMulti')){var u=document.createElement('button');u.id='tvMulti';u.className='game tv-game';u.dataset.tv='Multiplayer';u.style.order=GAMES.length;u.innerHTML='<div class="thumb">👥</div><b>Multiplayer</b><small></small>';u.onclick=function(){lobby(true)};L.appendChild(u);multiText()}
+ [].forEach.call(L.children,function(b){var t=b.textContent;GAMES.forEach(function(g,i){if(t.indexOf(g[0])===0&&b.dataset.tv!==g[0]){b.dataset.tv=g[0];b.classList.add('tv-game');b.style.order=i;
   [].forEach.call(b.querySelectorAll('*'),function(n){if(!n.children.length&&/^Tap to play$/i.test(n.textContent.trim()))n.textContent='Press OK to play'})}})})}
 document.addEventListener('DOMContentLoaded',function(){
  var w=document.querySelector('#hub .wrap'),me=document.querySelector('#hub .me');
@@ -94,11 +96,28 @@ function phone(){try{code=sessionStorage.getItem('cubi-tv-code')||''}catch(e){}
 function qr(){var b=$('tvPhone');if(!b){b=document.createElement('div');b.id='tvPhone';document.querySelector('#hub .wrap').appendChild(b)}
  var site=location.host+'/hub/cubiverse/pad.html',q=qrcode(0,'M');q.addData(location.protocol+'//'+site+'#'+code);q.make();
  b.innerHTML='<div class="qr">'+q.createSvgTag({cellSize:4,margin:8,scalable:true})+'</div><div class="tx"><b></b><span></span><i>'+code+'</i></div>';b.style.visibility='visible';badge()}
+/* ---------- multiplayer screen ---------- */
+var SEATS=['#FF4F93','#2F9BFF','#22C55E','#FFB020'];
+function remoteOn(){return !!(seat[0]&&seat[0].remote)}
+function multiText(){var u=$('tvMulti'),n=count();if(u)u.querySelector('small').textContent=n>1?n+' players ready':'Play together'}
+function lobby(open){var b=$('tvLobby');if(!b){b=document.createElement('div');b.id='tvLobby';b.innerHTML='<h2>Multiplayer</h2><div class="lb"><div class="lq"></div><div class="lr"><p>Scan the code with each phone, type a name and tap Join.</p><i></i><ul></ul></div></div><p class="lh"></p><div class="la"><button id="lbGo">Choose a game</button><button id="lbRemote"></button></div>';document.body.appendChild(b);
+  $('lbGo').onclick=function(){lobby(false)};$('lbRemote').onclick=function(){remoteSeat(!remoteOn())}}
+ b.style.display=open?'flex':'none';if(open)drawLobby();sync()}
+function drawLobby(){multiText();var b=$('tvLobby');if(!b||b.style.display==='none')return;var q=document.querySelector('#tvPhone .qr'),n=count(),u=b.querySelector('ul');
+ b.querySelector('.lq').innerHTML=q?q.innerHTML:'<span>Connecting to the internet…</span>';b.querySelector('i').textContent=q?code:'';u.innerHTML='';
+ for(var i=0;i<MAX;i++){var l=document.createElement('li'),s=seat[i];l.textContent=s?s.name:'Player '+(i+1);l.style.background=s?SEATS[i]:'';l.className=s?'in':'';u.appendChild(l)}
+ b.querySelector('.lh').textContent=n<1?'You need two players. Two phones, or one phone and the TV remote.':n<2?'One more player needed.':n+' players ready!';
+ $('lbRemote').textContent='TV remote plays too: '+(remoteOn()?'On':'Off')}
+/* The remote normally shares player 1 with the first phone. Switched on here, it is a player of its own. */
+function remoteSeat(on){var M=window.CUBI_MP;if(on===remoteOn())return;
+ if(!on){drop(0);tell(true);return}
+ var s=seat[0];if(s){var i=seat.indexOf(null);if(i<0)return;still(0);seat[i]=s;s.last=null;if(M){M.set(0,null);M.set(i,{id:s.id,name:s.name})}}
+ seat[0]={id:'#remote',name:'Remote',remote:true,at:0,inAt:0,last:null};if(M)M.set(0,{id:'#remote',name:'Remote'});badge();tell(true)}
 function count(){return seat.filter(Boolean).length}
 function host(){return seat.findIndex(Boolean)}
-function badge(){var b=$('tvPhone');if(!b)return;var n=count();b.querySelector('b').textContent=n?n+(n>1?' players':' player'):'Play with phones';b.querySelector('span').textContent=n<MAX?'Scan to join':'Game is full';
- var l=$('tvWho');if(!l){l=document.createElement('div');l.id='tvWho';document.querySelector('#hub .me').insertBefore(l,$('tvLook'))}l.innerHTML='';seat.forEach(function(s,i){if(!s)return;var c=document.createElement('span');c.textContent=s.name;c.style.background=CUBI_MP?CUBI_MP.COL[i]:'#6B3CF0';l.appendChild(c)})}
-function tell(force){if(!link||!link.up())return;sync();var play=curPanel==='play',a=play?action():null,M=window.CUBI_MP,m={t:'tv',pl:seat.map(function(s){return s?{id:s.id,n:s.name}:0}),host:host(),panel:curPanel,game:play?lastGame:'',ok:a?a.textContent:'',view:M&&play&&M.multi()?M.view():''},k=JSON.stringify(m);
+function badge(){drawLobby();var b=$('tvPhone');if(!b)return;var n=count();b.querySelector('b').textContent=n?n+(n>1?' players':' player'):'Play with phones';b.querySelector('span').textContent=n<MAX?'Scan to join':'Game is full';
+ var l=$('tvWho');if(!l){l=document.createElement('div');l.id='tvWho';document.querySelector('#hub .me').insertBefore(l,$('tvLook'))}l.innerHTML='';seat.forEach(function(s,i){if(!s)return;var c=document.createElement('span');c.textContent=s.name;c.style.background=SEATS[i];l.appendChild(c)})}
+function tell(force){if(!link||!link.up())return;sync();var play=curPanel==='play',a=play?action():null,M=window.CUBI_MP,m={t:'tv',pl:seat.map(function(s){return s?{id:s.id,n:s.name}:0}),host:host(),panel:curPanel==='tvLobby'?'hub':curPanel,game:play?lastGame:'',ok:a?a.textContent:'',view:M&&play&&M.multi()?M.view():''},k=JSON.stringify(m);
  if(force||k!==told||Date.now()-toldAt>3000){told=k;toldAt=Date.now();link.send(m)}}
 function push(i,s){var M=window.CUBI_MP,c=window.__cube;if(!M)return;if(i)M.input(i,s.x/100,s.y/100,s.h);else if(c)c.joy={x:s.x/100,y:s.y/100}}
 function still(i){var s=seat[i];if(s&&s.last)s.last.x=s.last.y=s.last.h=0;push(i,{x:0,y:0,h:0});if(!i)jump(false)}
@@ -109,7 +128,7 @@ function join(m){var i=seat.findIndex(function(s){return s&&s.id===m.id}),n=clea
  if(i<0){i=seat.indexOf(null);if(i<0)return;seat[i]={id:m.id,name:n||'Player '+(i+1),at:0,inAt:0,last:null};if(window.CUBI_MP)CUBI_MP.set(i,{id:m.id,name:seat[i].name});badge()}
  else if(n&&n!==seat[i].name){seat[i].name=n;if(window.CUBI_MP)CUBI_MP.rename(i,n);badge()}
  seat[i].at=Date.now()}
-function watch(){var n=Date.now();seat.forEach(function(s,i){if(!s)return;if(n-s.at>9000){drop(i);return}if(s.last&&(s.last.x||s.last.y||s.last.h)&&n-s.inAt>1200)still(i)});tell(false)}
+function watch(){var n=Date.now();seat.forEach(function(s,i){if(!s||s.remote)return;if(n-s.at>9000){drop(i);return}if(s.last&&(s.last.x||s.last.y||s.last.h)&&n-s.inAt>1200)still(i)});tell(false)}
 function hear(m){if(!m||typeof m.id!=='string'||m.id.length>20)return;
  if(m.t==='hi'){join(m);tell(true);return}
  var i=seat.findIndex(function(s){return s&&s.id===m.id});if(i<0)return;var me=seat[i];me.at=Date.now();

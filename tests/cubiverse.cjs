@@ -20,6 +20,7 @@ C.open(el(),'elsie',()=>exits++);on.message({origin:'x',source:win,data:{type:'c
 on.message({origin:'evil',source:win,data:{type:'cubiverse:exit'}});assert.equal(exits,1);on.message({origin:'x',source:win,data:{type:'cubiverse:exit'}});assert.equal(exits,2);assert(!C.isOpen());
 const hub=fs.readFileSync('hub/index.html','utf8');assert.match(hub,/fos-cubiverse-r\d+\.js/);assert.match(hub,/FOSCubiverse\.busy\(\)/);
 for(const n of ['emma','elsie'])assert.match(fs.readFileSync(`hub/fos-${n}.js`,'utf8'),new RegExp(`FOSCubiverse\\.open\\([^,]+, '${n}'`));
+assert.match(layer,/tvMulti/);assert.match(layer,/function remoteSeat/);assert.match(layer,/if\(!s\|\|s\.remote\)return/);
 // Phone controller: codes, private session, allowed keys only, and a stick that stops if the phone drops out.
 const L={};L.window=L;vm.runInNewContext(fs.readFileSync('hub/cubiverse/link.js','utf8'),{window:L,crypto:require('node:crypto').webcrypto,Uint32Array});
 for(let i=0;i<200;i++){const c=L.CubiLink.newCode();assert.equal(L.CubiLink.clean(c),c);assert.equal(c.length,5);}assert.equal(L.CubiLink.clean(' ab-2<c>d9 '),'AB2CD');

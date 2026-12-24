@@ -46,3 +46,5 @@ The Cubiverse menu on the TV shows a QR code and a five-character code. The phon
 
 `scripts/cubiverse-tv/gfx.js` uses the train set's recipe: warm sun, soft shadows, materials that reflect light, correct colour. Small blocks are merged so there is less to draw.
 The picture has five quality levels and drops one whenever play falls below 24 frames a second. `?fps` shows the level and `?hold` stops it dropping.
+
+The menu's **Multiplayer** tile opens a joining screen with a large QR code, the four places and a switch for the TV remote to be a player of its own (otherwise it shares player 1 with the first phone).
