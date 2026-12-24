@@ -16,3 +16,9 @@
 - Page policy: 'self' added to script-src and media-src only.
 - Not yet verified: frame rate, sound and film playback on the physical Living Room TV, and the phone-to-TV path over live Realtime.
 - Validation: node tests/atmosphere-unicorn.cjs, plus the two existing Atmosphere tests.
+
+## Christmas on Home
+- The Christmas card and hero use the living-room picture (`hub/christmas/home-tree-card.jpg`, `home-tree.webp`), the same artwork as the Christmas at the Olatoyes scene.
+- One "Christmas at Home" slide follows the welcome slide while the season is active. It is added in code (`fosChristmasSpotlight`), not in the `spotlight` table, so it disappears by itself after 6 January 2027. OK opens the scene; Back returns to the slide.
+- The temporary diagnostic label is hidden while Christmas screens are open. It still shows elsewhere.
+- Validation: node tests/christmas-home.cjs
