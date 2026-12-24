@@ -30,4 +30,9 @@ assert.match(layer,/if\(i<0\)return;var me=seat\[i\]/);assert.match(layer,/n-s\.
 for(const f of ['mp.js','gfx.js'])assert(page.includes(fs.readFileSync('scripts/cubiverse-tv/'+f,'utf8')),'Rebuild: '+f);
 for(const c of ['MP.begin()','MP.control(dt)','MP.render(dt)','MP.hold()','MP.end()','if(e.human)return false','Math.max(0,Math.min(.05'])assert(page.includes(c),c);
 assert(page.includes('set joy(v){joy=v}'));
+// Home: one card after Emma's World, one slide after the welcome, pictures present, saved rows win.
+const hc={};vm.runInNewContext(fs.readFileSync('hub/cubiverse/home-card.js','utf8'),{window:hc});const HC=hc.FOSCubiverseHome;
+const cs=[{dest:'home'},{dest:'elsie'},{dest:'emma'},{dest:'watch'}];HC.place(cs);HC.place(cs);assert.equal(cs.map(c=>c.dest).join(),'home,elsie,emma,cubiverse,watch');
+const sl=[{welcome:true,dest:null},{dest:'emma'}];HC.placeSlide(sl);HC.placeSlide(sl);assert.equal(sl.map(c=>c.dest).join(),',cubiverse,emma');for(const f of [HC.card.img,HC.card.hero,HC.slide.thumb])assert(fs.existsSync('.'+f),f);
+const sf=fs.readFileSync('hub/surface.js','utf8');for(const x of ["viewId: 'view-cubiverse'","dest === 'cubiverse' && typeof window.fosCubiverseOpen",'if (!cubiverseSaved && next.length'])assert(sf.includes(x),x);
 console.log('PASS: Cubiverse build in step, games present, separate saves, open, Back, exit and origin check.');

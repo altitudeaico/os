@@ -1,6 +1,6 @@
 # Cubiverse on the Family TV
 
-Elsie and Emma's game, opened from the Cubiverse tile in Emma's World and Elsie's World.
+Elsie and Emma's game, opened from its Home card, its Home feature slide, or the Cubiverse tile in Emma's World and Elsie's World. The card and slide can be renamed, moved or hidden in Home control (`hub/cubiverse/home-card.js`). From Home, saves are shared by the family.
 
 - Remote: arrows move, OK jumps or chooses, Back goes to the game menu and then back to the World.
 - Games: Rainbow Obby, Sky Race, Coin Rush, Tower Climb, Colour Rush, Red Light Green Light, Tag.

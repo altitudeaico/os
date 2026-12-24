@@ -22,4 +22,9 @@ g.addEventListener('message',function(e){if(!frame||e.origin!==g.location.origin
   if(e.data.type==='cubiverse:ready'){ready=true;try{frame.contentWindow.focus();}catch(x){}}
   else if(e.data.type==='cubiverse:exit')leave();});
 g.FOSCubiverse={open:open,close:close,keys:keys,isOpen:function(){return !!box;},busy:function(){return !!box;}};
+/* From Home: the card or the feature slide. Leaving goes back to whichever one opened it. */
+g.fosCubiverseOpen=function(){var v=document.getElementById('view-cubiverse');if(!v){v=document.createElement('section');v.id='view-cubiverse';document.body.appendChild(v);}
+  v.style.cssText='position:fixed;inset:0;z-index:500;background:#e9e2ff;display:block;';_inDestination=true;
+  open(v,'family',function(){v.style.display='none';g.onWatchExit();});};
+g.fosCubiverseKey=keys;
 })(window);
