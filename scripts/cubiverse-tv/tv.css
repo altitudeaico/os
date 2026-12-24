@@ -14,6 +14,7 @@ html,body{cursor:none}
 #hub .games>.tv-game{display:flex!important;flex-direction:column;min-height:0;min-width:0;overflow:hidden;text-align:left}
 #hub .games>.tv-game .thumb{flex:1 1 0;min-height:0;height:auto!important;aspect-ratio:auto!important;width:100%}
 #tvLook{font:700 2.8vh Fredoka,sans-serif;padding:1.4vh 1.6vw;border:0;border-radius:2vh;background:#FF4F93;color:#fff}
+#tvMusic{font:700 2.5vh Fredoka,sans-serif;padding:1.1vh 1.4vw;margin-top:1.2vh;border:0;border-radius:2vh;background:#EDE7FF;color:#4B2FA8}
 #tvFoot{grid-column:1/3;grid-row:3;align-self:center;text-align:center;font:600 2.6vh Fredoka,sans-serif;color:#4B3F78}
 .tv-focus{outline:.7vh solid #6B3CF0!important;outline-offset:.5vh;transform:scale(1.03);z-index:3;position:relative}
 #res .tv-focus,#menu .tv-focus,#ask .tv-focus{outline-color:#FF4F93!important}

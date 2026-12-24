@@ -38,6 +38,11 @@ swap('red light','if(b.fin)return;b.stopAt-=dt;','if(b.fin)return;if(b.human){if
 swap('phone delay','g.turn>.45','g.turn>.75');
 swap('tag','(d(a,it)+(a===me?-4:0))-(d(b,it)+(b===me?-4:0))','(d(a,it)+(a===me&&!it.human?-4:0))-(d(b,it)+(b===me&&!it.human?-4:0))');
 {const i=h.indexOf('window.__cube={'),mp=here('mp.js');h=h.slice(0,i)+mp+h.slice(i);}
-// 6. The TV layer.
-swap('head end','</style>\n</head>','</style>\n<style>\n'+here('tv.css')+'</style>\n<script>\n'+here('gfx.js')+'</script>\n<script>\n'+here('tv.js')+'</script>\n</head>');
+// 6. The soundtrack replaces the built-in tunes, and the sound effects are lifted to sit over it.
+swap('song','function setSong(k){','function setSong(k){if(window.CUBI_MUSIC)CUBI_MUSIC.play(k);');
+swap('old tunes','function sched(){const S=SONG','function sched(){if(window.CUBI_MUSIC)return;const S=SONG');
+swap('song name','if(musicOn&&SONGS[id])setTimeout','if(musicOn&&!window.CUBI_MUSIC&&SONGS[id])setTimeout');
+swap('effects','const m=a.createGain();m.gain.value=1;const comp','const m=a.createGain();m.gain.value=window.CUBI_MUSIC?2.2:1;const comp');
+// 7. The TV layer.
+swap('head end','</style>\n</head>','</style>\n<style>\n'+here('tv.css')+'</style>\n<script>\n'+here('gfx.js')+'</script>\n<script>\n'+here('tv.js')+'</script>\n<script>\n'+here('music.js')+'</script>\n</head>');
 const out=path.join(__dirname,'../../hub/cubiverse/index.html');fs.writeFileSync(out,h);console.log('Built',out,(h.length/1e6).toFixed(1)+' MB');

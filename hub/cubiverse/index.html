@@ -294,6 +294,7 @@ html,body{cursor:none}
 #hub .games>.tv-game{display:flex!important;flex-direction:column;min-height:0;min-width:0;overflow:hidden;text-align:left}
 #hub .games>.tv-game .thumb{flex:1 1 0;min-height:0;height:auto!important;aspect-ratio:auto!important;width:100%}
 #tvLook{font:700 2.8vh Fredoka,sans-serif;padding:1.4vh 1.6vw;border:0;border-radius:2vh;background:#FF4F93;color:#fff}
+#tvMusic{font:700 2.5vh Fredoka,sans-serif;padding:1.1vh 1.4vw;margin-top:1.2vh;border:0;border-radius:2vh;background:#EDE7FF;color:#4B2FA8}
 #tvFoot{grid-column:1/3;grid-row:3;align-self:center;text-align:center;font:600 2.6vh Fredoka,sans-serif;color:#4B3F78}
 .tv-focus{outline:.7vh solid #6B3CF0!important;outline-offset:.5vh;transform:scale(1.03);z-index:3;position:relative}
 #res .tv-focus,#menu .tv-focus,#ask .tv-focus{outline-color:#FF4F93!important}
@@ -406,7 +407,7 @@ function jump(on){if(on===okHeld)return;okHeld=on;var b=$('jumpB');if(b)b.dispat
 function hop(){var b=$('jonB'),id=(window.__cube&&__cube.G||{}).id;if(id!=='tower'||!b||!b.classList.contains('on'))return false;b.dispatchEvent(new Event('pointerdown',{cancelable:true}));return true}
 function action(){var ids=['actB','buyB','eatB'];for(var i=0;i<ids.length;i++)if(shown($(ids[i])))return $(ids[i]);return null}
 
-function choices(p){var sel={hub:'#tvLook,#gameList>.tv-game',res:'#againB,#homeB',menu:'#menu button',ask:'#askOk,#askNo',oops:'#oops button',tvLobby:'#tvLobby button'}[p];
+function choices(p){var sel={hub:'#tvLook,#tvMusic,#gameList>.tv-game',res:'#againB,#homeB',menu:'#menu button',ask:'#askOk,#askNo',oops:'#oops button',tvLobby:'#tvLobby button'}[p];
  return sel?[].slice.call(document.querySelectorAll(sel)).filter(shown):[]}
 function focus(e){if(cur)cur.classList.remove('tv-focus');cur=e;if(e){e.classList.add('tv-focus');if(curPanel==='menu')e.scrollIntoView({block:'nearest'});if(e.dataset.tv&&e.id!=='tvMulti')lastGame=e.dataset.tv}}
 function start(p){var c=choices(p);focus(p==='hub'?(c.find(function(b){return b.dataset.tv===(lastGame||GAMES[0][0])})||c[0]):c[0])}
@@ -523,6 +524,44 @@ function speed(){var n=0,t0=performance.now(),R=window.CUBI_RENDERER,low=0,step=
   if(curPanel==='play'&&Date.now()-panelAt>4000&&!document.hidden){low=fps<24?low+1:0;if(low>=2&&step<4&&!q.has('hold')){step=Math.min(4,step+(fps<13?2:1));low=0;try{sessionStorage.setItem('cubi-tv-step',step)}catch(e){}set()}}
   if(box)box.textContent=Math.round(fps)+' fps · level '+(5-step)+' of 5 · '+R.info.render.calls+' draws'}
  requestAnimationFrame(tick)})()}
+})();
+</script>
+<script>
+/* Cubiverse soundtrack: Bolaji's Suno tracks in /hub/cubiverse/music. The game says which song it wants
+   (setSong) and this plays it. Each file has its opening, then a loop; the two numbers are where the
+   loop starts and ends in seconds. Made by scripts/cubiverse-tv/loops.py. */
+(function(){'use strict';
+var DIR='/hub/cubiverse/music/',LOOP={
+ 'obby-1':[4.9149,24.4546],'obby-2':[12.1479,39.1177],'race-1':[30.3059,76.2758],'race-2':[16.0228,56.4051],
+ 'coins-1':[8.6301,37.1702],'coins-2':[7.2717,26.3371],'tower-1':[18.0719,48.2984],'tower-2':[8.604,27.4243],
+ 'color-1':[10.7257,38.9551],'color-2':[10.7286,34.9221]};
+/* Two versions take turns, a new one each round. Red Light and Tag borrow until their own tracks are made. */
+var SONGS={hub:['hub-1'],obby:['obby-1','obby-2'],race:['race-1','race-2'],coins:['coins-1','coins-2'],tower:['tower-1','tower-2'],color:['color-1','color-2'],
+ rlgl:['color-2','color-1'],tag:['coins-2','coins-1']};
+var FULL=.5,MENU=.42,AGAIN=.2,RESULT=.22,ac=null,out=null,now=null,want='',on=true,turn={},menuAt=0,menuPlays=0,kept={},halted=false,ticket=0;
+function ready(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}out=ac.createGain();out.connect(ac.destination)}return ac}
+function load(f){if(!kept[f])kept[f]=fetch(DIR+f+'.mp3').then(function(r){if(!r.ok)throw Error(f);return r.arrayBuffer()}).then(function(b){return new Promise(function(y,n){ac.decodeAudioData(b,y,n)})}).catch(function(e){delete kept[f];throw e});
+ /* Only the menu theme and the current track stay in memory. */
+ Object.keys(kept).forEach(function(k){if(k!==f&&k!=='hub-1')delete kept[k]});return kept[f]}
+function to(g,v,s){var t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(v,t+s)}
+function stop(){ticket++;if(!now)return;var n=now;now=null;if(n.key==='hub')menuAt=n.at+ac.currentTime-n.t0;to(n.g,0,.5);try{n.src.stop(ac.currentTime+.6)}catch(e){}}
+function level(){return now.key==='hub'?(menuPlays?AGAIN:MENU):FULL}
+function begin(){stop();if(!on||!want||!ready())return;var key=want,L=SONGS[key],f=L[(turn[key]||0)%L.length],id=ticket;
+ load(f).then(function(b){if(id!==ticket)return;var s=ac.createBufferSource(),g=ac.createGain(),p=LOOP[f],at=0;s.buffer=b;s.connect(g);g.connect(out);
+  if(p){s.loop=true;s.loopStart=p[0];s.loopEnd=p[1]}
+  else{at=menuAt<b.duration-4?menuAt:0;s.onended=function(){if(now&&now.src===s){now=null;menuAt=0;menuPlays++;begin()}}}
+  now={key:key,file:f,src:s,g:g,at:at,t0:ac.currentTime};g.gain.value=0;s.start(0,at);to(g,level(),at?.8:.05)}).catch(function(){})}
+function play(k){if(!SONGS[k])k='hub';if(k===want&&k==='hub')return;want=k;turn[k]=(k in turn)?turn[k]+1:0;begin()}
+function set(v){on=v;try{CUBI_STORE.setItem('cube-tv-music',v?'1':'0')}catch(e){}if(v)begin();else stop();label()}
+function label(){var b=document.getElementById('tvMusic');if(b)b.textContent=on?'🎵 Music: On':'🔇 Music: Off'}
+/* The music stops dead on RED and picks up where it was on GREEN. It also stops if the TV shows something else. */
+function watch(){if(!ac)return;var G=(window.__cube||{}).G,r=document.getElementById('res'),done=!!r&&getComputedStyle(r).display!=='none',
+  red=!!G&&G.id==='rlgl'&&G.light==='red'&&!done&&want==='rlgl',hold=red||document.hidden;
+ if(hold!==halted){halted=hold;if(hold)ac.suspend();else ac.resume()}else if(!hold&&ac.state==='suspended')ac.resume();
+ if(now&&now.key!=='hub'&&now.low!==done){now.low=done;to(now.g,done?RESULT:FULL,done?.4:.2)}}
+try{on=CUBI_STORE.getItem('cube-tv-music')!=='0'}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='tvMusic';b.onclick=function(){set(!on)};document.querySelector('#hub .me').appendChild(b);label();if(!want)play('hub');setInterval(watch,60)});
+window.CUBI_MUSIC={play:play,songs:SONGS,loops:LOOP,state:function(){return {want:want,file:now&&now.file,on:on,halted:halted,ctx:ac&&ac.state,gain:now&&now.g.gain.value,pos:now&&now.at+ac.currentTime-now.t0,out:out,ac:ac}}};
 })();
 </script>
 </head>
@@ -1598,7 +1637,7 @@ function drawPreviewRaw(){if(pAv)PS.remove(pAv.g);pAv=makeAvatar(AV);PS.add(pAv.
 /* ---------- sound ---------- */
 let AC=null,musicOn=store.get('cube-music',true),mT=null,nextT=0,step=0;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state!=='running'&&AC.state!=='closed')try{AC.resume()}catch(e){}return AC}
-var MOUTN=null,CHOIRON=store.get('cube-choir',true);function MOUT(){const a=AC;if(MOUTN&&MOUTN.context===a)return MOUTN;try{const m=a.createGain();m.gain.value=1;const comp=a.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;m.connect(comp).connect(a.destination);const cv=a.createConvolver(),len=Math.floor(a.sampleRate*2.2),ir=a.createBuffer(2,len,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}cv.buffer=ir;const wet=a.createGain();wet.gain.value=.32;m.connect(cv);cv.connect(wet).connect(comp);MOUTN=m}catch(_){return a.destination}return MOUTN}
+var MOUTN=null,CHOIRON=store.get('cube-choir',true);function MOUT(){const a=AC;if(MOUTN&&MOUTN.context===a)return MOUTN;try{const m=a.createGain();m.gain.value=window.CUBI_MUSIC?2.2:1;const comp=a.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;m.connect(comp).connect(a.destination);const cv=a.createConvolver(),len=Math.floor(a.sampleRate*2.2),ir=a.createBuffer(2,len,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}cv.buffer=ir;const wet=a.createGain();wet.gain.value=.32;m.connect(cv);cv.connect(wet).connect(comp);MOUTN=m}catch(_){return a.destination}return MOUTN}
 function pad(notes,t,d,v){const a=AC;try{const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.25);g.gain.setValueAtTime(v,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);lp.connect(g).connect(MOUT());notes.forEach(n=>[-6,6].forEach(dt=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=mf(n);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+d+.05)}))}catch(_){}}
 function choir(notes,t,d,v){const a=AC;try{const out=a.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(v,t+Math.min(.35,d*.3));out.gain.setValueAtTime(v,t+d*.75);out.gain.linearRampToValueAtTime(0,t+d);out.connect(MOUT());
   const f1=a.createBiquadFilter();f1.type='bandpass';f1.frequency.value=320;f1.Q.value=6;const f2=a.createBiquadFilter();f2.type='bandpass';f2.frequency.value=800;f2.Q.value=8;const g2=a.createGain();g2.gain.value=.45;const mix=a.createGain();mix.gain.value=3.2;mix.connect(f1).connect(out);mix.connect(f2).connect(g2).connect(out);
@@ -1666,8 +1705,8 @@ const SONGS={
    mel:[84,_,79,81,84,_,86,_,84,81,79,_,76,_,_,_,81,_,79,76,79,_,84,_,86,84,81,79,84,_,_,_],lw:'triangle',ld:.12,lv:.05,k:'x...x...',kv:.3,cl:'..x...x.',clv:.04,h:'.x.x.x.x',hv:.01,bl:'.......x'}};
 SONGS.fashion=SONGS.dti;
 let SONG=SONGS.hub,SONGK='hub';
-function setSong(k){if(k==='hang'&&store.get('cube-halloween',false))k='spooky';if(typeof isXmas==='function'&&isXmas()&&k&&k.indexOf('xmas')!==0){k=(['hub','obby','hang','coins','race','winter','sweet'].includes(k))?'xmas':'xmas2'}const S=SONGS[k]||SONGS.hub;if(S===SONG)return;SONG=S;SONGK=k;step=0;if(AC)nextT=Math.max(nextT,AC.currentTime+.05)}
-function sched(){const S=SONG,e=60/S.bpm/2;while(nextT<AC.currentTime+.15){const bar=Math.floor(step/8)%S.ch.length,st=step%8,t=nextT;
+function setSong(k){if(window.CUBI_MUSIC)CUBI_MUSIC.play(k);if(k==='hang'&&store.get('cube-halloween',false))k='spooky';if(typeof isXmas==='function'&&isXmas()&&k&&k.indexOf('xmas')!==0){k=(['hub','obby','hang','coins','race','winter','sweet'].includes(k))?'xmas':'xmas2'}const S=SONGS[k]||SONGS.hub;if(S===SONG)return;SONG=S;SONGK=k;step=0;if(AC)nextT=Math.max(nextT,AC.currentTime+.05)}
+function sched(){if(window.CUBI_MUSIC)return;const S=SONG,e=60/S.bpm/2;while(nextT<AC.currentTime+.15){const bar=Math.floor(step/8)%S.ch.length,st=step%8,t=nextT;
   const bo=S.bp[st];if(bo!=null)tone(S.bw,mf(S.bass[bar]+bo+12),t,e*1.6,S.bv);
   if(S.cs.includes(st))S.ch[bar].forEach(n=>tone(S.cw,mf(n),t,S.cd,S.cv));if(st===0&&S.pad!==0){pad(S.ch[bar],t,e*8,S.pad||.004);if(CHOIRON)choir(S.ch[bar],t,e*8,S.choir||.02)}
   let m=null;if(S.mel)m=S.mel[step%S.mel.length];else if(S.arp){const c=S.ch[bar],i=S.arp[st];m=c[i%c.length]+12*(1+Math.floor(i/c.length))}if(m)tone(S.lw,mf(m),t,S.ld,S.lv);
@@ -2650,7 +2689,7 @@ function info(t){if(window.CUBI_MP&&CUBI_MP.quiet)t="";$('hInfo').innerHTML=t}fu
 
 /* ---------- game flow ---------- */
 let raf=0,last=0,ended=false;
-function startGame(id){showHubOff();try{runPad(false)}catch(_){}$('placesB').style.display=id==='paris'?'':'none';SNOWP=null;$('actB').style.display='none';$('dhud').style.display='none';$('dress').style.display='none';$('game').classList.remove('dressing');$('buyB').style.display='none';$('bagB').style.display=id==='plush'?'':'none';$('vote').style.display='none';setSong(id);if(musicOn&&SONGS[id])setTimeout(()=>toast('🎵 Now playing: '+(SONG&&SONG.name||SONGS[id].name),2),400);$('nav').style.display='none';$('chatBar').style.display='none';$('game').classList.remove('chatting');Object.keys(DP).forEach(k=>DP[k]=false);$('dpad').querySelectorAll('button').forEach(b=>b.classList.remove('on'));$('chatLog').innerHTML='';$('menu').style.display='none';if(BM.on){BM.on=false;$('buildBar').style.display='none'}BM.ghost=null;BM.gk='';hiObj=null;$('game').classList.add('on');$('res').style.display='none';ended=false;T=0;camYaw=0;camPitch=.44;camDist=20;banner('');info('');right('');$('toast').style.display='none';$('emoBar').style.display='none';
+function startGame(id){showHubOff();try{runPad(false)}catch(_){}$('placesB').style.display=id==='paris'?'':'none';SNOWP=null;$('actB').style.display='none';$('dhud').style.display='none';$('dress').style.display='none';$('game').classList.remove('dressing');$('buyB').style.display='none';$('bagB').style.display=id==='plush'?'':'none';$('vote').style.display='none';setSong(id);if(musicOn&&!window.CUBI_MUSIC&&SONGS[id])setTimeout(()=>toast('🎵 Now playing: '+(SONG&&SONG.name||SONGS[id].name),2),400);$('nav').style.display='none';$('chatBar').style.display='none';$('game').classList.remove('chatting');Object.keys(DP).forEach(k=>DP[k]=false);$('dpad').querySelectorAll('button').forEach(b=>b.classList.remove('on'));$('chatLog').innerHTML='';$('menu').style.display='none';if(BM.on){BM.on=false;$('buildBar').style.display='none'}BM.ghost=null;BM.gk='';hiObj=null;$('game').classList.add('on');$('res').style.display='none';ended=false;T=0;camYaw=0;camPitch=.44;camDist=20;banner('');info('');right('');$('toast').style.display='none';$('emoBar').style.display='none';
   $('hintR').style.display='';G=Object.assign({id},GAME[id==='obby'&&isXmas()?'xobby':id]);G.killY=G.killY??-40;try{G.build()}catch(err){oops(err);return}if(id==='hang')try{applyTOD()}catch(_){}else{try{xmasAny()}catch(_){}try{funObstacles()}catch(_){}}try{snowStart();weatherStart()}catch(e){}if(!me.tag)nameTag(me,NAME||'You','#FFE066');if(G.how){$('howT').textContent=(GAMES.find(x=>x.id===id)||{n:id==='wrestle'?'Wrestling Stadium':id}).n;$('howL').innerHTML=G.how.map(t=>'<li>'+t+'</li>').join('');$('howB').textContent='Let\'s go!';$('how').style.display='block';clearTimeout(window.__howT);window.__howT=setTimeout(()=>$('how').style.display='none',7000)}camT.copy(me.p);MP.begin();resize3D();cancelAnimationFrame(raf);last=performance.now();gameOn=true;raf=requestAnimationFrame(loop)}
 function showHubOff(){['hub','edit'].forEach(id=>$(id).classList.remove('on'))}
 function stopGame(){MP.end();try{const sb=document.getElementById('swordB');if(sb)sb.style.display='none'}catch(_){}try{mallBarSet([]);MBKEY='';hsEyes(false);runPad(false)}catch(_){}$('placesB').style.display='none';try{dcEnd()}catch(e){}$('wrB').style.display='none';roomLeave();if(typeof DTI!=='undefined'&&DTI&&DTI.orig&&DTI.phase!=='dressing'){AV=DTI.orig;DTI.orig=null;saveAll()}if(typeof DTI!=='undefined'&&DTI&&DTI.phase!=='dressing')DTIFREE=false;if(DRIVE)exitCar();BM.on=false;$('buildBar').style.display='none';$('nav').style.display='none';$('chatBar').style.display='none';$('how').style.display='none';gameOn=false;cancelAnimationFrame(raf);$('game').classList.remove('on');me=null;G=null;scene=null;BONUS=null}
