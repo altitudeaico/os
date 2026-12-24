@@ -16,7 +16,7 @@ var AMBIENCE=[
 {name:'Christmas at the Olatoyes',text:'Firelight, the tree and the train',img:'/hub/christmas/home-tree-card.jpg',command:{action:'scene',value:'heritage'}},
 {name:'Butterflii Christmas',text:'The enchanted art gallery',img:'/hub/christmas/ambience/butterflii.jpg',command:{action:'scene',value:'butterflii'}},
 {name:'Talking Unicorn',text:'Press OK to hear her talk',img:'/hub/christmas/ambience/unicorn.jpg',pos:'center 10%',command:{action:'unicornTalk'}},
-{name:'Christmas film',text:'One minute, with music',img:'/hub/christmas/ambience/film.jpg',command:{action:'film'}}];
+{name:'The Unicorn and the Butterfly',text:'A film by Emma · 3 minutes 30',img:'/hub/christmas/ambience/unicorn-butterfly.jpg',command:{action:'film',value:'unicorn-butterfly'}}];
 function atmosphere(command,i){g.FOSAtmosphere.open(view,function(){detail('ambience');focus(i);});g.FOSAtmosphere.command(command).catch(function(){});}
 function reveal(on){view.style.display=on?'block':'none';}
 // One Christmas slide on Home, in season only.

@@ -1,15 +1,16 @@
 /* Atmosphere TV adapter. Only enum/boolean commands; never accepts remote URLs or files. */
 (function(g){
 'use strict';
-const scenes=['heritage','butterflii','unicorn'],effects=['snow','magical','memories','branding','paused'];
+const scenes=['heritage','butterflii','unicorn'],films=['unicorn-butterfly','christmas-at-home'],effects=['snow','magical','memories','branding','paused'];
 let film=false,frame=null,ready=false,back=null,queue=[],pending=new Map(),serial=0;
-const origin=g.location.origin, src='/hub/atmosphere/?tv=1&v=20261224093000';
+const origin=g.location.origin, src='/hub/atmosphere/?tv=1&v=20261224104000';
 function validate(p){
  if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Invalid Atmosphere command');
  const a=p.action,v=p.value;
  if(a==='scene'&&scenes.includes(v))return {action:a,value:v};
  if(effects.includes(a)&&typeof v==='boolean')return {action:a,value:v};
  if(a==='volume'&&Number.isInteger(v)&&v>=0&&v<=100)return {action:a,value:v};
+ if(a==='film'&&films.includes(v))return {action:a,value:v};
  if(a==='trainFast'&&typeof v==='boolean')return {action:a,value:v};
  if(['unicornTalk','trainToot','film','filmStop','play','pause','next','previous','nextMemory','booth','localMemories','setup','display'].includes(a)&&v===undefined)return {action:a};
  throw Error('Unsupported Atmosphere command');
