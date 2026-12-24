@@ -22,3 +22,7 @@
 - One "Christmas at Home" slide follows the welcome slide while the season is active. It is added in code (`fosChristmasSpotlight`), not in the `spotlight` table, so it disappears by itself after 6 January 2027. OK opens the scene; Back returns to the slide.
 - The temporary diagnostic label is hidden while Christmas screens are open. It still shows elsewhere.
 - Validation: node tests/christmas-home.cjs
+
+## Christmas ambience menu
+- Four picture cards: living room, Butterflii, Talking Unicorn and the film. They replace the three drawn scenes (fireplace, winter evening, tree lights) and the general Atmosphere card. The drawn scenes remain in `fos-christmas-ambience.js`, which the singalong and the phone ambience page still use.
+- The diagnostic label is off by default everywhere. Add `?debug=1` to /hub/ to show it. The red STARTUP STALLED notice still appears if boot fails.
