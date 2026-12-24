@@ -166,6 +166,17 @@ function emmaBuildHTML() {
     '</div>' +
 
     // Expanded overlay host (Today / Playlist render into here)
+    // Cubiverse sits on the right so the left-hand stack keeps its height
+    '<div class="emma-card emma-film-card emma-cubiverse-tile" id="emma-cubiverse-card">' +
+      '<div class="emma-card-head">Cubiverse <span class="emma-card-open">OK</span></div>' +
+      '<div class="emma-film-row">' +
+        '<div class="emma-film-thumb" style="background-image:url(/hub/cubiverse/tile.jpg);"></div>' +
+        '<div class="emma-film-meta">' +
+          '<div class="emma-film-title">Play Cubiverse</div>' +
+          '<div class="emma-film-sub">Made by Emma and Elsie</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
     '<div class="emma-overlay" id="emma-overlay" style="display:none;"></div>' +
 
     '<div class="emma-clock" id="emma-clock"><span id="emma-clock-time"></span></div>' +
@@ -181,6 +192,7 @@ function emmaInjectStyles() {
     '.emma-slide{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 1.6s ease-in-out;}' +
     '.emma-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(20,0,13,0.75) 0%,rgba(20,0,13,0.2) 30%,transparent 55%),linear-gradient(to top,rgba(20,0,13,0.6) 0%,transparent 40%);}' +
 
+    '.emma-cubiverse-tile{position:absolute;right:clamp(20px,3.5vw,50px);bottom:19vh;width:clamp(210px,22vw,360px);z-index:4;}' +
     '.emma-stack{position:absolute;left:clamp(20px,3.5vw,60px);bottom:clamp(20px,5vh,70px);display:flex;flex-direction:column;gap:clamp(10px,1.6vh,20px);width:clamp(300px,30vw,460px);z-index:4;}' +
     '.emma-card{background:rgba(20,0,13,0.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,110,199,0.28);border-radius:18px;padding:clamp(12px,1.3vw,20px);transition:all 0.18s;}' +
     '.emma-card-head{color:#ff6ec7;font-size:clamp(11px,0.85vw,15px);font-weight:800;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:0.7em;display:flex;justify-content:space-between;align-items:center;}' +
@@ -416,6 +428,8 @@ function emmaFocusMain(focusId) {
   var reelsCard = document.getElementById('emma-reels-card');
   // play() must start inside the OK key press (TV autoplay rule)
   if (reelsCard && emmaState.reels.length) fm.register('emma-reels', reelsCard, function () { emmaOpenReels(0); });
+  var cubi = document.getElementById('emma-cubiverse-card');
+  if (cubi && window.FOSCubiverse) fm.register('emma-cubiverse', cubi, function () { emmaOpenCubiverse(); });
   if (prev) fm.register('ctrl-prev', prev, function () { emmaPlayIdx(emmaState.musicIdx - 1); });
   if (play) fm.register('ctrl-play', play, function () { emmaTogglePlay(); });
   if (next) fm.register('ctrl-next', next, function () { emmaPlayIdx(emmaState.musicIdx + 1); });
@@ -560,6 +574,20 @@ function emmaOpenReels(start) {
   });
   emmaPlayReel(start || 0);
 }
+/* ══ CUBIVERSE: the girls' own game, full screen ══ */
+function emmaOpenCubiverse() {
+  var resume = !!emmaState.playing;
+  if (resume) emmaTogglePlay();
+  emmaState.nav.push('emma-cubiverse', 'emma-cubiverse', null, function () {
+    window.FOSCubiverse.close();
+    if (resume && !emmaState.playing) emmaTogglePlay();
+  });
+  window.FOSCubiverse.open(document.getElementById('view-emma'), 'emma', function () {
+    var restored = emmaState.nav.back();
+    if (restored) emmaFocusMain(restored.focusId || 'emma-cubiverse');
+  });
+  emmaSetHint('');
+}
 function emmaPlayReel(i) {
   var n = emmaState.reels.length; if (!n) return;
   i = ((i % n) + n) % n;
@@ -628,6 +656,7 @@ function refreshPlaylistMarks() {
 function emmaUpdateHint() {
   var id = emmaState.focus.currentId;
   if (id === 'emma-itin') emmaSetHint('OK  Open today');
+  else if (id === 'emma-cubiverse') emmaSetHint('OK  Play Cubiverse');
   else if (id === 'ctrl-list') emmaSetHint('OK  Open playlist');
   else if (id === 'photo') emmaSetHint('\u25c0\u25b6  Change photo');
   else if (id && id.indexOf('ctrl-') === 0) emmaSetHint('OK  Play / pause    \u25c0\u25b6  Move');
@@ -650,6 +679,7 @@ function emmaStartPoll() {
 }
 
 function emmaCleanup() {
+  if (window.FOSCubiverse) window.FOSCubiverse.close();
   if (emmaState.slideTimer) { clearInterval(emmaState.slideTimer); emmaState.slideTimer = null; }
   if (emmaState.clockTimer) { clearInterval(emmaState.clockTimer); emmaState.clockTimer = null; }
   if (emmaState.pollTimer) { clearInterval(emmaState.pollTimer); emmaState.pollTimer = null; }
@@ -661,6 +691,7 @@ function emmaHandleKey(key, code) {
   if (!emmaState.focus || !emmaState.nav) return false;
   var isBack = code === 4 || code === 27 || key === 'Escape' || key === 'GoBack';
   var view = emmaState.nav.currentView();
+  if (view === 'emma-cubiverse' && window.FOSCubiverse.isOpen()) return window.FOSCubiverse.keys(key, code);
 
   if (isBack) {
     if (view === 'emma-main') {
@@ -700,6 +731,14 @@ function emmaHandleKey(key, code) {
   }
 
   // Photo canvas: LEFT/RIGHT changes photo directly
+  // Cubiverse tile: Right from the last music button, Down from the photo, Left to go back
+  if (view === 'emma-main' && window.FOSCubiverse) {
+    var at = emmaState.focus.currentId, to = '';
+    if (at === 'ctrl-list' && (key === 'ArrowRight' || code === 39)) to = 'emma-cubiverse';
+    else if (at === 'photo' && (key === 'ArrowDown' || code === 40)) to = 'emma-cubiverse';
+    else if (at === 'emma-cubiverse' && (key === 'ArrowLeft' || code === 37)) to = 'ctrl-list';
+    if (to) { emmaState.focus.focus(to); emmaState.nav.markFocus(to); emmaUpdateHint(); return true; }
+  }
   if (view === 'emma-main' && emmaState.focus.currentId === 'photo') {
     if (key === 'ArrowLeft' || code === 37) { emmaPrevPhoto(); return true; }
     if (key === 'ArrowRight' || code === 39) { emmaNextPhoto(); return true; }
