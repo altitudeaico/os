@@ -1177,7 +1177,7 @@ async function handleHubCommand(cmd) {
         if(!Number.isFinite(Date.parse(cmd.issued_at))||Math.abs(Date.now()-Date.parse(cmd.issued_at))>60000)throw Error('Expired Atmosphere command');
         if(!window.FOSAtmosphere||!window.FOSChristmas.active())throw Error('Christmas Atmosphere is unavailable');
         const p=window.FOSAtmosphere.validate(cmd.payload);
-        if(p.action==='scene'&&!window.FOSAtmosphere.isOpen())openDestination('christmas','Christmas',{section:'atmosphere'});
+        if(['scene','unicornTalk','trainToot','film'].includes(p.action)&&!window.FOSAtmosphere.isOpen())openDestination('christmas','Christmas',{section:'atmosphere'});
         await window.FOSAtmosphere.command(p);
       }else openDestination(cmd.target_id || 'home');
     } else if (cmd.command_type === 'play_reel') {

@@ -6,3 +6,13 @@
 - Existing hub_commands table and Realtime channel: this is the legacy public read/write household-trust mechanism, NOT authenticated household control. New commands only accept enumerated actions, bounded values, the existing household and living-room surface, and recent timestamps. The iframe bridge checks same-origin and source. No schema changes. Private authenticated device pairing remains future work; do not use this transport for sensitive data.
 - Build: all TV module refs and version.json stamped as one release using scripts/tv-release.sh. Older deployed module files retained in the repository for cache compatibility and rollback.
 - Validation: node tests/atmosphere-integration.cjs; node tests/atmosphere-renderer.cjs. Mock DOM and command routing tests, script syntax and release consistency. Physical TV, browser autoplay, device file picker, Realtime end-to-end and live deployment require household acceptance. 
+
+## Unicorn Wonderland live scene and Christmas film
+- Unicorn Wonderland opens as a live scene: the unicorn talks, blinks and nods, and a toy train set runs on the snow. `hub/atmosphere/unicorn-live.js` and three.js 0.160.0 (MIT, vendored) load only when the scene opens.
+- Phone: Central Control → Olatoye Atmosphere → Make her talk, Choo choo!, Train faster / slower; Christmas film Play on TV / Stop film. Talk, whistle and film open Atmosphere if it is closed. TV: OK makes her talk in this scene (it still toggles motion in the other two; use the phone's Motion buttons here). The film is also a card in Christmas ambience; OK pauses it, Back returns to Atmosphere.
+- New commands are `unicornTalk`, `trainToot`, `film`, `filmStop` (no value accepted) and `trainFast` (boolean). hub_commands is publicly writable, so typed text is deliberately not supported: she plays only the recorded lines in this repository.
+- Voice: recordings made with the open-source Kokoro model, not a real person. The countdown line follows the TV's own date.
+- Fallback: with no WebGL, a lost context or a sustained slow frame rate, the live layer removes itself and the still picture remains; voice and speech bubble carry on. Motion pause freezes the scene.
+- Page policy: 'self' added to script-src and media-src only.
+- Not yet verified: frame rate, sound and film playback on the physical Living Room TV, and the phone-to-TV path over live Realtime.
+- Validation: node tests/atmosphere-unicorn.cjs, plus the two existing Atmosphere tests.

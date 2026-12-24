@@ -2,15 +2,16 @@
 (function(g){
 'use strict';
 const scenes=['heritage','butterflii','unicorn'],effects=['snow','magical','memories','branding','paused'];
-let frame=null,ready=false,back=null,queue=[],pending=new Map(),serial=0;
-const origin=g.location.origin, src='/hub/atmosphere/?tv=1&v=20261223151000';
+let film=false,frame=null,ready=false,back=null,queue=[],pending=new Map(),serial=0;
+const origin=g.location.origin, src='/hub/atmosphere/?tv=1&v=20261224093000';
 function validate(p){
  if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Invalid Atmosphere command');
  const a=p.action,v=p.value;
  if(a==='scene'&&scenes.includes(v))return {action:a,value:v};
  if(effects.includes(a)&&typeof v==='boolean')return {action:a,value:v};
  if(a==='volume'&&Number.isInteger(v)&&v>=0&&v<=100)return {action:a,value:v};
- if(['play','pause','next','previous','nextMemory','booth','localMemories','setup','display'].includes(a)&&v===undefined)return {action:a};
+ if(a==='trainFast'&&typeof v==='boolean')return {action:a,value:v};
+ if(['unicornTalk','trainToot','film','filmStop','play','pause','next','previous','nextMemory','booth','localMemories','setup','display'].includes(a)&&v===undefined)return {action:a};
  throw Error('Unsupported Atmosphere command');
 }
 function send(p){
@@ -24,7 +25,7 @@ function send(p){
  });
 }
 function cleanup(){
- ready=false;queue=[];for(const x of pending.values()){clearTimeout(x.deadline);x.reject(Error('Atmosphere closed'));}pending.clear();
+ film=false;ready=false;queue=[];for(const x of pending.values()){clearTimeout(x.deadline);x.reject(Error('Atmosphere closed'));}pending.clear();
  if(frame){frame.remove();frame=null;}back=null;
 }
 function open(host,onBack){
@@ -45,8 +46,9 @@ async function command(raw){
  return send(p);
 }
 function keys(key,code){
- if(['Escape','Backspace','GoBack'].includes(key)||[4,27,461].includes(code)){const fn=back;cleanup();if(fn)fn();return true;}
+ if(['Escape','Backspace','GoBack'].includes(key)||[4,27,461].includes(code)){if(film){film=false;send({action:'filmStop'}).catch(()=>{});return true;}const fn=back;cleanup();if(fn)fn();return true;}
  let p;
+ if(film&&([37,38,39,40].includes(code)||/^Arrow/.test(key)))return true;
  if(key==='ArrowLeft'||code===37)p={action:'relativeScene',value:-1};
  if(key==='ArrowRight'||code===39)p={action:'relativeScene',value:1};
  if(key==='ArrowUp'||code===38)p={action:'relativeVolume',value:10};
@@ -60,6 +62,7 @@ g.addEventListener('message',e=>{
  if(!frame||e.origin!==origin||e.source!==frame.contentWindow||!e.data)return;
  const m=e.data;
  if(m.type==='fos-atmosphere-ready'){ready=true;queue.forEach(x=>frame.contentWindow.postMessage(x,origin));queue=[];}
+ if(m.type==='fos-atmosphere-film')film=m.open===true;
  if(m.type==='fos-atmosphere-key')keys(m.key,m.code);
  if(m.type==='fos-atmosphere-ack'){const x=pending.get(m.id);if(x){pending.delete(m.id);clearTimeout(x.deadline);m.ok?x.resolve():x.reject(Error(String(m.error||'TV command failed').slice(0,180)));}}
 });
