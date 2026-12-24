@@ -23,3 +23,13 @@ Add `?fps` to `/hub/cubiverse/index.html` to see the frame rate.
 ## Not yet checked
 
 Speed, sound and memory use on the physical TV.
+
+## Phone controller
+
+The Cubiverse menu on the TV shows a QR code and a five-character code. The phone opens `/hub/cubiverse/pad.html`, with nothing to install.
+
+- In a game: stick to move, Jump, and slide the upper area to look around. In menus: arrows and OK. The remote keeps working.
+- One phone plays at a time. A second phone can press "My turn".
+- `link.js` uses a Supabase Realtime broadcast channel named after the code. It carries button presses and screen names only; nothing is stored and no table is used. Anyone who has the code can move the game, and nothing else.
+- If the phone goes quiet while the stick is held, the player stops after about a second.
+- `pad.js` is the phone side. The TV side is in `scripts/cubiverse-tv/tv.js`.

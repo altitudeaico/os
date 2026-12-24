@@ -28,3 +28,7 @@ body>*:not(.screen):not(#res):not(#menu):not(#ask):not(#oops):not(#load):not(#fl
 #tvTip{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);z-index:90;display:none;max-width:76vw;padding:2.4vh 3vw;border-radius:3vh;background:rgba(30,27,58,.88);color:#fff;font:600 3.2vh Fredoka,sans-serif;text-align:center;line-height:1.45}
 #tvTip b{color:#FFD23F}
 #tvFps{position:fixed;left:1vw;bottom:1vh;z-index:99;font:600 2vh monospace;color:#fff;background:#000a;padding:.4vh .6vw}
+#tvPhone{position:absolute;right:4vw;top:3vh;height:21vh;display:flex;align-items:center;gap:1vw;color:#1E1B3A;font-family:Fredoka,sans-serif}
+#tvPhone .qr{height:21vh;width:21vh;background:#fff;border-radius:1.4vh;overflow:hidden}#tvPhone .qr svg{width:100%;height:100%;display:block}
+#tvPhone .tx{display:flex;flex-direction:column;gap:.5vh;font-size:2.5vh;max-width:14vw}#tvPhone b{font-weight:700;font-size:2.8vh;line-height:1.15}#tvPhone i{font:800 4.2vh ui-monospace,monospace;letter-spacing:.12em;color:#5B2FD6}
+#hub .banner{margin-left:0!important;justify-self:start;max-width:50vw!important}

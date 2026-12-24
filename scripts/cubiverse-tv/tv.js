@@ -43,11 +43,11 @@ function move(p,d){var c=choices(p);if(!cur||c.indexOf(cur)<0){start(p);return}
   if(along<5)return;var s=along+cross*2.5;if(s<bs){bs=s;best=b}});if(best)focus(best)}
 
 function sync(){var p=panel();if(p==='hub'&&$('gameList'))mark();
- if(p!==curPanel){curPanel=p;panelAt=Date.now();release();focus(null);if(p!=='play'){tip('');start(p)}}
+ if(p!==curPanel){curPanel=p;panelAt=Date.now();release();focus(null);if(last)still();if(p!=='play'){tip('');start(p)}}
  else if(p!=='play'&&(!cur||!document.contains(cur)))start(p);
  if(p==='play'){var a=action();['actB','buyB','eatB'].forEach(function(id){var b=$(id);if(b)b.classList.toggle('tv-ok',b===a)})}}
 function tip(h){var t=$('tvTip');if(!t)return;clearTimeout(tipT);t.innerHTML=h;t.style.display=h?'block':'none';if(h)tipT=setTimeout(function(){t.style.display='none'},8000)}
-function leave(){release();if(window.parent!==window){try{window.parent.postMessage({type:'cubiverse:exit'},location.origin)}catch(e){}}else if(history.length>1)history.back()}
+function leave(){release();if(link&&link.up())link.send({t:'tv',gone:1});if(window.parent!==window){try{window.parent.postMessage({type:'cubiverse:exit'},location.origin)}catch(e){}}else if(history.length>1)history.back()}
 
 function back(){var n=Date.now();if(n-backAt<300)return true;backAt=n;sync();var p=curPanel;
  if(p==='menu')$('menu').style.display='none';else if(p==='ask')$('askNo').click();else if(p==='oops')$('oops').style.display='none';
@@ -78,9 +78,37 @@ document.addEventListener('DOMContentLoaded',function(){
  var t=document.createElement('div');t.id='tvTip';document.body.appendChild(t);
  mark();new MutationObserver(mark).observe($('gameList'),{childList:true});
  if(fresh)$('randB').click();
- sync();setInterval(sync,200);follow();speed();
+ sync();setInterval(sync,200);follow();speed();phone();
  if(window.parent!==window)window.parent.postMessage({type:'cubiverse:ready'},location.origin);
 });
+/* ---------- phone controller ---------- */
+/* The menu shows a QR code and a short code. One phone plays at a time; another can take a turn. */
+var link=null,code='',owner='',ownAt=0,inAt=0,last=null,told='',toldAt=0;
+function script(u,ok){var s=document.createElement('script');s.src=u;s.onload=ok;document.head.appendChild(s)}
+function phone(){try{code=sessionStorage.getItem('cubi-tv-code')||''}catch(e){}
+ script('/hub/cubiverse/link.js',function(){script('/hub/cubiverse/vendor/qrcode.js',function(){script('/hub/cubiverse/vendor/supabase.js',function(){
+  if(CubiLink.clean(code).length!==5){code=CubiLink.newCode();try{sessionStorage.setItem('cubi-tv-code',code)}catch(e){}}
+  link=CubiLink.open(code,hear,function(up){if(up)qr();else if($('tvPhone'))$('tvPhone').style.visibility='hidden';tell(true)});
+  setInterval(watch,250)})})})}
+function qr(){var b=$('tvPhone');if(!b){b=document.createElement('div');b.id='tvPhone';document.querySelector('#hub .wrap').appendChild(b)}
+ var site=location.host+'/hub/cubiverse/pad.html',q=qrcode(0,'M');q.addData(location.protocol+'//'+site+'#'+code);q.make();
+ b.innerHTML='<div class="qr">'+q.createSvgTag({cellSize:4,margin:8,scalable:true})+'</div><div class="tx"><b>Play with a phone</b><span>Scan with the camera</span><i>'+code+'</i></div>';b.style.visibility='visible';badge()}
+function badge(){var b=$('tvPhone');if(b)b.querySelector('b').textContent=owner?'📱 Phone connected':'Play with a phone'}
+function tell(force){if(!link||!link.up())return;sync();var a=curPanel==='play'?action():null,G=window.__cube&&__cube.G,m={t:'tv',own:owner,panel:curPanel,game:G&&curPanel==='play'?lastGame:'',ok:a?a.textContent:''},k=JSON.stringify(m);
+ if(force||k!==told||Date.now()-toldAt>3000){told=k;toldAt=Date.now();link.send(m)}}
+function still(){last&&(last.x=last.y=last.h=0);var c=window.__cube;if(c&&'joy' in c)c.joy={x:0,y:0};jump(false)}
+function drop(){still();owner='';last=null;badge()}
+function own(id){if(owner!==id){still();owner=id;last=null;badge()}ownAt=Date.now()}
+function watch(){var n=Date.now();if(owner&&n-ownAt>9000)drop();if(last&&(last.x||last.y||last.h)&&n-inAt>1200)still();tell(false)}
+function hear(m){if(!m||typeof m.id!=='string'||m.id.length>20)return;
+ if(m.t==='hi'){if(!owner||owner===m.id)own(m.id);tell(true);return}
+ if(m.t==='take'){own(m.id);tell(true);return}
+ if(m.id!==owner)return;ownAt=Date.now();
+ if(m.t==='bye'){drop();tell(true)}
+ else if(m.t==='key'){if(DIRS[m.k]||m.k==='ok'||m.k==='back'){var k=m.k==='ok'?'Enter':m.k==='back'?'Escape':m.k;if(curPanel==='play'&&m.k!=='back')return;down(k,0,false);tell(false)}}
+ else if(m.t==='in'&&m.s){var s={};['x','y','h','j','l'].forEach(function(f){s[f]=+m.s[f]||0});inAt=Date.now();var p=last;last=s;sync();if(curPanel!=='play'||!window.__cube)return;
+  __cube.joy={x:Math.max(-1,Math.min(1,s.x/100)),y:Math.max(-1,Math.min(1,s.y/100))};
+  if(p){if(s.j!==p.j){jump(false);down('Enter',13,false)}if(!s.h)jump(false);var d=s.l-p.l;if(d&&Math.abs(d)<3)__cube.yaw+=d}}}
 /* If the TV struggles, draw fewer pixels rather than letting the game stutter. */
 function speed(){var n=0,t0=performance.now(),R=window.CUBI_RENDERER,pr=R?R.getPixelRatio():1,low=0,box=null;
  if(q.has('fps')){box=document.createElement('div');box.id='tvFps';document.body.appendChild(box)}

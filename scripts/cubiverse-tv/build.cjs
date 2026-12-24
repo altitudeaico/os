@@ -17,7 +17,7 @@ swap('saves','const store={get(k,d){try{const v=localStorage.getItem(k)','const 
 swap('saves write','set(k,v){try{localStorage.setItem(k,JSON.stringify(v))','set(k,v){try{CUBI_STORE.setItem(k,JSON.stringify(v))');
 // 4. Let the TV layer lower the drawing size on a slow TV.
 swap('renderer',"const R=new THREE.WebGLRenderer({canvas:$('gl')","const R=window.CUBI_RENDERER=new THREE.WebGLRenderer({canvas:$('gl')");
-swap('camera','window.__cube={','window.__cube={get yaw(){return camYaw},set yaw(v){camYaw=v},');
+swap('camera','window.__cube={','window.__cube={get yaw(){return camYaw},set yaw(v){camYaw=v},get joy(){return joy},set joy(v){joy=v},');
 // 5. The TV layer.
 swap('head end','</style>\n</head>','</style>\n<style>\n'+here('tv.css')+'</style>\n<script>\n'+here('tv.js')+'</script>\n</head>');
 const out=path.join(__dirname,'../../hub/cubiverse/index.html');fs.writeFileSync(out,h);console.log('Built',out,(h.length/1e6).toFixed(1)+' MB');
