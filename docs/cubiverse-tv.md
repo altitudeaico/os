@@ -1,0 +1,25 @@
+# Cubiverse on the Family TV
+
+Elsie and Emma's game, opened from the Cubiverse tile in Emma's World and Elsie's World.
+
+- Remote: arrows move, OK jumps or chooses, Back goes to the game menu and then back to the World.
+- Games: Rainbow Obby, Sky Race, Coin Rush, Tower Climb, Colour Rush, Red Light Green Light.
+- Left out for now: Brookhaven (about 3.2 million triangles a frame, against 50,000 to 370,000 for the others measured), Lava Rising (walls hide the player without a draggable view), and the tap and drag games.
+- Saves live on the TV, one set per girl (`tv-emma-`, `tv-elsie-`). Chat, calls and online play are off.
+- The TV does not reload itself for an update while the game is open.
+
+## Updating the copy
+
+The TV runs a copy, so new games the girls add do not appear by themselves.
+
+1. Save the current Cubiverse page as an HTML file.
+2. `node scripts/cubiverse-tv/build.cjs path/to/cubiverse.html`
+3. `node tests/cubiverse.cjs`
+4. `scripts/tv-release.sh`
+
+The TV layer is `scripts/cubiverse-tv/tv.js` and `tv.css`. Edit those, not the built page.
+Add `?fps` to `/hub/cubiverse/index.html` to see the frame rate.
+
+## Not yet checked
+
+Speed, sound and memory use on the physical TV.
