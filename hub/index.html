@@ -221,8 +221,11 @@ html, body {
 .nav-item.active { color: #fff; border-bottom-color: #C9A84C; }
 .nav-item.focused { color: #C9A84C; border-bottom-color: #C9A84C; }
 
-/* Probe (diagnostic — remove later) */
-#fos-probe {
+/* Diagnostic label: off the screen by default, add ?debug=1 to show it. Its text
+   still feeds the red STARTUP STALLED notice, which appears only if boot fails. */
+#fos-probe { display: none; }
+html.fos-debug #fos-probe {
+  display: block;
   position: fixed; left: 12px; bottom: 12px; z-index: 10000;
   background: rgba(0,0,0,0.85); color: #0f0; padding: 6px 10px;
   font: 11px monospace; border-radius: 4px; pointer-events: none;
@@ -251,7 +254,7 @@ html, body {
 /* cards keep their place but lose the active treatment when spotlight owns the hero */
 .rail-cards.plane-inactive .rail-card.focused{ box-shadow:none; transform:none; border-color:rgba(255,255,255,0.10); }
 </style>
-<link rel="stylesheet" href="/hub/christmas/theme.css?v=1797020000">
+<link rel="stylesheet" href="/hub/christmas/theme.css?v=1798106931">
 <link rel="stylesheet" href="/hub/christmas/ambience.css?v=1796717400">
 <link rel="stylesheet" href="/hub/christmas/games.css?v=1796717400">
 <link rel="stylesheet" href="/hub/entertainment/style.css?v=1796717400">
@@ -320,6 +323,7 @@ html, body {
 
 <!-- Diagnostic probe -->
 <div id="fos-probe">boot</div>
+<script>if(/[?&]debug=1(&|$)/.test(location.search))document.documentElement.classList.add('fos-debug');</script>
 
 <script>
 /* Opener overlay controller - independent of the app boot, never blocks it. */
@@ -361,25 +365,25 @@ html, body {
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="/hub/fos-focus-r1798106511.js"></script>
-<script src="/hub/fos-nav-r1798106511.js"></script>
-<script src="/hub/fos-emma-r1798106511.js"></script>
-<script src="/hub/fos-elsie-r1798106511.js"></script>
-<script src="/hub/fos-academy-r1798106511.js"></script>
-<script src="/hub/fos-watch-r1798106511.js"></script>
+<script src="/hub/fos-focus-r1798106931.js"></script>
+<script src="/hub/fos-nav-r1798106931.js"></script>
+<script src="/hub/fos-emma-r1798106931.js"></script>
+<script src="/hub/fos-elsie-r1798106931.js"></script>
+<script src="/hub/fos-academy-r1798106931.js"></script>
+<script src="/hub/fos-watch-r1798106931.js"></script>
 <script src="/hub/christmas/media-catalog.js?v=1796717400"></script>
-<script src="/hub/fos-christmas-player-r1798106511.js"></script>
-<script src="/hub/fos-christmas-ambience-r1798106511.js"></script>
-<script src="/hub/fos-christmas-games-r1798106511.js"></script>
-<script src="/hub/fos-entertainment-r1798106511.js"></script>
-<script src="/hub/fos-atmosphere-r1798106511.js"></script>
-<script src="/hub/fos-christmas-r1798106511.js"></script>
-<script src="/hub/surface-r1798106511.js"></script>
+<script src="/hub/fos-christmas-player-r1798106931.js"></script>
+<script src="/hub/fos-christmas-ambience-r1798106931.js"></script>
+<script src="/hub/fos-christmas-games-r1798106931.js"></script>
+<script src="/hub/fos-entertainment-r1798106931.js"></script>
+<script src="/hub/fos-atmosphere-r1798106931.js"></script>
+<script src="/hub/fos-christmas-r1798106931.js"></script>
+<script src="/hub/surface-r1798106931.js"></script>
 <script>
 /* Self-update: the TV reloads itself when a new build is published.
    FOS_BUILD is stamped by scripts/tv-release.sh together with hub/version.json.
    It never reloads mid-video or mid-song, or while someone is pressing keys. */
-var FOS_BUILD = '20261224100151';
+var FOS_BUILD = '20261224100851';
 (function () {
   var CHECK_MS = 120000, QUIET_MS = 30000, lastKey = Date.now(), pending = null;
   document.addEventListener('keydown', function () { lastKey = Date.now(); }, true);

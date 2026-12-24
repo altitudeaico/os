@@ -100,3 +100,11 @@ html[data-fos-christmas="on"] #view-home #fos-xmas-count{display:block}
 .xm-booth-empty span{font-size:1.25vw;color:#ffffffcc;line-height:1.4}
 #view-christmas .xm-poster .xm-glyph{color:#f6dca6}
 #view-christmas .xm-poster[data-art=booth] .xm-glyph{color:#8c1d2a}
+
+/* Christmas ambience: four picture cards, two by two */
+#view-christmas .xm-ambience{grid-template-columns:repeat(2,1fr);gap:2.6vh 1.6vw;margin-top:3vh}
+#view-christmas .xm-photo{height:30.5vh}
+#view-christmas .xm-photo.xm-focused{transform:scale(1.025)}
+.xm-photo .xm-art{background-position:center 45%}
+.xm-photo .xm-art:after{background:linear-gradient(0deg,#0a0608e6 0%,#0a060855 30%,transparent 55%)}
+.xm-photo .xm-label{right:1.6vw}
