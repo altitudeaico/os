@@ -365,11 +365,13 @@ diag('DOM ready');
 
 <div class="scroll">
 
+  <div id="tv-picker"></div>
+
   <!-- ── LIVING ROOM TV (new architecture — hub_commands, no sign-in required) ── -->
   <div class="card open">
     <div class="card-header" onclick="toggleCard(this)">
       <div class="card-icon">🛋️</div>
-      <div><div class="card-title">Living Room TV</div><div class="card-sub">Push straight to the Home screen &amp; Worlds</div></div>
+      <div><div class="card-title">Family TV</div><div class="card-sub">Sending to: <span class="tv-target">All TVs</span></div></div>
       <div class="card-chevron">›</div>
     </div>
     <div class="card-body">
@@ -409,11 +411,11 @@ diag('DOM ready');
   </div>
 
 <div class="card open" id="atmosphere" style="border:1px solid #c4a36a88">
-<div class="card-header" onclick="toggleCard(this)"><div class="card-icon">✧</div><div><div class="card-title">Olatoye Atmosphere</div><div class="card-sub">Christmas at Home · Living Room TV</div></div><div class="card-chevron">›</div></div>
+<div class="card-header" onclick="toggleCard(this)"><div class="card-icon">✧</div><div><div class="card-title">Olatoye Atmosphere</div><div class="card-sub">Christmas at Home · <span class="tv-target">All TVs</span></div></div><div class="card-chevron">›</div></div>
 <div class="card-body">
 <p style="font-size:13px;color:#c4a36a;line-height:1.5">Pick a scene to open Atmosphere on the TV. Then use the controls below.</p>
 <div><div class="field-label">Atmospheres</div><div class="send-row atm-row"><button class="send-btn both" data-atm="scene" data-val="heritage">Christmas at the Olatoyes</button><button class="send-btn both" data-atm="scene" data-val="butterflii">Butterflii Christmas</button><button class="send-btn both" data-atm="scene" data-val="unicorn">Unicorn Wonderland</button></div></div><div><div class="field-label">Unicorn and train set</div><div class="send-row atm-row"><button class="send-btn both" data-atm="unicornTalk">Make her talk</button><button class="send-btn both" data-atm="trainToot">Choo choo!</button><button class="send-btn both" data-atm="trainFast" data-val="true">Train faster</button><button class="send-btn both" data-atm="trainFast" data-val="false">Train slower</button></div></div><div><div class="field-label">Family films</div><div class="send-row atm-row"><button class="send-btn both" data-atm="film" data-val="unicorn-butterfly">The Unicorn and the Butterfly</button><button class="send-btn both" data-atm="film" data-val="christmas-at-home">Christmas at home</button><button class="send-btn both" data-atm="filmStop">Stop film</button></div></div><div><div class="field-label">Snow</div><div class="send-row atm-row"><button class="send-btn both" data-atm="snow" data-val="true">Snow on</button><button class="send-btn both" data-atm="snow" data-val="false">Snow off</button></div></div><div><div class="field-label">Magical lights</div><div class="send-row atm-row"><button class="send-btn both" data-atm="magical" data-val="true">Lights on</button><button class="send-btn both" data-atm="magical" data-val="false">Lights off</button></div></div><div><div class="field-label">Family logo</div><div class="send-row atm-row"><button class="send-btn both" data-atm="branding" data-val="true">Logo on</button><button class="send-btn both" data-atm="branding" data-val="false">Logo off</button></div></div><div><div class="field-label">Motion</div><div class="send-row atm-row"><button class="send-btn both" data-atm="paused" data-val="false">Resume motion</button><button class="send-btn both" data-atm="paused" data-val="true">Pause motion</button></div></div><div><div class="field-label">Memories</div><div class="send-row atm-row"><button class="send-btn both" data-atm="booth">Show published booth photos</button><button class="send-btn both" data-atm="localMemories">Local photos</button><button class="send-btn both" data-atm="nextMemory">Next photo</button><button class="send-btn both" data-atm="memories" data-val="false">Hide memories</button></div></div><div><div class="field-label">Music – files loaded on TV</div><div class="send-row atm-row"><button class="send-btn both" data-atm="previous">Previous</button><button class="send-btn both" data-atm="play">Play</button><button class="send-btn both" data-atm="pause">Pause</button><button class="send-btn both" data-atm="next">Next</button></div></div><div><div class="field-label">Volume</div><div class="send-row atm-row"><button class="send-btn both" data-atm="volume" data-val="0">Mute</button><button class="send-btn both" data-atm="volume" data-val="25">25%</button><button class="send-btn both" data-atm="volume" data-val="50">50%</button><button class="send-btn both" data-atm="volume" data-val="75">75%</button></div></div><div><div class="field-label">Display</div><div class="send-row atm-row"><button class="send-btn both" data-atm="setup">Setup music & photos on TV</button><button class="send-btn both" data-atm="display">Full screen</button></div></div><div class="send-row"><button class="send-btn both" onclick="lrNavigate('home')">Return TV to Home</button></div>
-<p id="atm-status" role="status" style="font-size:13px;line-height:1.5">Commands use the current Living Room TV connection. Music and local photos stay on the TV device; booth photos must already be approved and published.</p>
+<p id="atm-status" role="status" style="font-size:13px;line-height:1.5">Commands go to the TV picked at the top. Music and local photos stay on the TV device; booth photos must already be approved and published.</p>
 </div></div>
 
   <!-- ── IDLE ── -->
@@ -665,6 +667,7 @@ diag('DOM ready');
 
 <div class="toast" id="toast"></div>
 
+<script src="/hub/tv-picker.js?v=1"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
    OLATOYE FAMILY OS — Hub Controller
@@ -684,13 +687,14 @@ const LR_HOUSEHOLD_ID = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890';
 const LR_SURFACE_ID   = '58f16a85-5af2-4371-8745-5fcd97abfd67';
 
 async function lrPush(command_type, target_id, payload) {
+  const off = FOSTvs.problem(); if (off) { showToast(off, 'error'); return false; }
   const row = {
     household_id: LR_HOUSEHOLD_ID,
     surface_id: LR_SURFACE_ID,
     command_type: command_type,
     target_type: command_type === 'announcement' ? 'surface' : 'world',
     target_id: target_id || null,
-    payload: payload || {},
+    payload: FOSTvs.payload(payload),
     status: 'pending'
   };
   try {
@@ -700,7 +704,8 @@ async function lrPush(command_type, target_id, payload) {
       body: JSON.stringify(row)
     });
     if (!r.ok) { const t = await r.text().catch(()=> ''); throw new Error(r.status + ' ' + t.slice(0,120)); }
-    showToast('Sent to Living Room TV', 'success');
+    showToast('Sent to ' + FOSTvs.label(), 'success');
+    return true;
   } catch (e) {
     showToast('Push failed: ' + e.message, 'error');
   }
@@ -709,10 +714,11 @@ function lrNavigate(dest) { lrPush('navigate', dest, {}); }
 /* Atmosphere: same existing command transport, with explicit delivery acknowledgement. */
 let atmSending=false;
 async function sendAtmosphere(action,value){
- if(atmSending)return;atmSending=true;
- const st=document.getElementById('atm-status'),btns=document.querySelectorAll('[data-atm]');
- btns.forEach(b=>b.disabled=true);st.textContent='Sending to Living Room TV…';
- const payload={action};if(value!==undefined)payload.value=value;
+ if(atmSending)return;
+ const st=document.getElementById('atm-status'),off=FOSTvs.problem();if(off){st.textContent=off;return;}
+ atmSending=true;const btns=document.querySelectorAll('[data-atm]');
+ btns.forEach(b=>b.disabled=true);st.textContent='Sending to '+FOSTvs.label()+'…';
+ const payload=FOSTvs.payload({action});if(value!==undefined)payload.value=value;
  const headers={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'};
  const row={household_id:LR_HOUSEHOLD_ID,surface_id:LR_SURFACE_ID,command_type:'navigate',target_type:'world',target_id:'atmosphere',payload,status:'pending'};
  try{
@@ -740,11 +746,12 @@ document.querySelectorAll('[data-atm]').forEach(b=>b.addEventListener('click',()
 }));
 
 function lrRefresh(target) { lrPush('refresh', target, {}); }
-function lrAnnounce() {
+async function lrAnnounce() {
   const headline = document.getElementById('lr-headline').value.trim();
   const body = document.getElementById('lr-body').value.trim();
   if (!headline) { showToast('Add a headline first', 'error'); return; }
-  lrPush('announcement', 'living-room', { headline: headline, body: body, duration_ms: 8000 });
+  const sent = await lrPush('announcement', 'living-room', { headline: headline, body: body, duration_ms: 8000 });
+  if (!sent) return;
   document.getElementById('lr-headline').value = '';
   document.getElementById('lr-body').value = '';
 }
@@ -773,6 +780,7 @@ function initSupabaseClient() {
     }
   });
   diag('Supabase client created — _sb ready');
+  FOSTvs.mount(document.getElementById('tv-picker'), _sb, name => document.querySelectorAll('.tv-target').forEach(e => { e.textContent = name; }));
   return true;
 }
 

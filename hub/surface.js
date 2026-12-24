@@ -157,6 +157,7 @@ async function showHome() {
 
   connectRealtime();
   connectCommandsChannel();
+  if (window.FOSTv) window.FOSTv.start(_sb);
 
   // Clock tick
   updateClock();
@@ -1137,7 +1138,7 @@ function updateRealtimeStatus(msg) {
   if (dot) {
     dot.className = 'home-status-dot' + (isConnected ? '' : ' offline');
   }
-  if (label) label.textContent = isConnected ? 'Family OS' : 'Family OS';
+  if (label) label.textContent = window.FOSTv ? window.FOSTv.text() : 'Family OS';
   // Phase 0B legacy element — gracefully absent in V2
   const legacy = document.getElementById('realtime-status');
   if (legacy) legacy.textContent = 'Realtime: ' + msg;
@@ -1198,6 +1199,9 @@ function connectCommandsChannel() {
 
 async function handleHubCommand(cmd) {
   if (!cmd || cmd.status !== 'pending') return;
+  // Meant for the other TV: leave it alone, and leave the reply to that TV.
+  if (window.FOSTv && !window.FOSTv.mine(cmd)) return;
+  if (cmd.payload && cmd.payload.tv) { cmd.payload = Object.assign({}, cmd.payload); delete cmd.payload.tv; }
   log('hub_command received: ' + cmd.command_type + ' -> ' + (cmd.target_id || ''));
   let ok = true, errMsg = null;
   try {

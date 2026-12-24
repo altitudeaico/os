@@ -54,6 +54,7 @@
   <div class="top"><a class="back" href="/hub/control.html">‹ Control</a></div>
   <h1>Reels</h1>
   <div class="sub">Tap a World to push a reel to it or take it off. Pushing a draft makes it live, which also puts it on Watch. New reels go to their own person's World automatically.</div>
+  <div id="tv-picker"></div>
   <div class="filters" id="filters"></div>
   <div id="list"><div class="empty">Loading…</div></div>
 </div>
@@ -70,10 +71,12 @@
 <div class="pv" id="pv" onclick="closePv()"><video id="pv-v" playsinline controls></video></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/hub/tv-picker.js?v=1"></script>
 <script>
 const SUPABASE_URL = 'https://fypwabbhxnnwcpfjwrda.supabase.co';
 const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5cHdhYmJoeG5ud2NwZmp3cmRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1NDg3ODUsImV4cCI6MjEwNDEyNDc4NX0.BwzgTd8_-lxENXnTu9ukxnHsgh3diguZbJPnzzC7XD4';
 const sb = supabase.createClient(SUPABASE_URL, ANON_KEY);
+FOSTvs.mount(document.getElementById('tv-picker'), sb);
 const WORLDS = [{ k: 'elsie', label: "Elsie's World" }, { k: 'emma', label: "Emma's World" }];
 let reels = [], filter = 'all';
 
@@ -170,17 +173,19 @@ const LR_HOUSEHOLD_ID = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890';
 const LR_SURFACE_ID   = '58f16a85-5af2-4371-8745-5fcd97abfd67';
 async function playOnTv(id) {
   const r = reels.find(x => x.id === id); if (!r) return;
+  const off = FOSTvs.problem(); if (off) { toast(off); return; }
+  const tv = FOSTvs.label();
   const { data, error } = await sb.from('hub_commands').insert({
     household_id: LR_HOUSEHOLD_ID, surface_id: LR_SURFACE_ID, command_type: 'play_reel',
-    target_type: 'content', target_id: r.id, payload: { content_id: r.id, title: r.title }, status: 'pending'
+    target_type: 'content', target_id: r.id, payload: FOSTvs.payload({ content_id: r.id, title: r.title }), status: 'pending'
   }).select('id').single();
   if (error) { toast('Could not reach the TV: ' + error.message); return; }
-  toast('Sending “' + r.title + '” to the TV…');
+  toast('Sending “' + r.title + '” to ' + tv + '…');
   if (!data || !data.id) return;
   setTimeout(async () => {
     const { data: c } = await sb.from('hub_commands').select('status,result').eq('id', data.id).single();
     if (!c) return;
-    if (c.status === 'completed') toast('Playing on the TV');
+    if (c.status === 'completed') toast('Playing on ' + tv);
     else if (c.status === 'failed') toast('TV could not play it: ' + ((c.result && c.result.error) || 'unknown'));
     else toast('TV has not picked it up. Is Family OS open on the TV?');
   }, 5000);
