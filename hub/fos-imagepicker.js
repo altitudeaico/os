@@ -18,6 +18,8 @@
               'card-family-time.png','card-watch-B.png','card-coming-up-A.png'] },
     { label: 'Heroes',          prefix: 'https://olatoyefamily.com/hub/assets/heroes/', bucket: null,
       known: ['hero-morning-academy.png','hero-evening-family-B.png','hero-academy.png'] },
+    { label: 'Christmas',       prefix: 'https://olatoyefamily.com/hub/christmas/', bucket: null,
+      known: ['home-tree-card.jpg','home-tree.webp','ambience/butterflii.jpg','ambience/unicorn.jpg','ambience/film.jpg'] },
     { label: "Emma's photos",   bucket: 'emma-photos' },
     { label: "Elsie's photos",  bucket: 'elsie-photos' },
     { label: "Elsie's artwork", bucket: 'elsie-artwork' },

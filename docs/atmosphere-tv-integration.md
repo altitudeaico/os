@@ -26,3 +26,8 @@
 ## Christmas ambience menu
 - Four picture cards: living room, Butterflii, Talking Unicorn and the film. They replace the three drawn scenes (fireplace, winter evening, tree lights) and the general Atmosphere card. The drawn scenes remain in `fos-christmas-ambience.js`, which the singalong and the phone ambience page still use.
 - The diagnostic label is off by default everywhere. Add `?debug=1` to /hub/ to show it. The red STARTUP STALLED notice still appears if boot fails.
+
+## Home Screen control
+- `/hub/home-control.html` edits the Home cards (`home_cards`) and slides (`spotlight`) with a preview. It replaces the Home Cards and Home Spotlight pages, whose addresses now redirect. The old Home card thumbnail box wrote to `home_card_overrides`, which nothing on the TV reads, so it is gone.
+- The Christmas card and slide have defaults in `season.js`. The first change made in Control saves a row (dest `christmas`; slides also action `atmosphere`), which then overrides words, picture, order or hides it. Season dates still apply.
+- Update TV sends the existing `refresh home` command, which now reloads slides as well as cards.
