@@ -7,5 +7,7 @@ var slide={welcome:false,eyebrow:'Made by Elsie and Emma',title:'Cubiverse',meta
 function has(list){return list.some(function(c){return c.dest==='cubiverse';});}
 g.FOSCubiverseHome={card:card,slide:slide,
  place:function(list,row){if(has(list))return list;var at=list.findIndex(function(c){return c.dest==='emma';});list.splice(at<0?list.length:at+1,0,Object.assign({},card,row));return list;},
- placeSlide:function(list,row){if(has(list))return list;list.splice(list.length&&list[0].welcome?1:0,0,Object.assign({},slide,row));return list;}};
+ placeSlide:function(list,row){if(has(list))return list;var at=list.length&&list[0].welcome?1:0;
+  /* Control already lists the Christmas slide; the TV adds it afterwards, in front. Same order in both. */
+  if(list[at]&&list[at].dest==='christmas'&&list[at].action==='atmosphere')at++;list.splice(at,0,Object.assign({},slide,row));return list;}};
 })(window);

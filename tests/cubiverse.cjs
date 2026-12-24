@@ -34,5 +34,6 @@ assert(page.includes('set joy(v){joy=v}'));
 const hc={};vm.runInNewContext(fs.readFileSync('hub/cubiverse/home-card.js','utf8'),{window:hc});const HC=hc.FOSCubiverseHome;
 const cs=[{dest:'home'},{dest:'elsie'},{dest:'emma'},{dest:'watch'}];HC.place(cs);HC.place(cs);assert.equal(cs.map(c=>c.dest).join(),'home,elsie,emma,cubiverse,watch');
 const sl=[{welcome:true,dest:null},{dest:'emma'}];HC.placeSlide(sl);HC.placeSlide(sl);assert.equal(sl.map(c=>c.dest).join(),',cubiverse,emma');for(const f of [HC.card.img,HC.card.hero,HC.slide.thumb])assert(fs.existsSync('.'+f),f);
+const sx=[{welcome:true,dest:null},{dest:'christmas',action:'atmosphere'},{dest:'emma'}];HC.placeSlide(sx);assert.equal(sx.map(c=>c.dest).join(),',christmas,cubiverse,emma');assert.match(fs.readFileSync('control/index.html','utf8'),/lrNavigate\('cubiverse'\)/);
 const sf=fs.readFileSync('hub/surface.js','utf8');for(const x of ["viewId: 'view-cubiverse'","dest === 'cubiverse' && typeof window.fosCubiverseOpen",'if (!cubiverseSaved && next.length'])assert(sf.includes(x),x);
 console.log('PASS: Cubiverse build in step, games present, separate saves, open, Back, exit and origin check.');
