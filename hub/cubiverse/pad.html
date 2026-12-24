@@ -13,34 +13,38 @@ button{font:inherit;color:inherit;border:0;touch-action:none}
 [hidden]{display:none!important}
 #top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) 0 calc(env(safe-area-inset-left) + 14px);z-index:5}
 #back{min-height:48px;padding:0 20px;border-radius:24px;background:#46349A;font-weight:700;font-size:17px}
-#where{font-weight:700;font-size:16px;text-align:right}
+#view{min-height:48px;padding:0 18px;border-radius:24px;background:#46349A;font-weight:700;font-size:16px}
+#where{flex:1;font-weight:700;font-size:16px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pad{position:fixed;inset:0}
 #look{position:absolute;inset:0}
-#stick{position:absolute;left:calc(env(safe-area-inset-left) + 26px);bottom:calc(env(safe-area-inset-bottom) + 34px);width:min(46vw,46vh,220px);aspect-ratio:1;border-radius:50%;background:#3A2A80;border:3px solid #6A56C9}
+#stick{position:absolute;left:calc(env(safe-area-inset-left) + 26px);bottom:calc(env(safe-area-inset-bottom) + 34px);width:min(46vw,46vh,220px);aspect-ratio:1;border-radius:50%;background:#3A2A80;border:3px solid var(--me,#6A56C9)}
 #knob{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:#FFD23F}
-#jump{position:absolute;right:calc(env(safe-area-inset-right) + 26px);bottom:calc(env(safe-area-inset-bottom) + 44px);width:min(38vw,42vh,190px);aspect-ratio:1;border-radius:50%;background:#FF4F93;font-weight:800;font-size:clamp(20px,5.4vmin,30px);padding:10px;line-height:1.1}
+#jump{position:absolute;right:calc(env(safe-area-inset-right) + 26px);bottom:calc(env(safe-area-inset-bottom) + 44px);width:min(38vw,42vh,190px);aspect-ratio:1;border-radius:50%;background:var(--me,#FF4F93);font-weight:800;font-size:clamp(20px,5.4vmin,30px);padding:10px;line-height:1.1}
 #jump.on,#dp button.on,#back.on{filter:brightness(1.25);transform:scale(.96)}
 #lookHint{position:absolute;right:0;left:0;top:34%;text-align:center;color:#B9ABF0;font-size:15px;pointer-events:none}
-#dp{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(88vw,74vh,360px);aspect-ratio:1}
+#dp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(88vw,60vh,340px);aspect-ratio:1}
 #dp button{border-radius:22px;background:#46349A;font-size:32px;font-weight:800}
 #dp .ok{background:#FF4F93;font-size:26px;border-radius:50%}
 .card{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#2A1C5E;z-index:10}
 .card h1{margin:0;font-size:28px;text-wrap:balance}.card p{margin:0;max-width:32ch;font-size:17px;line-height:1.45;color:#D5CCF7}
 .card input{-webkit-user-select:text;user-select:text;touch-action:auto;width:min(80vw,280px);height:68px;border-radius:18px;border:3px solid #6A56C9;background:#1D1346;color:#fff;font:800 34px ui-monospace,monospace;letter-spacing:.22em;text-align:center;text-transform:uppercase}
+.card .nm{text-transform:none;letter-spacing:0;font:700 26px ui-rounded,system-ui,sans-serif}.card label{font-weight:700;margin-bottom:-10px}
+#lookB{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);min-height:48px;padding:0 22px;border-radius:24px;background:#46349A;font-weight:700;font-size:17px;z-index:12}
 .card button{min-height:58px;padding:0 34px;border-radius:29px;background:#FF4F93;font-weight:800;font-size:20px}
 :focus-visible{outline:3px solid #FFD23F;outline-offset:3px}
 </style>
 </head>
 <body>
-<div id="top"><button id="back">Back</button><div id="where"></div></div>
+<div id="top"><button id="back">Back</button><div id="where"></div><button id="view" hidden>Change view</button></div>
 <div id="pad" hidden>
   <div id="play"><div id="look"></div><div id="lookHint">Slide up here to look around</div><div id="stick"><div id="knob"></div></div><button id="jump">Jump</button></div>
   <div id="dp"><i></i><button data-k="ArrowUp" aria-label="Up">▲</button><i></i><button data-k="ArrowLeft" aria-label="Left">◀</button><button class="ok" data-k="ok">OK</button><button data-k="ArrowRight" aria-label="Right">▶</button><i></i><button data-k="ArrowDown" aria-label="Down">▼</button><i></i></div>
 </div>
-<form class="card" id="ask"><h1>Cubiverse controller</h1><p>Open Cubiverse on the TV and type the code it shows.</p><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code on the TV"><button>Connect</button></form>
+<form class="card" id="ask"><h1>Cubiverse controller</h1><p id="askP">Open Cubiverse on the TV and type the code it shows.</p><label for="name">Your name</label><input id="name" class="nm" maxlength="10" autocomplete="off" spellcheck="false"><label for="code" id="codeL">Code on the TV</label><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Join</button></form>
 <div class="card" id="msg" hidden><h1 id="msgT"></h1><p id="msgP"></p><button id="msgB"></button></div>
+<button id="lookB" hidden>New look</button>
 <script src="vendor/supabase.js"></script>
-<script src="link.js"></script>
-<script src="pad.js"></script>
+<script src="link.js?v=2"></script>
+<script src="pad.js?v=2"></script>
 </body>
 </html>

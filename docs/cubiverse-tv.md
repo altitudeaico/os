@@ -3,7 +3,7 @@
 Elsie and Emma's game, opened from the Cubiverse tile in Emma's World and Elsie's World.
 
 - Remote: arrows move, OK jumps or chooses, Back goes to the game menu and then back to the World.
-- Games: Rainbow Obby, Sky Race, Coin Rush, Tower Climb, Colour Rush, Red Light Green Light.
+- Games: Rainbow Obby, Sky Race, Coin Rush, Tower Climb, Colour Rush, Red Light Green Light, Tag.
 - Left out for now: Brookhaven (about 3.2 million triangles a frame, against 50,000 to 370,000 for the others measured), Lava Rising (walls hide the player without a draggable view), and the tap and drag games.
 - Saves live on the TV, one set per girl (`tv-emma-`, `tv-elsie-`). Chat, calls and online play are off.
 - The TV does not reload itself for an update while the game is open.
@@ -29,7 +29,20 @@ Speed, sound and memory use on the physical TV.
 The Cubiverse menu on the TV shows a QR code and a five-character code. The phone opens `/hub/cubiverse/pad.html`, with nothing to install.
 
 - In a game: stick to move, Jump, and slide the upper area to look around. In menus: arrows and OK. The remote keeps working.
-- One phone plays at a time. A second phone can press "My turn".
-- `link.js` uses a Supabase Realtime broadcast channel named after the code. It carries button presses and screen names only; nothing is stored and no table is used. Anyone who has the code can move the game, and nothing else.
+- Up to four phones play together. The first to join picks the games; if it leaves, the next in line does.
+- `link.js` uses a Supabase Realtime broadcast channel named after the code. It carries button presses, screen names and the players' first names; nothing is stored on a server and no table is used. Anyone who has the code can move the game, and nothing else.
 - If the phone goes quiet while the stick is held, the player stops after about a second.
 - `pad.js` is the phone side. The TV side is in `scripts/cubiverse-tv/tv.js`.
+
+## Multiplayer
+
+`scripts/cubiverse-tv/mp.js` is built into the game.
+
+- Coin Rush, Colour Rush, Red Light and Tag: phone players take over computer players.
+- Sky Race, Rainbow Obby and Tower Climb: phone players run the course beside player 1, with the rules applied to each in turn. The round ends when everyone finishes, or 45 seconds after the first.
+- Views: everyone, split screen, or behind one player. Any phone can press Change view; on the remote it is Play/Pause. Courses start in split screen, the others with everyone in view.
+
+## Look
+
+`scripts/cubiverse-tv/gfx.js` uses the train set's recipe: warm sun, soft shadows, materials that reflect light, correct colour. Small blocks are merged so there is less to draw.
+The picture has five quality levels and drops one whenever play falls below 24 frames a second. `?fps` shows the level and `?hold` stops it dropping.

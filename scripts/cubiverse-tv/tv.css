@@ -9,7 +9,7 @@ html,body{cursor:none}
 #hub .me .pv{width:15vw!important;height:auto!important;flex:1 1 0;min-height:0;overflow:hidden}
 #hub .me h1{font-size:4vh!important;margin:1vh 0 .5vh!important}
 #hub .me p{display:none}
-#hub .games{grid-column:2;grid-row:2;margin:0!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(2,1fr);gap:2.5vh 2vw!important;min-height:0}
+#hub .games{grid-column:2;grid-row:2;margin:0!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;grid-template-rows:repeat(2,1fr);gap:2.5vh 2vw!important;min-height:0}
 #hub .games>*{display:none!important}
 #hub .games>.tv-game{display:flex!important;flex-direction:column;min-height:0;min-width:0;overflow:hidden;text-align:left}
 #hub .games>.tv-game .thumb{flex:1 1 0;min-height:0;height:auto!important;aspect-ratio:auto!important;width:100%}
@@ -19,7 +19,7 @@ html,body{cursor:none}
 #res .tv-focus,#menu .tv-focus,#ask .tv-focus{outline-color:#FF4F93!important}
 #dpad,#joy,#hintL,#hintR,#nav,#chatBar,#chatLog,#emoBar,#leaveB,#how,#meB,#phoneB,#callB,#chatB,#emoB,#jumpB,#jonB,#jovB,#bagB,#bonusB,#askIn{display:none!important}
 /* Everything the touch version adds straight onto the page stays off unless the remote can use it. */
-body>*:not(.screen):not(#res):not(#menu):not(#ask):not(#oops):not(#load):not(#flash):not(#tvTip):not(#tvFps){display:none!important}
+body>*:not(.screen):not(#res):not(#menu):not(#ask):not(#oops):not(#load):not(#flash):not(#tvTip):not(#tvFps):not(#tvMP){display:none!important}
 #game .pad{right:4vw!important;bottom:6vh!important}
 #game .pad button{font-size:3.2vh!important}
 #game .pad button.tv-ok::before{content:'OK  ';opacity:.6}
@@ -32,3 +32,8 @@ body>*:not(.screen):not(#res):not(#menu):not(#ask):not(#oops):not(#load):not(#fl
 #tvPhone .qr{height:21vh;width:21vh;background:#fff;border-radius:1.4vh;overflow:hidden}#tvPhone .qr svg{width:100%;height:100%;display:block}
 #tvPhone .tx{display:flex;flex-direction:column;gap:.5vh;font-size:2.5vh;max-width:14vw}#tvPhone b{font-weight:700;font-size:2.8vh;line-height:1.15}#tvPhone i{font:800 4.2vh ui-monospace,monospace;letter-spacing:.12em;color:#5B2FD6}
 #hub .banner{margin-left:0!important;justify-self:start;max-width:50vw!important}
+#tvWho{display:flex;flex-wrap:wrap;gap:.6vh .5vw;justify-content:center;margin-bottom:1vh}#tvWho span,#tvMP span{padding:.5vh 1vw;border-radius:2vh;color:#fff;font:700 2.3vh Fredoka,sans-serif;white-space:nowrap}
+#tvMP{position:fixed;left:0;right:0;top:2.2vh;z-index:60;display:none;gap:.8vw;justify-content:center;align-items:center;pointer-events:none}#tvMP span{font-size:2.7vh;box-shadow:0 .4vh 1vh #0004}#tvMP strong{font:800 4.6vh Fredoka,sans-serif;color:#fff;background:#1E1B3Acc;border-radius:2vh;padding:0 1.2vw}#tvMP em{font:600 2.1vh Fredoka,sans-serif;color:#fff;background:#1E1B3A99;border-radius:2vh;padding:.5vh 1vw}
+#hub .games>.tv-game b,#hub .games>.tv-game{font-size:2.5vh}
+body.tv-multi #hPills{display:none!important}#resP{white-space:pre-line;line-height:1.5}
+.tv-split2 #game::after,.tv-split4 #game::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:.5vh;margin-left:-.25vh;background:#fff;z-index:5}.tv-split4 #game::before{content:'';position:absolute;top:50%;left:0;right:0;height:.5vh;margin-top:-.25vh;background:#fff;z-index:5}
