@@ -25,7 +25,7 @@ function show(){var n=Date.now();
  $('lookB').hidden=p||(lead&&tv.panel!=='hub');
  if(!p&&!lead){$('pad').hidden=true;card('You’re in, '+tv.pl[i].n+'!',tv.panel==='hub'?tv.pl[tv.host].n+' is choosing a game on the TV.':'Look at the TV to see who won.');return}
  $('msg').hidden=true;$('ask').hidden=true;$('pad').hidden=false;
- $('play').hidden=!p;$('dp').hidden=p;$('jump').textContent=tv.ok||'Jump';$('back').hidden=!lead;$('back').textContent=tv.panel==='hub'?'Leave':'Back';$('view').hidden=!tv.view;$('where').textContent=p?(tv.view||tv.game||''):'Choose on the TV'}
+ $('play').hidden=!p;$('dp').hidden=p;$('jump').textContent=tv.ok||'Jump';$('back').hidden=!lead;$('back').textContent=tv.panel==='hub'?'Leave':'Back';$('view').hidden=!tv.view;$('where').textContent=p?(tv.view||tv.game||''):tv.pl.filter(Boolean).length>1?tv.pl.filter(Boolean).length+' players':'1 player so far'}
 function ask(){if(link){say({t:'bye'});link.close();link=null}tv=null;mine=false;$('pad').hidden=$('msg').hidden=$('lookB').hidden=true;$('ask').hidden=false;$('code').hidden=$('codeL').hidden=false;$('name').value=name}
 function hear(m){if(m.t!=='tv')return;heard=Date.now();tv=m;if(m.gone){tv=null;heard=0;opened=0}show()}
 function connect(c){code=c;if(link)link.close();tv=null;opened=Date.now();history.replaceState(null,'','#'+c);
