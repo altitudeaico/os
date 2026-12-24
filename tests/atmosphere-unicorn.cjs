@@ -13,6 +13,8 @@ async function main(){
  assert.deepEqual({...A.validate({action:'unicornTalk',text:'extra',url:'x'})},{action:'unicornTalk'});
  A.open({appendChild:f=>iframe=f},()=>back++);receive({type:'fos-atmosphere-ready'});
  for(const p of [{action:'unicornTalk'},{action:'trainToot'},{action:'trainFast',value:true},{action:'film'}]){const c=A.command(p);assert.equal(messages.at(-1).action,p.action);ack();await c;}
+ // Films play by name from one fixed list, and every name has its file.
+ const list=JSON.parse(read('hub/atmosphere/index.html').match(/const FILMS=(\{[^}]+\})/)[1].replace(/'/g,'"'));for(const [n,f] of Object.entries(list)){assert.deepEqual({...A.validate({action:'film',value:n})},{action:'film',value:n});assert(fs.statSync('.'+f).size<50e6);assert(read('control/index.html').includes('data-val="'+n+'"'));}
  // During the film Back stops the film first; a second Back leaves Atmosphere. Arrows do nothing.
  receive({type:'fos-atmosphere-film',open:true},{});A.keys('ArrowRight',39);assert.equal(messages.at(-1).action,'relativeScene');ack();
  receive({type:'fos-atmosphere-film',open:true});let n=messages.length;A.keys('ArrowRight',39);assert.equal(messages.length,n);

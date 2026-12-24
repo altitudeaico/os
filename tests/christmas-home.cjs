@@ -14,7 +14,7 @@ w.fosChristmasOpen({action:s.action});assert.equal(opened,1);leave();assert.equa
 const real={};vm.runInNewContext(fs.readFileSync('hub/fos-atmosphere.js','utf8'),{window:Object.assign(real,{location:{origin:'x'},addEventListener(){}}),Map,Promise,Error});
 w.fosChristmasOpen();w.fosChristmasKey('Enter',13);const go=(...k)=>k.forEach(x=>w.fosChristmasKey(x));
 const from=opened;go('Enter');leave();go('ArrowRight','Enter');leave();go('ArrowLeft','ArrowDown','Enter');leave();go('ArrowRight','Enter');leave();assert.equal(opened-from,4);
-assert.equal(JSON.stringify(sent),JSON.stringify([{action:'scene',value:'heritage'},{action:'scene',value:'butterflii'},{action:'unicornTalk'},{action:'film'}]));for(const c of sent)real.FOSAtmosphere.validate(c);
+assert.equal(JSON.stringify(sent),JSON.stringify([{action:'scene',value:'heritage'},{action:'scene',value:'butterflii'},{action:'unicornTalk'},{action:'film',value:'unicorn-butterfly'}]));for(const c of sent)real.FOSAtmosphere.validate(c);
 const src=fs.readFileSync('hub/fos-christmas.js','utf8');for(const m of src.matchAll(/img:'(\/hub\/christmas\/[^']+)'/g))assert(fs.existsSync('.'+m[1]),m[1]);assert(!/Winter evening|Christmas fireplace/.test(src));assert.match(src,/Silent Night/);
 assert.match(fs.readFileSync('hub/index.html','utf8'),/#fos-probe \{ display: none; \}/);
 active=false;w.fosChristmasSpotlight(items);w.fosChristmasRail(cards);assert.equal(items.length,2);assert.equal(cards.length,2);

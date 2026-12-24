@@ -31,3 +31,7 @@
 - `/hub/home-control.html` edits the Home cards (`home_cards`) and slides (`spotlight`) with a preview. It replaces the Home Cards and Home Spotlight pages, whose addresses now redirect. The old Home card thumbnail box wrote to `home_card_overrides`, which nothing on the TV reads, so it is gone.
 - The Christmas card and slide have defaults in `season.js`. The first change made in Control saves a row (dest `christmas`; slides also action `atmosphere`), which then overrides words, picture, order or hides it. Season dates still apply.
 - Update TV sends the existing `refresh home` command, which now reloads slides as well as cards.
+
+## Family films
+- The film card plays The Unicorn and the Butterfly (`hub/atmosphere/films/`). The first film, Christmas at home, stays on the phone buttons.
+- Films play by name from a fixed list in `hub/atmosphere/index.html` and `hub/fos-atmosphere.js`. The command never carries an address. To add one, add the file, its name in both lists, and a card or phone button. Keep files under 50 MB.
