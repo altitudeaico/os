@@ -1,0 +1,101 @@
+[
+ {
+  "slug": "wedding-gift",
+  "title": "Wedding Gift",
+  "description": "An original painting by Elsie, created as a wedding gift. Soft green and gold abstract shapes, scattered white marks and visible painted texture.",
+  "imageSrc": "assets/art-wedding-gift-prepared.jpg",
+  "cardImageSrc": "assets/art-wedding-gift-portrait.jpg",
+  "local": "/hub/butterflii/art/wedding-gift.jpg",
+  "localCard": "/hub/butterflii/art/wedding-gift-wall.jpg"
+ },
+ {
+  "slug": "golden-hour",
+  "title": "Golden Hour",
+  "description": "A figure in white carrying a pot beneath a wide golden sun, with trees silhouetted against an orange and yellow sky.",
+  "imageSrc": "assets/art-golden-hour-prepared.jpg",
+  "cardImageSrc": "assets/art-golden-hour-portrait.jpg",
+  "local": "/hub/butterflii/art/golden-hour.jpg",
+  "localCard": "/hub/butterflii/art/golden-hour-wall.jpg"
+ },
+ {
+  "slug": "lemons",
+  "title": "Lemons",
+  "description": "Yellow lemons and dark green leaves against lilac and white stripes.",
+  "imageSrc": "assets/art-lemons-prepared.jpg",
+  "cardImageSrc": "assets/art-lemons-portrait.jpg",
+  "local": "/hub/butterflii/art/lemons.jpg",
+  "localCard": "/hub/butterflii/art/lemons.jpg"
+ },
+ {
+  "slug": "purple-abstract",
+  "title": "Purple abstract",
+  "description": "Purple waves beneath a pink and gold sky.",
+  "imageSrc": "assets/art-purple-abstract-prepared.jpg",
+  "cardImageSrc": "assets/art-purple-abstract-portrait.jpg",
+  "local": "/hub/butterflii/art/purple-abstract.jpg",
+  "localCard": "/hub/butterflii/art/purple-abstract.jpg"
+ },
+ {
+  "slug": "giraffe",
+  "title": "Giraffe",
+  "description": "A giraffe set against a colourful evening sky.",
+  "imageSrc": "assets/art-giraffe-prepared.jpg",
+  "cardImageSrc": "assets/art-giraffe-portrait.jpg",
+  "local": "/hub/butterflii/art/giraffe.jpg",
+  "localCard": "/hub/butterflii/art/giraffe-wall.jpg"
+ },
+ {
+  "slug": "turtle-in-the-sea",
+  "title": "Turtle in the sea",
+  "description": "A sea turtle moving through blue water.",
+  "imageSrc": "assets/art-turtle-in-the-sea-prepared.jpg",
+  "cardImageSrc": "assets/art-turtle-in-the-sea-portrait.jpg",
+  "local": "/hub/butterflii/art/turtle-in-the-sea.jpg",
+  "localCard": "/hub/butterflii/art/turtle-in-the-sea.jpg"
+ },
+ {
+  "slug": "sunset",
+  "title": "Sunset",
+  "description": "Palm trees against a pink and gold horizon.",
+  "imageSrc": "assets/art-sunset-prepared.jpg",
+  "cardImageSrc": "assets/art-sunset-portrait.jpg",
+  "local": "/hub/butterflii/art/sunset.jpg",
+  "localCard": "/hub/butterflii/art/sunset-wall.jpg"
+ },
+ {
+  "slug": "red-sky",
+  "title": "Red Sky",
+  "description": "A warm red sky above painted waves.",
+  "imageSrc": "assets/art-red-sky-prepared.jpg",
+  "cardImageSrc": "assets/art-red-sky-portrait.jpg",
+  "local": "/hub/butterflii/art/red-sky.jpg",
+  "localCard": "/hub/butterflii/art/red-sky.jpg"
+ },
+ {
+  "slug": "starfish",
+  "title": "Starfish",
+  "description": "Starfish, leaning palms and a golden shore.",
+  "imageSrc": "assets/art-starfish-prepared.jpg",
+  "cardImageSrc": "assets/art-starfish-portrait.jpg",
+  "local": "/hub/butterflii/art/starfish.jpg",
+  "localCard": "/hub/butterflii/art/starfish.jpg"
+ },
+ {
+  "slug": "bubbles",
+  "title": "Bubbles",
+  "description": "Violet bubbles against a pale background.",
+  "imageSrc": "assets/art-bubbles-prepared.jpg",
+  "cardImageSrc": "assets/art-bubbles-portrait.jpg",
+  "local": "/hub/butterflii/art/bubbles.jpg",
+  "localCard": "/hub/butterflii/art/bubbles.jpg"
+ },
+ {
+  "slug": "abstract",
+  "title": "Abstract",
+  "description": "Ribbons of pink, gold and lilac.",
+  "imageSrc": "assets/art-abstract-prepared.jpg",
+  "cardImageSrc": "assets/art-abstract-portrait.jpg",
+  "local": "/hub/butterflii/art/abstract.jpg",
+  "localCard": "/hub/butterflii/art/abstract-wall.jpg"
+ }
+]

@@ -238,6 +238,7 @@ const HOME_CARDS = [
   { label: 'Coming Up',      img: 'https://olatoyefamily.com/hub/assets/cards/card-coming-up-A.png',    dest: 'coming-up',
     hero: 'https://olatoyefamily.com/hub/assets/cards/card-coming-up-A.png', heading: 'Coming Up', meta: "What's next for the family" },
 ];
+if (window.FOSButterfliiCard) window.FOSButterfliiCard.place(HOME_CARDS);
 
 /* ── Home is a SPECIAL card: it owns a rotating collection of editorial
    Spotlight items. Every other card shows its single hero. This helper
@@ -271,18 +272,21 @@ async function applyHomeCardsFromDB() {
   // On any failure we keep the code list (safe fallback).
   try {
     const hdr = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY };
-    const url = SUPABASE_URL + '/rest/v1/home_cards?select=dest,label,img,hero,heading,meta,active,sort_order&or=(active.eq.true,dest.eq.christmas)&order=sort_order';
+    const url = SUPABASE_URL + '/rest/v1/home_cards?select=dest,label,img,hero,heading,meta,active,sort_order&or=(active.eq.true,dest.eq.christmas,dest.eq.butterflii)&order=sort_order';
     const r = await fetch(url, { headers: hdr, cache: 'no-store' });
     if (!r.ok) return;
     const rows = await r.json();
     if (Array.isArray(rows) && rows.length) {
       HOME_CARDS.length = 0;
       HOME_CARDS.season = null;
+      let butterfliiSaved = false;
       rows.forEach(function (x) {
         // The Christmas card's saved settings; fos-christmas places it, in season only.
         if (x.dest === 'christmas') { HOME_CARDS.season = { row: x, at: HOME_CARDS.length }; return; }
+        if (x.dest === 'butterflii') { butterfliiSaved = true; if (!x.active) return; } // hidden in Control
         HOME_CARDS.push({ label:x.label, img:x.img, dest:x.dest, hero:x.hero, heading:x.heading, meta:x.meta });
       });
+      if (!butterfliiSaved && window.FOSButterfliiCard) window.FOSButterfliiCard.place(HOME_CARDS);
     }
   } catch (e) { /* keep built-in HOME_CARDS */ }
 }
@@ -379,6 +383,7 @@ const WORLD_KEY_HANDLERS = [
   { viewId: 'view-watch', handlerFn: 'watchHandleKey' },
   { viewId: 'view-christmas', handlerFn: 'fosChristmasKey' },
   { viewId: 'view-entertainment', handlerFn: 'fosEntertainmentKey' },
+  { viewId: 'view-butterflii', handlerFn: 'fosButterfliiKey' },
 ];
 
 // Hide every World view so a fresh destination always starts from a clean
@@ -387,7 +392,7 @@ const WORLD_KEY_HANDLERS = [
 // World to another (as a pushed navigate command does, bypassing Home)
 // leaves the previous World's screen visible underneath the new one.
 function closeAllWorlds() {
-  ['view-emma', 'view-elsie', 'view-academy', 'view-watch', 'view-christmas', 'view-entertainment', 'view-destination'].forEach(function (id) {
+  ['view-emma', 'view-elsie', 'view-academy', 'view-watch', 'view-christmas', 'view-entertainment', 'view-butterflii', 'view-destination'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -395,6 +400,7 @@ function closeAllWorlds() {
   if (typeof elsieCleanup === 'function') { try { elsieCleanup(); } catch (e) {} }
   if (typeof window.fosEntertainmentCleanup === 'function') { try { window.fosEntertainmentCleanup(); } catch (e) {} }
   if (typeof window.fosChristmasCleanup === 'function') { try { window.fosChristmasCleanup(); } catch (e) {} }
+  if (typeof window.fosButterfliiCleanup === 'function') { try { window.fosButterfliiCleanup(); } catch (e) {} }
   if (typeof watchCleanup === 'function') { try { watchCleanup(); } catch (e) {} }
   // Hidden Worlds can still have a reel or film playing: silence them.
   document.querySelectorAll('#view-emma video, #view-elsie video, #view-academy video, #view-watch video').forEach(function (v) { try { v.pause(); } catch (e) {} });
@@ -501,6 +507,7 @@ function openDestinationNow(dest, label, opts) {
   if (dest === 'watch') { openWatch(opts); return; }
   if (dest === 'entertainment' && typeof window.fosEntertainmentOpen === 'function') { window.fosEntertainmentOpen(opts); return; }
   if (dest === 'christmas' && typeof window.fosChristmasOpen === 'function' && window.FOSChristmas.active()) { window.fosChristmasOpen(opts); return; }
+  if (dest === 'butterflii' && typeof window.fosButterfliiOpen === 'function') { window.fosButterfliiOpen(opts); return; }
   // Other destinations — placeholder for now
   showDestinationPlaceholder(label);
 }

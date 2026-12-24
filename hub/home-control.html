@@ -48,13 +48,14 @@ input,select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:9px 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="/hub/fos-imagepicker.js"></script>
 <script src="/hub/christmas/season.js?v=1798107628"></script>
+<script src="/hub/butterflii/home-card.js?v=1"></script>
 <script>
 {
 const URL_='https://fypwabbhxnnwcpfjwrda.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5cHdhYmJoeG5ud2NwZmp3cmRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1NDg3ODUsImV4cCI6MjEwNDEyNDc4NX0.BwzgTd8_-lxENXnTu9ukxnHsgh3diguZbJPnzzC7XD4';
 const sb=supabase.createClient(URL_,KEY),$=id=>document.getElementById(id),X=window.FOSChristmas,inSeason=X.active(new Date(),'auto');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const pic=u=>{try{const q=new URL(u,location.origin);return /^https?:$/.test(q.protocol)?'url("'+q.href.replace(/["\\]/g,encodeURIComponent)+'")':''}catch(e){return ''}};
-const WORLDS=[['','Nothing'],['elsie',"Elsie's World"],['emma',"Emma's World"],['academy','Academy'],['watch','Watch'],['family-time','Family Time'],['christmas','Christmas']];
+const WORLDS=[['','Nothing'],['elsie',"Elsie's World"],['butterflii','Butterflii Art Studio'],['emma',"Emma's World"],['academy','Academy'],['watch','Watch'],['family-time','Family Time'],['christmas','Christmas']];
 // Card and slide work the same way; only their table and fields differ.
 const KIND={
  card:{table:'home_cards',list:'cardList',base:X.config.homeCard,isSeason:r=>r.dest==='christmas',image:'img',name:r=>r.label,line:r=>r.heading||'',fixed:r=>r.dest==='home',
@@ -70,6 +71,8 @@ async function load(){
   if(error){$(KIND[k].list).textContent='Could not load: '+error.message;continue}
   // Until it is first changed here, the Christmas one has no saved row.
   if(!rows.some(r=>season(k,r)))rows.splice(rows.length&&KIND[k].fixed(rows[0])?1:0,0,{...KIND[k].base,active:true});
+  // Same for the Butterflii card.
+  if(k==='card')FOSButterfliiCard.place(rows,{active:true});
   data[k]=rows}
  draw()}
 function draw(){for(const k of ['card','slide'])drawList(k);preview()}
