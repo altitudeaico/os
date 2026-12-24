@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Screen control</title>
+<style>
+:root{--gold:#d9b765;--line:#ffffff24;--dim:#b9c0b6;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#0b1610;color:#fff;font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:18px 16px 110px}
+.wrap{max-width:680px;margin:auto}
+.back{display:inline-block;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:9px 15px;margin-bottom:14px}
+h1{font-size:26px;line-height:1.15}h2{font-size:20px;margin:30px 0 4px}
+.sub{color:var(--dim);font-size:15px;margin:4px 0 14px}
+.tv{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0e2119 center/cover;border:1px solid var(--line)}
+.tv:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07140ed9,#07140e33 60%,transparent),linear-gradient(0deg,#07140ef2,transparent 55%)}
+.tvtext{position:absolute;z-index:1;left:4%;top:8%;max-width:62%}.tvtext small{color:var(--gold);font-size:11px;font-weight:700}.tvtext b{display:block;font-size:clamp(18px,5vw,30px);line-height:1.1}.tvtext span{font-size:12px;color:#ffffffc9}
+.rail{position:absolute;z-index:1;left:4%;right:0;bottom:7%;display:flex;gap:2%}
+.rail div{flex:0 0 24%;aspect-ratio:16/9;border-radius:6px;background:#1c3227 center/cover;font-size:10px;font-weight:700;display:flex;align-items:flex-end;padding:4px 6px;text-shadow:0 1px 4px #000}
+.item{border:1px solid var(--line);border-radius:14px;background:#ffffff0d;margin-bottom:10px;padding:10px}
+.top{display:flex;gap:12px;align-items:center}
+.pic{flex:0 0 96px;aspect-ratio:16/9;border-radius:8px;background:#24352b center/cover}
+.item.off .pic{filter:grayscale(1) brightness(.6)}
+.info{flex:1}.info b{display:block;font-size:17px;overflow-wrap:anywhere}.info span{color:var(--dim);font-size:13px}
+.tag{display:inline-block;background:#7d2434;color:#fff!important;border-radius:6px;padding:1px 7px;margin-top:3px}
+.acts{display:grid;grid-template-columns:52px 52px 1fr 1fr;gap:8px;margin-top:10px}
+button{font:inherit;font-weight:700;font-size:15px;min-height:46px;border:0;border-radius:10px;background:#ffffff21;color:#fff;cursor:pointer}
+button:disabled{opacity:.3}button.main{background:var(--gold);color:#1a1400}button.del{background:#7d2434}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--dim);margin-top:12px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:9px 12px;margin-top:4px;border-radius:10px;border:1px solid var(--line);background:#07100b;color:#fff}
+.save{display:flex;gap:8px;margin-top:14px}.save button{flex:1}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1610f5;border-top:1px solid var(--line);padding:12px 16px}
+.bar div{max-width:680px;margin:auto;display:flex;gap:12px;align-items:center}.bar p{flex:1;font-size:14px;color:var(--dim)}.bar p.bad{color:#ff9d9d}.bar button{flex:0 0 auto;padding:0 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/hub/control.html">‹ Central Control</a>
+<h1>Home Screen</h1>
+<p class="sub">What everyone sees first on the TV. Changes save as you make them.</p>
+<div class="tv" id="tv"><div class="tvtext" id="tvtext"></div><div class="rail" id="rail"></div></div>
+<h2 id="cards">Cards</h2><p class="sub">The row along the bottom, left to right.</p><div id="cardList">Loading…</div>
+<h2 id="slides">Slides</h2><p class="sub">The big pictures that take turns while Home is showing.</p><div id="slideList">Loading…</div>
+<button class="main" id="add" style="width:100%">Add a slide</button>
+</div>
+<div class="bar"><div><p id="status" role="status">Tap Update TV when you have finished.</p><button class="main" id="push">Update TV</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/hub/fos-imagepicker.js"></script>
+<script src="/hub/christmas/season.js?v=1798107628"></script>
+<script>
+{
+const URL_='https://fypwabbhxnnwcpfjwrda.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5cHdhYmJoeG5ud2NwZmp3cmRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1NDg3ODUsImV4cCI6MjEwNDEyNDc4NX0.BwzgTd8_-lxENXnTu9ukxnHsgh3diguZbJPnzzC7XD4';
+const sb=supabase.createClient(URL_,KEY),$=id=>document.getElementById(id),X=window.FOSChristmas,inSeason=X.active(new Date(),'auto');
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const pic=u=>{try{const q=new URL(u,location.origin);return /^https?:$/.test(q.protocol)?'url("'+q.href.replace(/["\\]/g,encodeURIComponent)+'")':''}catch(e){return ''}};
+const WORLDS=[['','Nothing'],['elsie',"Elsie's World"],['emma',"Emma's World"],['academy','Academy'],['watch','Watch'],['family-time','Family Time'],['christmas','Christmas']];
+// Card and slide work the same way; only their table and fields differ.
+const KIND={
+ card:{table:'home_cards',list:'cardList',base:X.config.homeCard,isSeason:r=>r.dest==='christmas',image:'img',name:r=>r.label,line:r=>r.heading||'',fixed:r=>r.dest==='home',
+  fields:[['label','Name on the card'],['img','Card picture','image'],['hero','Big picture behind it','image'],['heading','Big heading'],['meta','Small line under the heading']],need:'label'},
+ slide:{table:'spotlight',list:'slideList',base:X.config.homeSlide,isSeason:r=>r.dest==='christmas'&&r.action==='atmosphere',image:'thumb',name:r=>r.title||'(no title)',line:r=>r.eyebrow||'',fixed:r=>!!r.welcome,
+  fields:[['eyebrow','Small label above'],['title','Heading'],['meta','Small line under the heading'],['thumb','Picture','image'],['dest','Button opens','world'],['cta','Words on the button']],need:'title'}};
+const data={card:[],slide:[]};let open=null,busy=false;
+const say=(t,bad)=>{$('status').textContent=t;$('status').className=bad?'bad':''};
+const season=(k,r)=>KIND[k].isSeason(r),value=(k,r,f)=>r[f]!=null&&r[f]!==''?r[f]:season(k,r)?KIND[k].base[f]:r[f];
+const full=(k,r)=>{const o={...r};for(const f of Object.keys(KIND[k].base))o[f]=value(k,r,f);if(season(k,r)&&!o.meta)o.meta=X.countdown();return o};
+async function load(){
+ for(const k of ['card','slide']){const {data:rows,error}=await sb.from(KIND[k].table).select('*').order('sort_order');
+  if(error){$(KIND[k].list).textContent='Could not load: '+error.message;continue}
+  // Until it is first changed here, the Christmas one has no saved row.
+  if(!rows.some(r=>season(k,r)))rows.splice(rows.length&&KIND[k].fixed(rows[0])?1:0,0,{...KIND[k].base,active:true});
+  data[k]=rows}
+ draw()}
+function draw(){for(const k of ['card','slide'])drawList(k);preview()}
+function preview(){const on=k=>data[k].filter(r=>r.active&&(inSeason||!season(k,r))).map(r=>full(k,r));
+ const s=on('slide'),pick=s.find(r=>r.dest==='christmas')||s[0]||{},t=$('tvtext');$('tv').style.backgroundImage=pic(pick.thumb)||pic((on('card')[0]||{}).hero);
+ t.replaceChildren(el('small','',pick.eyebrow||''),el('b','',pick.title||''),el('span','',pick.meta||''));
+ $('rail').replaceChildren(...on('card').map(r=>{const d=el('div','',r.label);d.style.backgroundImage='linear-gradient(0deg,#000a,transparent 60%),'+(pic(r.img)||'none');return d}))}
+function drawList(k){const K=KIND[k];$(K.list).replaceChildren(...data[k].map((r,i)=>{
+ const v=full(k,r),box=el('div','item'+(r.active?'':' off')),top=el('div','top'),p=el('div','pic'),info=el('div','info');p.style.backgroundImage=pic(v[K.image]);
+ info.append(el('b','',K.name(v)),el('span','',(r.active?'':'Hidden. ')+K.line(v)));if(season(k,r))info.append(el('br'),el('span','tag','Christmas only, to 6 January'));
+ top.append(p,info);box.append(top);
+ if(open===k+i){box.append(form(k,i));return box}
+ const a=el('div','acts'),b=(t,label,fn,dis)=>{const e=el('button','',t);e.setAttribute('aria-label',label+' '+K.name(v));e.disabled=!!dis;e.onclick=fn;a.append(e)};
+ const first=K.fixed(r),above=data[k][i-1];
+ b('↑','Move up',()=>move(k,i,-1),first||!above||K.fixed(above));b('↓','Move down',()=>move(k,i,1),first||i===data[k].length-1);
+ b('Edit','Edit',()=>{open=k+i;draw()});b(r.active?'Hide':'Show',r.active?'Hide':'Show',()=>change(k,i,{active:!r.active}),first&&r.active);
+ box.append(a);return box}))}
+function form(k,i){const K=KIND[k],r=data[k][i],f=el('form'),inputs={},s=season(k,r);
+ for(const [name,label,type] of K.fields){if(s&&name==='dest')continue;const l=el('label','',label+(s&&name==='meta'?' (leave empty for the countdown)':''));let e;
+  if(type==='world'){e=el('select');const cur=(r.dest||'').toLowerCase();for(const [v,t] of WORLDS.concat(WORLDS.some(w=>w[0]===cur)?[]:[[cur,cur]])){const o=el('option','',t);o.value=v;e.append(o)}e.value=cur}
+  else{e=el('input');e.value=(name==='meta'&&s?r.meta:value(k,r,name))||''}
+  inputs[name]=e;l.append(e);f.append(l)}
+ const row=el('div','save'),ok=el('button','main','Save'),no=el('button','','Cancel');no.type='button';no.onclick=()=>{open=null;if(r.fresh)data[k].splice(i,1);draw()};row.append(ok,no);
+ if(k==='slide'&&!K.fixed(r)&&!s&&r.id){const d=el('button','del','Delete');d.type='button';d.onclick=()=>{if(d.dataset.sure)remove(i);else{d.dataset.sure=1;d.textContent='Delete for good?'}};row.append(d)}
+ f.append(row);f.onsubmit=e=>{e.preventDefault();const upd={};for(const n in inputs)upd[n]=inputs[n].value.trim()||null;if(!upd[K.need]){say('It needs a name first.',true);inputs[K.need].focus();return}change(k,i,upd)};
+ setTimeout(()=>{if(window.FOSImagePicker)for(const [n,,t] of K.fields)if(t==='image'&&inputs[n])FOSImagePicker.attach(inputs[n],sb)},0);return f}
+async function run(job,done){if(busy)return;busy=true;say('Saving…');let bad=null;try{const r=await job();bad=r&&r.error}catch(e){bad=e}busy=false;if(!bad)open=null;await load();bad?say('Not saved: '+(bad.message||bad),true):say(done)}
+// Save order for the whole list, creating the Christmas row the first time it is touched.
+async function store(k,list){
+ const cols=KIND[k].fields.map(f=>f[0]).concat(k==='slide'?['dest','action','welcome']:['dest']);
+ for(const r of list)if(!r.id){const row={active:r.active,sort_order:list.indexOf(r)};for(const c of cols)if(r[c]!==undefined)row[c]=r[c];const {data:got,error}=await sb.from(KIND[k].table).insert(row).select('id');if(error)return {error};if(!got||!got.length)return {error:'the database did not accept it'}}
+ for(let i=0;i<list.length;i++){const r=list[i];if(r.id&&r.sort_order!==i){const {error}=await sb.from(KIND[k].table).update({sort_order:i}).eq('id',r.id);if(error)return {error}}}}
+function change(k,i,upd){const r=data[k][i];run(async()=>{if(r.id){const {data:got,error}=await sb.from(KIND[k].table).update(upd).eq('id',r.id).select('id');return {error:error||(got&&got.length?null:'the database did not accept it')}}
+ const list=data[k].slice();list[i]={...r,...upd};return store(k,list)},'Saved. Tap Update TV to show it.')}
+function move(k,i,d){const list=data[k].slice(),[r]=list.splice(i,1);list.splice(i+d,0,r);run(()=>store(k,list),'Moved. Tap Update TV to show it.')}
+function remove(i){run(()=>sb.from('spotlight').delete().eq('id',data.slide[i].id),'Deleted. Tap Update TV to show it.')}
+$('add').onclick=()=>{if(open)return say('Finish the one you are editing first.',true);data.slide.push({active:true,welcome:false,title:'',cta:'Open',dest:null,fresh:true});open='slide'+(data.slide.length-1);draw();$('slideList').lastChild.scrollIntoView({behavior:'smooth'})};
+$('push').onclick=async()=>{const {error}=await sb.from('hub_commands').insert({household_id:'a1b2c3d4-e5f6-7890-abcd-ef1234567890',surface_id:'58f16a85-5af2-4371-8745-5fcd97abfd67',command_type:'refresh',target_type:'world',target_id:'home',payload:{},status:'pending'});say(error?'Could not reach the TV: '+error.message:'Sent to the TV.',!!error)};
+load();
+}
+</script>
+</body>
+</html>

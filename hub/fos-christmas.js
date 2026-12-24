@@ -4,7 +4,13 @@
 var X=g.FOSChristmas;if(!X)return;var current=null,index=0,view=null,buttons=[];
 function node(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
 function mount(){var home=document.getElementById('view-home');if(!home)return;document.documentElement.setAttribute('data-fos-christmas',X.active()?'on':'off');if(!document.getElementById('fos-xmas-ambient')){var a=node('div');a.id='fos-xmas-ambient';a.setAttribute('aria-hidden','true');for(var i=0;i<18;i++){var n=node('i','',i%3?'·':'✧');n.style.left=(i*37%100)+'%';n.style.fontSize=(12+i%4*6)+'px';n.style.animationDuration=(18+i%5*4)+'s';n.style.animationDelay=(-i*3)+'s';a.appendChild(n);}home.appendChild(a);var count=node('div');count.id='fos-xmas-count';home.appendChild(count);}document.getElementById('fos-xmas-count').textContent=X.countdown();}
-function rail(cards){mount();var at=cards.findIndex(function(c){return c.dest==='christmas';});if(at>=0)cards.splice(at,1);if(X.active())cards.splice(Math.min(1,cards.length),0,{label:'Christmas',dest:'christmas',img:'/hub/christmas/home-tree-card.jpg',hero:'/hub/christmas/home-tree.webp',heading:'Our Family Christmas',meta:X.countdown()});}
+// list.season is the saved row from Control and its place in the list, if there is one (see surface.js).
+function seasonal(base,list){for(var i=list.length-1;i>=0;i--)if(list[i].season==='christmas')list.splice(i,1);
+var saved=list.season,row=saved&&saved.row;if(!X.active()||(row&&row.active===false))return;
+var item={season:'christmas'};Object.keys(base).forEach(function(k){var v=row&&row[k]!=null&&row[k]!==''?row[k]:base[k];if(k==='meta')Object.defineProperty(item,'meta',{enumerable:true,get:function(){return v||X.countdown();}});else item[k]=v;});
+item.dest=base.dest;if(base.action)item.action=base.action;
+list.splice(saved?Math.min(saved.at,list.length):(list.length&&(list[0].welcome||list[0].dest==='home'))?1:0,0,item);}
+function rail(cards){mount();seasonal(X.config.homeCard,cards);}
 // Christmas ambience: every choice is an Atmosphere scene or the film. Back returns to the picture that was chosen.
 var AMBIENCE=[
 {name:'Christmas at the Olatoyes',text:'Firelight, the tree and the train',img:'/hub/christmas/home-tree-card.jpg',command:{action:'scene',value:'heritage'}},
@@ -13,9 +19,8 @@ var AMBIENCE=[
 {name:'Christmas film',text:'One minute, with music',img:'/hub/christmas/ambience/film.jpg',command:{action:'film'}}];
 function atmosphere(command,i){g.FOSAtmosphere.open(view,function(){detail('ambience');focus(i);});g.FOSAtmosphere.command(command).catch(function(){});}
 function reveal(on){view.style.display=on?'block':'none';}
-// One Christmas slide on Home, straight after the welcome slide, in season only. Not stored in the spotlight table.
-function spotlight(items){for(var i=items.length-1;i>=0;i--)if(items[i].season==='christmas')items.splice(i,1);if(!X.active())return;
-items.splice(items.length&&items[0].welcome?1:0,0,{season:'christmas',welcome:false,eyebrow:'The Olatoye Family',title:'Christmas at Home',get meta(){return X.countdown();},thumb:'/hub/christmas/home-tree.webp',cta:'Open',dest:'christmas',action:'atmosphere'});}
+// One Christmas slide on Home, in season only.
+function spotlight(items){seasonal(X.config.homeSlide,items);}
 var SV='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
 var ICON={schedule:SV+'<rect x="8" y="11" width="32" height="29" rx="5"/><path d="M8 19h32M16 7v8M32 7v8"/><path d="M24 24.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor" stroke="none"/></svg>',
 watch:SV+'<rect x="6" y="10" width="36" height="24" rx="4"/><path d="M21 17v10l8-5z" fill="currentColor"/><path d="M16 40h16"/></svg>',

@@ -271,13 +271,16 @@ async function applyHomeCardsFromDB() {
   // On any failure we keep the code list (safe fallback).
   try {
     const hdr = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY };
-    const url = SUPABASE_URL + '/rest/v1/home_cards?select=dest,label,img,hero,heading,meta,active,sort_order&active=eq.true&order=sort_order';
+    const url = SUPABASE_URL + '/rest/v1/home_cards?select=dest,label,img,hero,heading,meta,active,sort_order&or=(active.eq.true,dest.eq.christmas)&order=sort_order';
     const r = await fetch(url, { headers: hdr, cache: 'no-store' });
     if (!r.ok) return;
     const rows = await r.json();
     if (Array.isArray(rows) && rows.length) {
       HOME_CARDS.length = 0;
+      HOME_CARDS.season = null;
       rows.forEach(function (x) {
+        // The Christmas card's saved settings; fos-christmas places it, in season only.
+        if (x.dest === 'christmas') { HOME_CARDS.season = { row: x, at: HOME_CARDS.length }; return; }
         HOME_CARDS.push({ label:x.label, img:x.img, dest:x.dest, hero:x.hero, heading:x.heading, meta:x.meta });
       });
     }
@@ -606,7 +609,7 @@ window.fosHandleBack = function() {
 ══════════════════════════════════════════════════════ */
 async function applySpotlightOverrides() {
   const hdr = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY };
-  const url = SUPABASE_URL + '/rest/v1/spotlight?select=welcome,eyebrow,title,meta,thumb,cta,dest,action,sort_order&active=eq.true&order=sort_order';
+  const url = SUPABASE_URL + '/rest/v1/spotlight?select=welcome,eyebrow,title,meta,thumb,cta,dest,action,active,sort_order&or=(active.eq.true,and(dest.eq.christmas,action.eq.atmosphere))&order=sort_order';
   // Retry up to 3 times - a TV's wifi to Supabase can be slow/cold on first hit.
   for (var attempt = 0; attempt < 3; attempt++) {
     try {
@@ -614,8 +617,14 @@ async function applySpotlightOverrides() {
       if (r.ok) {
         const rows = await r.json();
         if (Array.isArray(rows) && rows.length) {
-          SPOTLIGHT_ITEMS.length = 0;
-          rows.forEach(function (x) { SPOTLIGHT_ITEMS.push(x); });
+          const next = [];
+          let season = null;
+          rows.forEach(function (x) {
+            if (x.dest === 'christmas' && x.action === 'atmosphere') { season = { row: x, at: next.length }; return; }
+            next.push(x);
+          });
+          if (next.length) { SPOTLIGHT_ITEMS.length = 0; next.forEach(function (x) { SPOTLIGHT_ITEMS.push(x); }); }
+          SPOTLIGHT_ITEMS.season = season;
           return; // success
         }
       }
@@ -1228,6 +1237,12 @@ async function runRefreshCommand(target) {
   // Home cards can always refresh regardless of what else is open
   if (!target || target === 'home' || target === 'all') {
     try { await applyHomeCardsFromDB(); renderRail(HOME_CARDS); } catch (e) {}
+    try {
+      await applySpotlightOverrides();
+      if (typeof window.fosChristmasSpotlight === 'function') window.fosChristmasSpotlight(SPOTLIGHT_ITEMS);
+      _spotIdx = 0;
+      if (!_inDestination && isHomeFocused() && spotlightAvailable()) { spotlightOwnHero(false); startSpotRotate(); }
+    } catch (e) {}
   }
 }
 
