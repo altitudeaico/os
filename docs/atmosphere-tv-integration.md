@@ -35,3 +35,4 @@
 ## Family films
 - The film card plays The Unicorn and the Butterfly (`hub/atmosphere/films/`). The first film, Christmas at home, stays on the phone buttons.
 - Films play by name from a fixed list in `hub/atmosphere/index.html` and `hub/fos-atmosphere.js`. The command never carries an address. To add one, add the file, its name in both lists, and a card or phone button. Keep files under 50 MB.
+- Cards pass what to show in the Atmosphere page address (`first=`), checked like any command, so it starts there directly. Commands sent while the page loads wait for it; the 10 second limit starts once it is ready. A film refused with sound starts muted with "Press OK for sound", and a film that cannot play says so on screen.

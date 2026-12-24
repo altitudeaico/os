@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const realConfig=()=>{const g={};vm.runInNewContext(fs.readFileSync('hub/christmas/season.js','utf8'),{window:g,Intl,Date,localStorage:{getItem:()=>null}});return g.FOSChristmas.config;};
 let active=true,exits=0,opened=0,leave;
 const el=()=>{const e={style:{},kids:[],setAttribute(){},appendChild(c){e.kids.push(c)},append(...c){e.kids.push(...c)},replaceChildren(){e.kids=[]},querySelector:()=>el(),classList:{toggle(k,on){if(k==='xm-focused')e.on=on}},click(){e.onclick()}};return e};const sent=[];
-const w={FOSChristmas:{active:()=>active,countdown:()=>'1 sleep',config:{...realConfig(),sections:[{id:'ambience',name:'Christmas ambience',icon:'',description:''}]}},FOSAtmosphere:{open:(v,cb)=>{opened++;leave=cb},isOpen:()=>false,cleanup(){},command:async p=>{sent.push(p)}},onWatchExit:()=>exits++};
+const w={FOSChristmas:{active:()=>active,countdown:()=>'1 sleep',config:{...realConfig(),sections:[{id:'ambience',name:'Christmas ambience',icon:'',description:''}]}},FOSAtmosphere:{open:(v,cb,first)=>{opened++;leave=cb;if(first)sent.push(first)},isOpen:()=>false,cleanup(){},command:async p=>{sent.push(p)}},onWatchExit:()=>exits++};
 vm.runInNewContext(fs.readFileSync('hub/fos-christmas.js','utf8'),{window:w,document:{createElement:el,getElementById:()=>el(),documentElement:el(),body:el()},setInterval(){},_inDestination:false});
 const cards=[{dest:'home'},{dest:'emma'}];w.fosChristmasRail(cards);w.fosChristmasRail(cards);
 assert.equal(cards.map(c=>c.dest).join(),'home,christmas,emma');for(const f of [cards[1].img,cards[1].hero])assert(fs.existsSync('.'+f),f);

@@ -1,0 +1,29 @@
+// Cubiverse on the TV: remote buttons, Back, saves per girl, and the copy staying offline and in step.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const page=fs.readFileSync('hub/cubiverse/index.html','utf8'),layer=fs.readFileSync('scripts/cubiverse-tv/tv.js','utf8');
+assert(page.includes(layer)&&page.includes(fs.readFileSync('scripts/cubiverse-tv/tv.css','utf8')),'Rebuild: node scripts/cubiverse-tv/build.cjs <game.html>');
+assert(page.includes('src="/hub/cubiverse/three.min.js"'));assert(!page.includes('cdnjs'));
+for(const f of ['three.min.js','tile.jpg'])assert(fs.existsSync('hub/cubiverse/'+f));
+for(const m of page.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+for(const [,n] of layer.matchAll(/^ \['([^']+)','/gm))assert(page.includes(`n:'${n}'`),'Game missing: '+n);
+// Saves stay separate for each girl, and touch, chat and online buttons are hidden.
+assert.match(layer,/'tv-'\+who\+'-'/);assert(!/localStorage\.(get|set)Item\(k[,)]/.test(page));
+for(const id of ['#chatBar','#callB','#phoneB','#chatB'])assert(fs.readFileSync('scripts/cubiverse-tv/tv.css','utf8').includes(id));
+// Hub side: opening, Back before and after the game is ready, and leaving once only.
+const on={},el=()=>({style:{},appendChild(c){c.parentNode=this},removeChild(c){c.parentNode=null}});let exits=0;const calls=[];
+const win={focus(){},CubiTV:{back(){calls.push('back')},down(k){calls.push(k)},up(){}}};
+const w={location:{origin:'x'},addEventListener:(t,f)=>on[t]=f};
+vm.runInNewContext(fs.readFileSync('hub/fos-cubiverse.js','utf8'),{window:w,document:{createElement:t=>Object.assign(el(),t==='iframe'?{contentWindow:win}:{})},encodeURIComponent});
+const C=w.FOSCubiverse;assert.equal(C.keys('Enter',13),false);
+C.open(el(),'emma',()=>exits++);assert(C.busy());assert.equal(C.keys('GoBack',4),true);assert.equal(exits,1);assert(!C.isOpen());
+C.open(el(),'elsie',()=>exits++);on.message({origin:'x',source:win,data:{type:'cubiverse:ready'}});C.keys('ArrowUp',38);C.keys('GoBack',4);assert.equal(calls.join(),'ArrowUp,back');assert.equal(exits,1);
+on.message({origin:'evil',source:win,data:{type:'cubiverse:exit'}});assert.equal(exits,1);on.message({origin:'x',source:win,data:{type:'cubiverse:exit'}});assert.equal(exits,2);assert(!C.isOpen());
+const hub=fs.readFileSync('hub/index.html','utf8');assert.match(hub,/fos-cubiverse-r\d+\.js/);assert.match(hub,/FOSCubiverse\.busy\(\)/);
+for(const n of ['emma','elsie'])assert.match(fs.readFileSync(`hub/fos-${n}.js`,'utf8'),new RegExp(`FOSCubiverse\\.open\\([^,]+, '${n}'`));
+// Phone controller: codes, private session, allowed keys only, and a stick that stops if the phone drops out.
+const L={};L.window=L;vm.runInNewContext(fs.readFileSync('hub/cubiverse/link.js','utf8'),{window:L,crypto:require('node:crypto').webcrypto,Uint32Array});
+for(let i=0;i<200;i++){const c=L.CubiLink.newCode();assert.equal(L.CubiLink.clean(c),c);assert.equal(c.length,5);}assert.equal(L.CubiLink.clean(' ab-2<c>d9 '),'AB2CD');
+assert.match(fs.readFileSync('hub/cubiverse/link.js','utf8'),/persistSession:false/);
+new vm.Script(fs.readFileSync('hub/cubiverse/pad.js','utf8'));for(const f of ['vendor/supabase.js','vendor/qrcode.js','pad.html'])assert(fs.existsSync('hub/cubiverse/'+f));
+assert.match(layer,/if\(m\.id!==owner\)return/);assert.match(layer,/n-inAt>1200\)still\(\)/);assert(page.includes('set joy(v){joy=v}'));
+console.log('PASS: Cubiverse build in step, games present, separate saves, open, Back, exit and origin check.');

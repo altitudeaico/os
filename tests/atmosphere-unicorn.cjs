@@ -19,6 +19,13 @@ async function main(){
  receive({type:'fos-atmosphere-film',open:true},{});A.keys('ArrowRight',39);assert.equal(messages.at(-1).action,'relativeScene');ack();
  receive({type:'fos-atmosphere-film',open:true});let n=messages.length;A.keys('ArrowRight',39);assert.equal(messages.length,n);
  A.keys('GoBack',4);assert.equal(messages.at(-1).action,'filmStop');assert(A.isOpen());ack();A.keys('GoBack',4);assert.equal(back,1);assert(!A.isOpen());
+ // A slow page must not lose the command: it waits, then the 10 second limit starts when the page is ready.
+ {const timers=[],l={},out=[];let f;const w={location:{origin},addEventListener:(n,h)=>l[n]=h};
+  vm.runInNewContext(read('hub/fos-atmosphere.js'),{window:w,document:{createElement:()=>f={style:{},remove(){},contentWindow:{postMessage:m=>out.push(m)}}},Map,Promise,Error,JSON,encodeURIComponent,setTimeout:(h,ms)=>timers.push({h,ms}),clearTimeout:n=>{if(n)timers[n-1].h=null}});
+  const Q=w.FOSAtmosphere;Q.open({appendChild(){}},()=>{},{action:'film',value:'unicorn-butterfly'});assert.match(f.src,/&first=%7B%22action%22%3A%22film%22/);
+  assert.throws(()=>Q.open({appendChild(){}},()=>{},{action:'film',value:'https://x'}));
+  Q.open({appendChild(){}},()=>{});const c=Q.command({action:'unicornTalk'});for(const x of timers)if(x.h&&x.ms<=60000)x.h();assert.equal(out.length,0);
+  l.message({data:{type:'fos-atmosphere-ready'},source:f.contentWindow,origin});assert.equal(out[0].action,'unicornTalk');assert.equal(timers.at(-1).ms,10000);l.message({data:{type:'fos-atmosphere-ack',id:out[0].id,ok:true},source:f.contentWindow,origin});await c;}
  // One tap on the phone opens Atmosphere for the new actions too.
  const surface=read('hub/surface.js'),route=surface.slice(surface.indexOf('async function handleHubCommand'),surface.indexOf('async function runRefreshCommand'));
  let opened=0,open=false,last;const ctx={log(){},warn(){},HOUSEHOLD_ID:'h',window:{FOSAtmosphere:{validate:A.validate,isOpen:()=>open,command:async()=>{}},FOSChristmas:{active:()=>true}},openDestination(){open=true;opened++},_sb:{from:()=>({update:x=>{last=x;return{eq:()=>Promise.resolve()}}})},Date,Error};
