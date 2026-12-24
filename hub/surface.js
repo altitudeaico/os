@@ -123,6 +123,7 @@ async function showHome() {
   try {
     const withTimeout2 = function(promise, ms){ return Promise.race([ promise, new Promise(function(res){ setTimeout(res, ms); }) ]); };
     await withTimeout2(applySpotlightOverrides(), 12000);
+    if (typeof window.fosChristmasSpotlight === 'function') window.fosChristmasSpotlight(SPOTLIGHT_ITEMS);
     if (isHomeFocused() && spotlightAvailable()) {
       spotlightOwnHero(false);
       startSpotRotate();
@@ -523,6 +524,15 @@ function onEmmaExit() {
 // Called by fos-watch when Watch exits back to Home
 function onWatchExit() {
   _inDestination = false;
+  // Opened from a Home slide: go back to that slide, as Emma's World does.
+  if (window._returnToSpotlight) {
+    window._returnToSpotlight = false;
+    _navZone = 'spotlight';
+    spotlightOwnHero(false);
+    setSpotFocus(true);
+    startSpotRotate();
+    return;
+  }
   _navZone = 'cards';
   const idx = (typeof window._returnCardIdx === 'number') ? window._returnCardIdx : 0;
   setCardFocus(idx, true);
