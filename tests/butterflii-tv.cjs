@@ -14,4 +14,9 @@ const c={};vm.runInNewContext(fs.readFileSync('hub/butterflii/home-card.js','utf
 const cards=[{dest:'home'},{dest:'elsie'},{dest:'emma'}];B.place(cards);B.place(cards);assert.equal(cards.map(x=>x.dest).join(),'home,elsie,butterflii,emma');for(const p of [B.card.img,B.card.hero])assert(fs.existsSync('.'+p),p);
 assert.equal(B.place([{dest:'butterflii',label:'Mine'}])[0].label,'Mine');
 const s=fs.readFileSync('hub/surface.js','utf8');for(const t of ["handlerFn: 'fosButterfliiKey'","window.fosButterfliiCleanup()","dest.eq.butterflii"])assert(s.includes(t),t);
-console.log('PASS: Butterflii gallery data, live additions, enquiry addresses and Home card.');
+// Movement stays off the labels and codes, stops when the studio closes, and respects reduced motion.
+const css=fs.readFileSync('hub/butterflii/style.css','utf8'),src=fs.readFileSync('hub/fos-butterflii.js','utf8');
+for(const rule of css.split('}'))if(/animation:/.test(rule))assert(!/bf-(plaque|qr|label|wall|bay|side|card|scan|menu|copy)\b/.test(rule.split('{').slice(0,-1).join('{')),rule);
+for(const f of ['light-a.webp','light-b.webp'])assert(fs.existsSync('hub/butterflii/'+f));
+assert.match(css,/prefers-reduced-motion:reduce/);assert.match(src,/function cleanup\(\)\{run\+\+;if\(air\)air\.stop\(\);/);
+console.log('PASS: Butterflii gallery data, live additions, enquiry addresses Home card and still labels.');

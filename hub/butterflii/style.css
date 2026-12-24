@@ -50,9 +50,30 @@
 
 /* Commission and artist */
 .bf-commission:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#1a0722e0,#1a0722a0 60%,#1a072266)}
-.bf-commission>*:not(.bf-bg){z-index:2}
+.bf-commission>*:not(.bf-scene){z-index:2}
 .bf-commission .bf-side{left:170px;top:170px;width:960px}.bf-commission .bf-side h1,.bf-artist .bf-side h1{font-size:88px}.bf-commission .bf-side p{font-size:33px}
 .bf-card{position:absolute;left:1210px;top:170px;width:540px;padding:30px 30px 36px;background:#f7efe1;color:#35213e;text-align:center;box-shadow:0 24px 50px #0008}.bf-card .bf-qr{display:block;width:480px;height:480px}.bf-card strong{display:block;font-size:38px}.bf-card span{font-size:26px;color:#5a4463}
 .bf-portrait{position:absolute;left:130px;top:110px}.bf-portrait img{height:800px;width:auto}
 .bf-artist .bf-side{left:830px;top:100px;width:960px}
 .bf-artist .bf-card{left:830px;top:600px;width:900px;height:320px;padding:20px 40px 20px 330px;text-align:left}.bf-artist .bf-card .bf-qr{position:absolute;left:20px;top:20px;width:280px;height:280px}.bf-artist .bf-card strong{margin-top:84px}
+
+/* Movement: slow, and never on the words or codes someone may be reading or scanning. Only transform and opacity change. */
+.bf-scene{position:absolute;inset:0;transform-origin:62% 45%;animation:bf-drift 46s ease-in-out infinite alternate;will-change:transform}
+.bf-light{position:absolute;left:-3%;top:-3%;width:106%;height:106%;pointer-events:none;will-change:transform,opacity}
+.bf-light-a{animation:bf-leaves-a 13s ease-in-out infinite alternate}.bf-light-b{animation:bf-leaves-b 17s ease-in-out infinite alternate}
+.bf-dust{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:1}
+.bf-close .bf-side,.bf-artist .bf-side,.bf-card,.bf-top,.bf-hint{z-index:2}
+.bf-home .bf-lamp{position:absolute;left:1140px;top:20px;width:720px;height:560px;background:radial-gradient(closest-side,#ffc9805c,#ff9a4a24 52%,transparent);pointer-events:none;animation:bf-lamp 7s ease-in-out infinite alternate}
+.bf-frame .bf-lamp{position:absolute;left:28px;top:-40px;width:820px;height:560px;background:radial-gradient(closest-side,#ffd08a55,#ffb36a20 55%,transparent);pointer-events:none;opacity:0}
+.bf-here .bf-lamp{animation:bf-lamp 7s ease-in-out .5s infinite alternate}
+.bf-beam{position:absolute;left:0;top:0;width:1430px;height:1080px;opacity:.6;pointer-events:none}
+.bf-gilt{position:relative;overflow:hidden}
+.bf-sheen{position:absolute;top:-20%;left:0;width:26%;height:140%;background:linear-gradient(90deg,transparent,#fff3d638,transparent);transform:translateX(-160%) rotate(14deg);animation:bf-sheen 13s ease-in-out 1.5s infinite;pointer-events:none}
+.bf-close:before,.bf-artist:before{content:'';position:absolute;inset:-10%;background:radial-gradient(ellipse at 40% 40%,#a765b44d,transparent 45%);animation:bf-wander 24s ease-in-out infinite alternate}
+@keyframes bf-drift{from{transform:scale(1.005)}to{transform:scale(1.055) translate(-10px,-6px)}}
+@keyframes bf-leaves-a{from{transform:translate(-14px,-8px) rotate(-.6deg);opacity:.5}50%{opacity:1}to{transform:translate(18px,12px) rotate(.8deg);opacity:.65}}
+@keyframes bf-leaves-b{from{transform:translate(16px,6px) rotate(.7deg);opacity:.75}50%{opacity:.35}to{transform:translate(-18px,-10px) rotate(-.8deg);opacity:.9}}
+@keyframes bf-lamp{from{opacity:.35}to{opacity:1}}
+@keyframes bf-sheen{0%{transform:translateX(-160%) rotate(14deg)}38%,100%{transform:translateX(520%) rotate(14deg)}}
+@keyframes bf-wander{from{transform:translate(-3%,-2%)}to{transform:translate(9%,6%)}}
+@media(prefers-reduced-motion:reduce){.bf-stage *,.bf-stage:before{animation:none!important}.bf-lamp{opacity:.6}.bf-sheen{display:none}}
