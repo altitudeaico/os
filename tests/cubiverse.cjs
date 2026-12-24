@@ -25,5 +25,9 @@ const L={};L.window=L;vm.runInNewContext(fs.readFileSync('hub/cubiverse/link.js'
 for(let i=0;i<200;i++){const c=L.CubiLink.newCode();assert.equal(L.CubiLink.clean(c),c);assert.equal(c.length,5);}assert.equal(L.CubiLink.clean(' ab-2<c>d9 '),'AB2CD');
 assert.match(fs.readFileSync('hub/cubiverse/link.js','utf8'),/persistSession:false/);
 new vm.Script(fs.readFileSync('hub/cubiverse/pad.js','utf8'));for(const f of ['vendor/supabase.js','vendor/qrcode.js','pad.html'])assert(fs.existsSync('hub/cubiverse/'+f));
-assert.match(layer,/if\(m\.id!==owner\)return/);assert.match(layer,/n-inAt>1200\)still\(\)/);assert(page.includes('set joy(v){joy=v}'));
+assert.match(layer,/if\(i<0\)return;var me=seat\[i\]/);assert.match(layer,/n-s\.inAt>1200\)still\(i\)/);
+// Multiplayer and the new look are the versions in scripts/, and the game calls them.
+for(const f of ['mp.js','gfx.js'])assert(page.includes(fs.readFileSync('scripts/cubiverse-tv/'+f,'utf8')),'Rebuild: '+f);
+for(const c of ['MP.begin()','MP.control(dt)','MP.render(dt)','MP.hold()','MP.end()','if(e.human)return false','Math.max(0,Math.min(.05'])assert(page.includes(c),c);
+assert(page.includes('set joy(v){joy=v}'));
 console.log('PASS: Cubiverse build in step, games present, separate saves, open, Back, exit and origin check.');

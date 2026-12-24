@@ -17,7 +17,27 @@ swap('saves','const store={get(k,d){try{const v=localStorage.getItem(k)','const 
 swap('saves write','set(k,v){try{localStorage.setItem(k,JSON.stringify(v))','set(k,v){try{CUBI_STORE.setItem(k,JSON.stringify(v))');
 // 4. Let the TV layer lower the drawing size on a slow TV.
 swap('renderer',"const R=new THREE.WebGLRenderer({canvas:$('gl')","const R=window.CUBI_RENDERER=new THREE.WebGLRenderer({canvas:$('gl')");
-swap('camera','window.__cube={','window.__cube={get yaw(){return camYaw},set yaw(v){camYaw=v},get joy(){return joy},set joy(v){joy=v},');
-// 5. The TV layer.
-swap('head end','</style>\n</head>','</style>\n<style>\n'+here('tv.css')+'</style>\n<script>\n'+here('tv.js')+'</script>\n</head>');
+swap('camera','window.__cube={','window.__cube={get yaw(){return camYaw},set yaw(v){camYaw=v},get joy(){return joy},set joy(v){joy=v},get scene(){return scene},');
+// 5. Multiplayer and the train-set look. mp.js runs inside the game; these are the places it is called from.
+swap('quality','const LOW=/iPhone','const LOW=!window.CUBI_GFX&&/iPhone');
+swap('static blocks','m.position.set(x,y+h/2,z);m.castShadow=!o.noShadow;m.receiveShadow=true;scene.add(m);\n  const s=Object.assign({a:{x:x-w/2','m.position.set(x,y+h/2,z);m.castShadow=!o.noShadow;m.receiveShadow=true;m.userData.cubiStatic=1;scene.add(m);\n  const s=Object.assign({a:{x:x-w/2');
+swap('begin','camT.copy(me.p);resize3D();','camT.copy(me.p);MP.begin();resize3D();');
+swap('control','if(me&&me.hop)hopTick(dt);','MP.control(dt);if(me&&me.hop)hopTick(dt);');
+swap('camera','const FT=(G&&G.camTarget)||me;','const FT=MP.target()||(G&&G.camTarget)||me;');
+swap('render','R.render(scene,cam);raf=requestAnimationFrame(loop)}','MP.render(dt);MP.hud();raf=requestAnimationFrame(loop)}');
+swap('clock','function loop(now){const dt=Math.min(.05,(now-last)/1000)','function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000))');
+swap('stop','function stopGame(){','function stopGame(){MP.end();');
+swap('toast','function toast(t,s=2){','function toast(t,s=2){if(window.CUBI_MP)t=CUBI_MP.say(t);');
+swap('banner','function banner(t,bg){','function banner(t,bg){if(window.CUBI_MP)t=CUBI_MP.say(t);');
+swap('info','function info(t){','function info(t){if(window.CUBI_MP&&CUBI_MP.quiet)t="";');
+swap('right','function right(t){','function right(t){if(window.CUBI_MP&&CUBI_MP.quiet)t="";');
+swap('finish','function finish(title,text,earned,bestVal,better){if(ended)return;','function finish(title,text,earned,bestVal,better){if(ended||MP.hold())return;');
+swap('steering','function botGo(e,tx,tz,speed,dt){','function botGo(e,tx,tz,speed,dt){if(e.human)return false;');
+swap('coins','g.bots.forEach(b=>{let best=null,bd=1e9;g.cs','g.bots.forEach(b=>{if(b.human)return;let best=null,bd=1e9;g.cs');
+swap('red light','if(b.fin)return;b.stopAt-=dt;','if(b.fin)return;if(b.human){if(watching&&Math.hypot(b.v.x,b.v.z)>2.5)g.back(b);return}b.stopAt-=dt;');
+swap('phone delay','g.turn>.45','g.turn>.75');
+swap('tag','(d(a,it)+(a===me?-4:0))-(d(b,it)+(b===me?-4:0))','(d(a,it)+(a===me&&!it.human?-4:0))-(d(b,it)+(b===me&&!it.human?-4:0))');
+{const i=h.indexOf('window.__cube={'),mp=here('mp.js');h=h.slice(0,i)+mp+h.slice(i);}
+// 6. The TV layer.
+swap('head end','</style>\n</head>','</style>\n<style>\n'+here('tv.css')+'</style>\n<script>\n'+here('gfx.js')+'</script>\n<script>\n'+here('tv.js')+'</script>\n</head>');
 const out=path.join(__dirname,'../../hub/cubiverse/index.html');fs.writeFileSync(out,h);console.log('Built',out,(h.length/1e6).toFixed(1)+' MB');
