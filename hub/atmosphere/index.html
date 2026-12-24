@@ -31,6 +31,7 @@
 .unicorn-says{position:absolute;z-index:6;left:50%;bottom:7%;max-width:56%;width:max-content;transform:translate(-50%,1cqw);background:#fff;color:#3a2563;border-radius:2.2cqw;padding:1.2cqw 2.2cqw;font-weight:700;font-size:clamp(18px,2.6cqw,60px);line-height:1.22;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .unicorn-says.on{opacity:1;transform:translate(-50%,0)}
 .film{position:absolute;inset:0;z-index:8;width:100%;height:100%;object-fit:contain;background:#000;display:none}.film.on{display:block}
+.filmnote{position:absolute;z-index:9;left:50%;bottom:7%;transform:translateX(-50%);max-width:80%;padding:1cqw 2cqw;border-radius:1.4cqw;background:#101412e6;color:#fff;font-size:clamp(17px,2cqw,44px);font-weight:600;text-align:center}.filmnote:empty{display:none}
 </style>
 </head>
 <body>
@@ -38,7 +39,7 @@
 <header class="top"><div class="wordmark"><div class="brand-mark" aria-hidden="true">O</div><div><div class="brand-name">Olatoye Atmosphere</div><div class="brand-sub">Christmas at home</div></div></div><div class="local"><span class="dot"></span>Offline preview</div></header>
 <main class="layout">
 <div class="screen-wrap">
-<div class="screen" id="screen" data-tone="heritage" data-magical="true" data-memories="true" data-branding="true" data-paused="false" data-presentation="false" aria-label="Christmas TV display"><div class="placeholder">Christmas at the Olatoyes</div><div class="backdrop"><div class="plate" id="plate0"></div><div class="plate" id="plate1"></div><div id="unicornStage" style="position:absolute;inset:0"></div></div><div class="glow"></div><div class="vignette"></div><canvas id="snow" aria-hidden="true"></canvas><div class="magic" id="magic"></div><div class="unicorn-says" id="unicornSays" role="status"></div><video class="film" id="film" playsinline preload="none"></video><div class="memories"><div class="memory left" id="memory0"><img alt="Family memory"><span class="sample-label hidden">SAMPLE</span></div><div class="memory right" id="memory1"><img alt="Family memory"><span class="sample-label hidden">SAMPLE</span></div></div><div class="christmas-signature" aria-label="The Olatoye Family, Christmas at Home, 25 December 2026"><div class="signature-crest" aria-hidden="true"><span class="signature-sprig" aria-hidden="true"><i style="--x:0cqw;--y:.88cqw"></i><i style="--x:.38cqw;--y:.45cqw"></i><i style="--x:.77cqw;--y:.64cqw"></i><i style="--x:1.1cqw;--y:.22cqw"></i><i style="--x:1.45cqw;--y:.43cqw"></i><i style="--x:1.83cqw;--y:.03cqw"></i></span><span class="signature-o">O</span><span class="signature-sprig right" aria-hidden="true"><i style="--x:0cqw;--y:.88cqw"></i><i style="--x:.38cqw;--y:.45cqw"></i><i style="--x:.77cqw;--y:.64cqw"></i><i style="--x:1.1cqw;--y:.22cqw"></i><i style="--x:1.45cqw;--y:.43cqw"></i><i style="--x:1.83cqw;--y:.03cqw"></i></span></div><div class="signature-family">The Olatoye Family</div><div class="signature-rule" aria-hidden="true">◆</div><div class="signature-title">Christmas at Home</div><div class="signature-date">25 December 2026</div></div><button id="exit" class="exit" aria-label="Exit TV mode">← Exit TV mode</button></div>
+<div class="screen" id="screen" data-tone="heritage" data-magical="true" data-memories="true" data-branding="true" data-paused="false" data-presentation="false" aria-label="Christmas TV display"><div class="placeholder">Christmas at the Olatoyes</div><div class="backdrop"><div class="plate" id="plate0"></div><div class="plate" id="plate1"></div><div id="unicornStage" style="position:absolute;inset:0"></div></div><div class="glow"></div><div class="vignette"></div><canvas id="snow" aria-hidden="true"></canvas><div class="magic" id="magic"></div><div class="unicorn-says" id="unicornSays" role="status"></div><video class="film" id="film" playsinline preload="none"></video><div class="filmnote" id="filmNote" role="status"></div><div class="memories"><div class="memory left" id="memory0"><img alt="Family memory"><span class="sample-label hidden">SAMPLE</span></div><div class="memory right" id="memory1"><img alt="Family memory"><span class="sample-label hidden">SAMPLE</span></div></div><div class="christmas-signature" aria-label="The Olatoye Family, Christmas at Home, 25 December 2026"><div class="signature-crest" aria-hidden="true"><span class="signature-sprig" aria-hidden="true"><i style="--x:0cqw;--y:.88cqw"></i><i style="--x:.38cqw;--y:.45cqw"></i><i style="--x:.77cqw;--y:.64cqw"></i><i style="--x:1.1cqw;--y:.22cqw"></i><i style="--x:1.45cqw;--y:.43cqw"></i><i style="--x:1.83cqw;--y:.03cqw"></i></span><span class="signature-o">O</span><span class="signature-sprig right" aria-hidden="true"><i style="--x:0cqw;--y:.88cqw"></i><i style="--x:.38cqw;--y:.45cqw"></i><i style="--x:.77cqw;--y:.64cqw"></i><i style="--x:1.1cqw;--y:.22cqw"></i><i style="--x:1.45cqw;--y:.43cqw"></i><i style="--x:1.83cqw;--y:.03cqw"></i></span></div><div class="signature-family">The Olatoye Family</div><div class="signature-rule" aria-hidden="true">◆</div><div class="signature-title">Christmas at Home</div><div class="signature-date">25 December 2026</div></div><button id="exit" class="exit" aria-label="Exit TV mode">← Exit TV mode</button></div>
 <div class="screen-footer"><div><h1 class="scene-title" id="sceneTitle">Christmas at the Olatoyes</h1><p class="subtitle" id="sceneDescription">Warm firelight · Burgundy, green and gold</p></div><button class="primary" id="launch">⛶ &nbsp; TV mode</button></div>
 <div class="toolbar"><button class="soft" id="pauseScene">Ⅱ &nbsp; Pause motion</button><button class="soft" id="customBtn">＋ &nbsp; Use our own backdrop</button><input type="file" class="file-input" id="customFile" accept="image/jpeg,image/png,image/webp"></div>
 <p class="footer">This preview is entirely on this device. Your photos, music and custom backdrop are never uploaded. For TV mode, connect your laptop to the display and press the TV mode button. Esc returns to controls.</p>
@@ -90,8 +91,16 @@ async function withUnicorn(fn){stopFilm();if(state.scene!=='unicorn')selectScene
 const FILMS={'unicorn-butterfly':'/hub/atmosphere/films/unicorn-butterfly.mp4','christmas-at-home':'/hub/atmosphere/christmas-film.mp4'};
 const film=$('film');let musicWasOn=false;
 function tellFilm(open){if(embedded)window.parent.postMessage({type:'fos-atmosphere-film',open},location.origin)}
-async function startFilm(name='unicorn-butterfly'){if(!Object.prototype.hasOwnProperty.call(FILMS,name))throw Error('That film is not on this TV');musicWasOn=musicWasOn||!audio.paused;audio.pause();if(unicorn)unicorn.pause(true);film.src=FILMS[name];film.classList.add('on');tellFilm(true);try{await film.play()}catch(e){stopFilm();throw Error('This TV would not play the film')}}
-function stopFilm(){if(!film.classList.contains('on'))return;film.pause();film.removeAttribute('src');film.load();film.classList.remove('on');tellFilm(false);if(unicorn)unicorn.pause(state.paused);if(musicWasOn){musicWasOn=false;audio.play().catch(()=>{})}}
+async function startFilm(name='unicorn-butterfly'){if(!Object.prototype.hasOwnProperty.call(FILMS,name))throw Error('That film is not on this TV');musicWasOn=musicWasOn||!audio.paused;audio.pause();if(unicorn)unicorn.pause(true);film.muted=false;film.src=FILMS[name];film.classList.add('on');tellFilm(true);filmNote('Loading the film…');
+ try{await film.play();filmNote('')}
+ catch(e){
+  if(e.name==='AbortError')return; // stopped or changed while loading
+  // Some TVs refuse sound until a key is pressed: start silently and let OK turn it on, as Watch does.
+  if(e.name==='NotAllowedError'){film.muted=true;try{await film.play();filmNote('Press OK for sound');return}catch(x){e=x}}
+  stopFilm();filmNote('Sorry, this TV could not play the film.',9000);throw Error('This TV would not play the film ('+e.name+')')}}
+let noteTimer=0;function filmNote(t,ms){clearTimeout(noteTimer);$('filmNote').textContent=t;if(ms)noteTimer=setTimeout(()=>{$('filmNote').textContent=''},ms)}
+film.addEventListener('waiting',()=>{if(film.classList.contains('on')&&!film.muted)filmNote('Loading…')});film.addEventListener('playing',()=>{if(!film.muted)filmNote('')});
+function stopFilm(){if(!film.classList.contains('on'))return;film.pause();film.removeAttribute('src');film.load();film.classList.remove('on');filmNote('');tellFilm(false);if(unicorn)unicorn.pause(state.paused);if(musicWasOn){musicWasOn=false;audio.play().catch(()=>{})}}
 film.onended=stopFilm;
 function selectLocalImage(){const f=$('customFile').files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>30*1024*1024){$('customFile').value='';status('Choose a JPG, PNG or WebP image under 30 MB.');return}const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const previous=customURL;customURL=u;const s={id:'custom',name:'Our own backdrop',label:'Personal scene',description:'Your local photograph · private to this device',image:u,grade:'none',position:'center',tone:'heritage'};const i=scenes.findIndex(x=>x.id==='custom');if(i<0)scenes.push(s);else scenes[i]=s;selectScene('custom');if(previous)setTimeout(()=>URL.revokeObjectURL(previous),2000);status('Your backdrop is loaded locally.')};im.onerror=()=>{URL.revokeObjectURL(u);status('This image could not be opened.')};im.src=u;$('customFile').value=''}
 $('customBtn').onclick=()=>$('customFile').click();$('customFile').onchange=selectLocalImage;
@@ -141,7 +150,7 @@ async function applyTVCommand(m){
  if(a==='scene'&&['heritage','butterflii','unicorn'].includes(v)){stopFilm();selectScene(v);return;}
  if(a==='relativeScene'&&[-1,1].includes(v)){const list=['heritage','butterflii','unicorn'];selectScene(list[(Math.max(0,list.indexOf(state.scene))+v+3)%3]);return;}
  if(['snow','magical','memories','branding','paused'].includes(a)&&typeof v==='boolean'){remoteEffect(a,v);return;}
- if(a==='toggleMotion'){if(film.classList.contains('on')){film.paused?await film.play():film.pause();return;}if(state.scene==='unicorn'){await withUnicorn(u=>u.say());return;}togglePause();return;}
+ if(a==='toggleMotion'){if(film.classList.contains('on')){if(film.muted){film.muted=false;filmNote('');if(film.paused)await film.play();return;}film.paused?await film.play():film.pause();return;}if(state.scene==='unicorn'){await withUnicorn(u=>u.say());return;}togglePause();return;}
  if(a==='unicornTalk'){await withUnicorn(u=>u.say());return;}
  if(a==='trainToot'){await withUnicorn(u=>u.toot());return;}
  if(a==='trainFast'&&typeof v==='boolean'){await withUnicorn(u=>u.setFast(v));return;}
@@ -172,7 +181,11 @@ if(embedded){
   const m=e.data;let ok=true,error='';try{await applyTVCommand(m);}catch(err){ok=false;error=String(err.message||err).slice(0,180);}
   window.parent.postMessage({type:'fos-atmosphere-ack',id:m.id,ok,error},location.origin);
  });
- launch();window.parent.postMessage({type:'fos-atmosphere-ready'},location.origin);
+ launch();
+ // What this page was opened for. Same checks as any other command.
+ let first=null;try{first=JSON.parse(new URLSearchParams(location.search).get('first'))}catch(e){}
+ if(first&&typeof first==='object')applyTVCommand(first).catch(e=>status(e.message));
+ window.parent.postMessage({type:'fos-atmosphere-ready'},location.origin);
 }
 
 </script>

@@ -17,7 +17,7 @@ var AMBIENCE=[
 {name:'Butterflii Christmas',text:'The enchanted art gallery',img:'/hub/christmas/ambience/butterflii.jpg',command:{action:'scene',value:'butterflii'}},
 {name:'Talking Unicorn',text:'Press OK to hear her talk',img:'/hub/christmas/ambience/unicorn.jpg',pos:'center 10%',command:{action:'unicornTalk'}},
 {name:'The Unicorn and the Butterfly',text:'A film by Emma · 3 minutes 30',img:'/hub/christmas/ambience/unicorn-butterfly.jpg',command:{action:'film',value:'unicorn-butterfly'}}];
-function atmosphere(command,i){g.FOSAtmosphere.open(view,function(){detail('ambience');focus(i);});g.FOSAtmosphere.command(command).catch(function(){});}
+function atmosphere(command,i){g.FOSAtmosphere.open(view,function(){detail('ambience');focus(i);},command);}
 function reveal(on){view.style.display=on?'block':'none';}
 // One Christmas slide on Home, in season only.
 function spotlight(items){seasonal(X.config.homeSlide,items);}
