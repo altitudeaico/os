@@ -163,6 +163,11 @@ function elsieBuildHTML() {
       '</div>' +
     '</div>' +
 
+    // Cubiverse sits on the right so the left-hand stack keeps its height
+    '<div class="elsie-card elsie-cubiverse-tile" id="widget-cubiverse">' +
+      '<div class="elsie-card-head">Cubiverse <span class="elsie-card-open">OK</span></div>' +
+      '<div class="elsie-widget-row"><div class="elsie-widget-thumb" style="background-image:url(/hub/cubiverse/tile.jpg);"></div><div class="elsie-widget-meta">Made by Elsie and Emma</div></div>' +
+    '</div>' +
     '<div class="elsie-overlay" id="elsie-overlay" style="display:none;"></div>' +
     '<div class="elsie-reel-player" id="elsie-reel-player" style="display:none;"></div>' +
 
@@ -189,6 +194,7 @@ function elsieInjectStyles() {
     '.elsie-latest-head{color:#d8b4fe;font-size:clamp(10px,0.7vw,13px);font-weight:800;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.5em;}' +
     '.elsie-latest-body{color:#fff;font-size:clamp(11px,0.85vw,15px);opacity:0.92;}' +
 
+    '.elsie-cubiverse-tile{position:absolute;right:clamp(20px,3.5vw,50px);bottom:clamp(56px,10vh,110px);width:clamp(210px,22vw,360px);z-index:4;}' +
     '.elsie-stack{position:absolute;left:clamp(20px,3.5vw,60px);bottom:clamp(20px,5vh,70px);display:flex;flex-direction:column;gap:clamp(10px,1.6vh,20px);width:clamp(300px,30vw,460px);z-index:4;}' +
     '.elsie-card{background:rgba(21,10,36,0.64);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(216,180,254,0.28);border-radius:18px;padding:clamp(12px,1.3vw,20px);transition:all 0.18s;}' +
     '.elsie-card-head{color:#d8b4fe;font-size:clamp(11px,0.85vw,15px);font-weight:800;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:0.7em;display:flex;justify-content:space-between;align-items:center;}' +
@@ -371,6 +377,8 @@ function elsieFocusMain(focusId) {
   if (reelsW && elsieState.reels.length) fm.register('widget-reels', reelsW, function () { elsieOpenReels(); });
   if (gallery && elsieState.artwork.length) fm.register('widget-gallery', gallery, function () { elsieOpenGallery(); });
   if (cheer && elsieState.cheer.length) fm.register('widget-cheer', cheer, function () { elsieOpenCheer(); });
+  var cubi = document.getElementById('widget-cubiverse');
+  if (cubi && window.FOSCubiverse) fm.register('widget-cubiverse', cubi, function () { elsieOpenCubiverse(); });
   if (prev) fm.register('ectrl-prev', prev, function () { elsiePlayIdx(elsieState.musicIdx - 1); });
   if (play) fm.register('ectrl-play', play, function () { elsieTogglePlay(); });
   if (next) fm.register('ectrl-next', next, function () { elsiePlayIdx(elsieState.musicIdx + 1); });
@@ -446,6 +454,20 @@ function elsieOpenCheer() {
 }
 
 /* ══ EXPANDED: MY REELS (approved edits, same feed as Watch) ══ */
+/* ══ CUBIVERSE: the girls' own game, full screen ══ */
+function elsieOpenCubiverse() {
+  var resume = !!elsieState.playing;
+  if (resume) elsieTogglePlay();
+  elsieState.nav.push('elsie-cubiverse', 'widget-cubiverse', null, function () {
+    window.FOSCubiverse.close();
+    if (resume && !elsieState.playing) elsieTogglePlay();
+  });
+  window.FOSCubiverse.open(document.getElementById('view-elsie'), 'elsie', function () {
+    var restored = elsieState.nav.back();
+    if (restored) elsieFocusMain(restored.focusId || 'widget-cubiverse');
+  });
+  elsieSetHint('');
+}
 function elsieOpenReels() {
   var ov = document.getElementById('elsie-overlay');
   var reels = elsieState.reels;
@@ -570,6 +592,7 @@ function elsieUpdateHint() {
   if (id === 'widget-reels') elsieSetHint('OK  Watch my reels');
   else if (id === 'widget-gallery') elsieSetHint('OK  Open gallery');
   else if (id === 'widget-cheer') elsieSetHint('OK  Open cheer');
+  else if (id === 'widget-cubiverse') elsieSetHint('OK  Play Cubiverse');
   else if (id === 'ectrl-list') elsieSetHint('OK  Open playlist');
   else if (id === 'photo') elsieSetHint('\u25c0\u25b6  Change photo');
   else if (id && id.indexOf('ectrl-') === 0) elsieSetHint('OK  Play / pause    \u25c0\u25b6  Move');
@@ -597,6 +620,7 @@ function elsieStartPoll() {
 }
 
 function elsieCleanup() {
+  if (window.FOSCubiverse) window.FOSCubiverse.close();
   if (elsieState.slideTimer) { clearInterval(elsieState.slideTimer); elsieState.slideTimer = null; }
   if (elsieState.clockTimer) { clearInterval(elsieState.clockTimer); elsieState.clockTimer = null; }
   if (elsieState.pollTimer) { clearInterval(elsieState.pollTimer); elsieState.pollTimer = null; }
@@ -610,6 +634,7 @@ function elsieHandleKey(key, code) {
   if (!elsieState.focus || !elsieState.nav) return false;
   var isBack = code === 4 || code === 27 || key === 'Escape' || key === 'GoBack';
   var view = elsieState.nav.currentView();
+  if (view === 'elsie-cubiverse' && window.FOSCubiverse.isOpen()) return window.FOSCubiverse.keys(key, code);
 
   if (isBack) {
     if (view === 'elsie-main') {
@@ -639,6 +664,14 @@ function elsieHandleKey(key, code) {
     var hr = elsieState.focus.handleKey(key, code);
     if (hr) { var mr = elsieState.focus.currentId.match(/^reel-(\d+)$/); if (mr) elsieState.reelSel = parseInt(mr[1], 10); }
     return hr;
+  }
+  // Cubiverse tile: Right from the last music button, Down from the photo, Left to go back
+  if (view === 'elsie-main' && window.FOSCubiverse) {
+    var at = elsieState.focus.currentId, to = '';
+    if (at === 'ectrl-list' && (key === 'ArrowRight' || code === 39)) to = 'widget-cubiverse';
+    else if (at === 'photo' && (key === 'ArrowDown' || code === 40)) to = 'widget-cubiverse';
+    else if (at === 'widget-cubiverse' && (key === 'ArrowLeft' || code === 37)) to = 'ectrl-list';
+    if (to) { elsieState.focus.focus(to); elsieState.nav.markFocus(to); elsieUpdateHint(); return true; }
   }
   if (view === 'elsie-main' && elsieState.focus.currentId === 'photo') {
     if (key === 'ArrowLeft' || code === 37) { elsiePrevPhoto(); return true; }
