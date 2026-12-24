@@ -31,6 +31,10 @@ assert.match(layer,/if\(i<0\)return;var me=seat\[i\]/);assert.match(layer,/n-s\.
 for(const f of ['mp.js','gfx.js'])assert(page.includes(fs.readFileSync('scripts/cubiverse-tv/'+f,'utf8')),'Rebuild: '+f);
 for(const c of ['MP.begin()','MP.control(dt)','MP.render(dt)','MP.hold()','MP.end()','if(e.human)return false','Math.max(0,Math.min(.05'])assert(page.includes(c),c);
 assert(page.includes('set joy(v){joy=v}'));
+// Soundtrack: every TV game has a song, every file is there, and loops are the right way round.
+for(const f of ['music.js'])assert(page.includes(fs.readFileSync('scripts/cubiverse-tv/'+f,'utf8')),'Rebuild: '+f);
+const mw={document:{addEventListener(){}},CUBI_STORE:{getItem:()=>null}};mw.window=mw;vm.runInNewContext(fs.readFileSync('scripts/cubiverse-tv/music.js','utf8'),mw);
+for(const g of ['hub','obby','race','coins','tower','color','rlgl','tag']){assert(mw.CUBI_MUSIC.songs[g],g);for(const f of mw.CUBI_MUSIC.songs[g]){assert(fs.existsSync(`hub/cubiverse/music/${f}.mp3`),f);const l=mw.CUBI_MUSIC.loops[f];assert(f==='hub-1'||l[1]-l[0]>15,f);}}
 // Home: one card after Emma's World, one slide after the welcome, pictures present, saved rows win.
 const hc={};vm.runInNewContext(fs.readFileSync('hub/cubiverse/home-card.js','utf8'),{window:hc});const HC=hc.FOSCubiverseHome;
 const cs=[{dest:'home'},{dest:'elsie'},{dest:'emma'},{dest:'watch'}];HC.place(cs);HC.place(cs);assert.equal(cs.map(c=>c.dest).join(),'home,elsie,emma,cubiverse,watch');

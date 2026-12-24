@@ -48,3 +48,13 @@ The Cubiverse menu on the TV shows a QR code and a five-character code. The phon
 The picture has five quality levels and drops one whenever play falls below 24 frames a second. `?fps` shows the level and `?hold` stops it dropping.
 
 The menu's **Multiplayer** tile opens a joining screen with a large QR code, the four places and a switch for the TV remote to be a player of its own (otherwise it shares player 1 with the first phone).
+
+## Soundtrack
+
+`scripts/cubiverse-tv/music.js` plays Bolaji's Suno tracks from `hub/cubiverse/music/` in place of the built-in tunes, including at Christmas.
+
+- The theme plays on opening, then repeats more quietly. After a game it carries on from where it stopped.
+- Each game has two versions that take turns, one per round. The opening plays once, then a loop of whole bars.
+- Red Light, Green Light stops the music on RED. It and Tag borrow the Colour Rush and Coin Rush tracks until they have their own.
+- Music On/Off is on the menu and is remembered per girl. Sound effects stay on.
+- To add a track: `python3 scripts/cubiverse-tv/loops.py tag-1=146=song.mp3`, put the printed times in `LOOP`, name the file in `SONGS`, then rebuild.

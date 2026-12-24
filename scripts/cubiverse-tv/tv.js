@@ -31,7 +31,7 @@ function jump(on){if(on===okHeld)return;okHeld=on;var b=$('jumpB');if(b)b.dispat
 function hop(){var b=$('jonB'),id=(window.__cube&&__cube.G||{}).id;if(id!=='tower'||!b||!b.classList.contains('on'))return false;b.dispatchEvent(new Event('pointerdown',{cancelable:true}));return true}
 function action(){var ids=['actB','buyB','eatB'];for(var i=0;i<ids.length;i++)if(shown($(ids[i])))return $(ids[i]);return null}
 
-function choices(p){var sel={hub:'#tvLook,#gameList>.tv-game',res:'#againB,#homeB',menu:'#menu button',ask:'#askOk,#askNo',oops:'#oops button',tvLobby:'#tvLobby button'}[p];
+function choices(p){var sel={hub:'#tvLook,#tvMusic,#gameList>.tv-game',res:'#againB,#homeB',menu:'#menu button',ask:'#askOk,#askNo',oops:'#oops button',tvLobby:'#tvLobby button'}[p];
  return sel?[].slice.call(document.querySelectorAll(sel)).filter(shown):[]}
 function focus(e){if(cur)cur.classList.remove('tv-focus');cur=e;if(e){e.classList.add('tv-focus');if(curPanel==='menu')e.scrollIntoView({block:'nearest'});if(e.dataset.tv&&e.id!=='tvMulti')lastGame=e.dataset.tv}}
 function start(p){var c=choices(p);focus(p==='hub'?(c.find(function(b){return b.dataset.tv===(lastGame||GAMES[0][0])})||c[0]):c[0])}
