@@ -269,6 +269,7 @@ html.fos-debug #fos-probe {
 <script src="/hub/grandma/home-card.js?v=1"></script>
 <script src="/hub/louder/home-card.js?v=1"></script>
 <script src="/hub/lovehouse/home-card.js?v=1"></script>
+<script src="/hub/yesno/home-card.js?v=1"></script>
 </head>
 <body>
 
@@ -375,33 +376,34 @@ html.fos-debug #fos-probe {
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="/hub/fos-tv-name-r1798177000.js"></script>
-<script src="/hub/fos-focus-r1798177000.js"></script>
-<script src="/hub/fos-nav-r1798177000.js"></script>
-<script src="/hub/fos-cubiverse-r1798177000.js"></script>
-<script src="/hub/fos-world-r1798177000.js"></script>
-<script src="/hub/fos-emma-r1798177000.js"></script>
-<script src="/hub/fos-elsie-r1798177000.js"></script>
-<script src="/hub/fos-academy-r1798177000.js"></script>
-<script src="/hub/fos-watch-r1798177000.js"></script>
+<script src="/hub/fos-tv-name-r1798203312.js"></script>
+<script src="/hub/fos-focus-r1798203312.js"></script>
+<script src="/hub/fos-nav-r1798203312.js"></script>
+<script src="/hub/fos-cubiverse-r1798203312.js"></script>
+<script src="/hub/fos-world-r1798203312.js"></script>
+<script src="/hub/fos-emma-r1798203312.js"></script>
+<script src="/hub/fos-elsie-r1798203312.js"></script>
+<script src="/hub/fos-academy-r1798203312.js"></script>
+<script src="/hub/fos-watch-r1798203312.js"></script>
 <script src="/hub/christmas/media-catalog.js?v=1796717400"></script>
-<script src="/hub/fos-christmas-player-r1798177000.js"></script>
-<script src="/hub/fos-christmas-ambience-r1798177000.js"></script>
-<script src="/hub/fos-christmas-games-r1798177000.js"></script>
-<script src="/hub/fos-entertainment-r1798177000.js"></script>
-<script src="/hub/fos-atmosphere-r1798177000.js"></script>
-<script src="/hub/fos-christmas-r1798177000.js"></script>
+<script src="/hub/fos-christmas-player-r1798203312.js"></script>
+<script src="/hub/fos-christmas-ambience-r1798203312.js"></script>
+<script src="/hub/fos-christmas-games-r1798203312.js"></script>
+<script src="/hub/fos-entertainment-r1798203312.js"></script>
+<script src="/hub/fos-atmosphere-r1798203312.js"></script>
+<script src="/hub/fos-christmas-r1798203312.js"></script>
 <script src="/hub/butterflii/vendor/qrcode.js?v=204"></script>
-<script src="/hub/fos-butterflii-r1798177000.js"></script>
-<script src="/hub/fos-grandma-r1798177000.js"></script>
-<script src="/hub/fos-louder-r1798177000.js"></script>
-<script src="/hub/fos-lovehouse-r1798177000.js"></script>
-<script src="/hub/surface-r1798177000.js"></script>
+<script src="/hub/fos-butterflii-r1798203312.js"></script>
+<script src="/hub/fos-grandma-r1798203312.js"></script>
+<script src="/hub/fos-louder-r1798203312.js"></script>
+<script src="/hub/fos-lovehouse-r1798203312.js"></script>
+<script src="/hub/fos-yesno-r1798203312.js"></script>
+<script src="/hub/surface-r1798203312.js"></script>
 <script>
 /* Self-update: the TV reloads itself when a new build is published.
    FOS_BUILD is stamped by scripts/tv-release.sh together with hub/version.json.
    It never reloads mid-video or mid-song, or while someone is pressing keys. */
-var FOS_BUILD = '20261225053640';
+var FOS_BUILD = '20261225125512';
 (function () {
   var CHECK_MS = 120000, QUIET_MS = 30000, lastKey = Date.now(), pending = null;
   document.addEventListener('keydown', function () { lastKey = Date.now(); }, true);
@@ -419,6 +421,7 @@ var FOS_BUILD = '20261225053640';
     if (window.FOSGrandma && window.FOSGrandma.busy()) return true;
     if (window.FOSLouder && window.FOSLouder.busy()) return true;
     if (window.FOSLovehouseView && window.FOSLovehouseView.busy()) return true;
+    if (window.FOSYesNo && window.FOSYesNo.busy()) return true;
     return Date.now() - lastKey < QUIET_MS;
   }
   function tryReload() {
