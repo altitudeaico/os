@@ -8,7 +8,7 @@ function write(k,v){try{g.localStorage.setItem(k,v);}catch(e){}}
 function clean(n){return String(n||'').replace(/[^\p{L}\p{N} '\u2019\-]/gu,'').replace(/\s+/g,' ').trim().slice(0,20);}
 function given(){return clean(read('fos-tv-name'));}
 function name(){return given()||(g.parent&&g.parent!==g?'TV Simulator':'')||'New TV '+id.slice(0,3).toUpperCase();}
-var VIEWS={cubiverse:'Cubiverse',grandma:'Grandma\u2019s Birthday',butterflii:'Butterflii',christmas:'Christmas',entertainment:'Entertainment',watch:'Watch',academy:'Academy',elsie:'Elsie\u2019s World',emma:'Emma\u2019s World'};
+var VIEWS={cubiverse:'Cubiverse',grandma:'Grandma\u2019s Birthday',louder:'Louder',butterflii:'Butterflii',christmas:'Christmas',entertainment:'Entertainment',watch:'Watch',academy:'Academy',elsie:'Elsie\u2019s World',emma:'Emma\u2019s World'};
 function showing(){if(g.FOSCubiverse&&g.FOSCubiverse.isOpen())return VIEWS.cubiverse;
   for(var k in VIEWS){var e=document.getElementById('view-'+k);if(e&&g.getComputedStyle(e).display!=='none')return VIEWS[k];}return 'Home';}
 function send(m){if(up&&chan)chan.send({type:'broadcast',event:'m',payload:m});}
