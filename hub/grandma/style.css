@@ -1,0 +1,26 @@
+/* Grandma's Birthday on Family TV. Laid out on a 1920 x 1080 stage and scaled to the screen. */
+#view-grandma{position:fixed;inset:0;z-index:500;display:none;background:#3b0718;overflow:hidden}
+.gm-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;color:#fff3de;font:28px/1.45 system-ui,sans-serif;background:#6e0e2c}
+.gm-stage h1,.gm-stage h2{font-weight:800;margin:0}.gm-stage button{font:inherit;color:inherit;border:0;cursor:pointer}
+.gm-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gm-hint{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:24px;white-space:pre;text-shadow:0 1px 6px #000;transition:opacity .5s;z-index:3}.gm-away{opacity:0!important}
+.gm-big{position:absolute;left:150px;top:440px;font-size:64px;max-width:900px;line-height:1.15}.gm-line{position:absolute;left:150px;top:620px;font-size:32px;max-width:850px}
+.gm-panel{position:absolute;left:150px;top:90px;width:860px}.gm-panel h1{font-size:64px;color:#ffce60}.gm-panel p{margin:12px 0 26px;font-size:28px}
+.gm-code{display:flex;gap:8px}.gm-code i{width:42px;height:58px;border-radius:8px;background:#3b0718;border:2px solid #f0b448;font:700 34px/54px system-ui,sans-serif;text-align:center}.gm-gap{margin-left:18px}
+.gm-note{height:44px;margin:12px 0;color:#ffce60;font-size:26px}
+.gm-pad{display:grid;grid-template-columns:repeat(3,190px);gap:16px}.gm-key{height:104px;border-radius:16px;background:#3b0718;font-size:38px!important;font-weight:700!important}
+.gm-key.gm-on,.gm-btn.gm-on{background:#ffce60;color:#3b0718}
+.gm-copy{position:absolute;left:130px;top:130px;width:800px;z-index:2}.gm-kicker{font-size:26px;font-weight:700;color:#ffce60}.gm-copy h1{font-size:88px;line-height:1.08;white-space:pre-line;margin:14px 0 52px}
+.gm-menu{display:flex;flex-direction:column;gap:20px;width:660px}.gm-btn{height:96px;border-radius:18px;background:#3b0718;text-align:left;padding:0 36px;font-size:34px!important;font-weight:700!important}
+.gm-side img{position:absolute;width:430px;border:12px solid #fff3de;box-shadow:0 20px 50px #0008}.gm-side img:first-child{left:1010px;top:130px;transform:rotate(-3deg);z-index:1}.gm-side img:nth-child(2){left:1400px;top:190px;transform:rotate(3deg)}
+.gm-gallery .gm-top{position:absolute;left:0;right:0;top:0;height:110px;background:#6e0e2c;display:flex;justify-content:space-between;align-items:center;padding:0 90px;font-size:34px;font-weight:700}.gm-count{color:#ffce60}
+.gm-gallery .gm-hint{bottom:0;padding:18px 0 22px;background:#6e0e2c}
+.gm-wall{position:absolute;left:90px;top:120px;width:1740px;padding-bottom:60px;transition:transform .3s ease-out}.gm-wall h2{font-size:40px;color:#ffce60;padding:26px 0 18px}
+.gm-grid{display:grid;grid-template-columns:repeat(5,328px);gap:25px;position:relative}.gm-tile{width:328px;height:246px;padding:0;background:#3b0718;border-radius:12px;overflow:hidden;outline:0 solid #ffce60}
+.gm-tile img{width:100%;height:100%;object-fit:cover;display:block}.gm-tile img.gm-tall{object-fit:contain}.gm-tile.gm-on{outline:8px solid #ffce60;transform:scale(1.05);z-index:1;position:relative}
+.gm-photo,.gm-film{background:#1d040c}.gm-blur{position:absolute;inset:-80px;background:center/cover;filter:blur(40px) brightness(.45)}
+.gm-hold img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s}.gm-hold img.gm-in{opacity:1}
+.gm-foot{position:absolute;left:0;right:0;bottom:0;padding:60px 70px 26px;display:flex;justify-content:space-between;font-size:26px;white-space:pre;background:linear-gradient(0deg,#000c,transparent);transition:opacity .5s}
+.gm-reel{position:absolute;left:656px;top:0;width:608px;height:1080px}.gm-reel img,.gm-reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gm-wait{position:absolute;left:90px;top:480px;width:500px;font-size:38px;font-weight:700;text-shadow:0 2px 8px #000}
+@media (prefers-reduced-motion:reduce){.gm-stage *{transition:none!important}}
