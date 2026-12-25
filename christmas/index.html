@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry Christmas from the Olatoyes</title>
+<meta name="description" content="A Christmas card for your house. Tap to open it.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1328">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://olatoyefamily.com/christmas/">
+<meta property="og:title" content="Merry Christmas from the Olatoyes">
+<meta property="og:description" content="A Christmas card for your house. Tap to open it.">
+<meta property="og:image" content="https://olatoyefamily.com/christmas/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A smiling snowman in headphones outside a house lit up for Christmas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/christmas/stamp.jpg">
+<link rel="preload" href="/christmas/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Vibes;src:url(/christmas/vibes.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Playfair;src:url(/christmas/playfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{--night:#0b1328;--paper:#fbf4e4;--ink:#2f2622;--red:#9b1b2c;--gold:#f0c068;--line:#d9c9a8}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;overflow-x:hidden;color:var(--paper);font:400 1.125rem/1.55 Playfair,Georgia,serif;
+ background:radial-gradient(120% 70% at 50% 0,#1d2f5e 0,transparent 70%) no-repeat,var(--night);
+ display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.opened #snow{z-index:0}
+main{position:relative;z-index:1;width:100%;display:grid;justify-items:center;gap:18px;perspective:1600px}
+.card{position:relative;background:var(--paper);border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4);transition:transform .34s ease-in}
+.card.away{transform:rotateY(88deg)}
+.card.back{transform:rotateY(-88deg);transition:none}
+
+/* front */
+.front{--w:min(100vw - 32px,(100svh - 150px)*.8,470px);width:var(--w);aspect-ratio:4/5;padding:calc(var(--w)*.028);cursor:pointer}
+.front picture,.front picture img{display:block;width:100%;height:100%}
+.front picture img{object-fit:cover;border-radius:2px}
+.front picture{position:relative}
+.front picture:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,30,.82) 0,rgba(7,12,30,.5) 30%,transparent 52%)}
+.title{position:absolute;left:15%;top:5%;width:70%;height:auto}
+.front .man{position:absolute;left:2%;bottom:-5%;width:66%;pointer-events:none}
+canvas.man{display:block;height:auto}
+.open{position:relative;z-index:2;appearance:none;border:0;cursor:pointer;font:700 1.2rem/1 Playfair,Georgia,serif;color:#33200a;background:linear-gradient(#ffe6a8,#eab255);
+ padding:18px 34px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);touch-action:manipulation}
+.open:hover{filter:brightness(1.06)}.open:active{transform:translateY(1px)}
+.hint{font-size:1rem;color:#dcd6c8;text-align:center}
+button:focus-visible,h1:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* back */
+.reverse{width:min(100%,560px);color:var(--ink);padding:12px 12px 0}
+.film{display:block;width:100%;aspect-ratio:16/9;background:#0b1328;border-radius:3px}
+.note{padding:18px 8px 20px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h1{font:400 clamp(2.5rem,11vw,3.4rem)/1.02 Vibes,cursive;color:var(--red);padding-top:10px;outline-offset:6px}
+.stamp{position:relative;flex:none;width:90px;margin:2px 4px 0 0}
+.stamp div{width:90px;height:110px;padding:7px;background:
+ radial-gradient(circle at 5px 5px,transparent 2.6px,#fff 3px) -5px -5px/10px 10px;filter:drop-shadow(0 1px 2px rgba(60,40,10,.45))}
+.stamp img{display:block;width:100%;height:100%;object-fit:cover}
+.mark{position:absolute;right:56px;top:30px;width:98px;color:#3a3557;opacity:.72;transform:rotate(-13deg);mix-blend-mode:multiply}
+.to{font-style:normal;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px;margin:14px 0 14px;overflow-wrap:anywhere}
+.to span{color:#6b5a4a;font-weight:400}
+.note p+p{margin-top:.8em}
+.sign{position:relative;min-height:150px;margin-top:14px;padding-right:46%}
+.sign p{color:var(--red);font:400 2.5rem/1.05 Vibes,cursive;padding-top:20px}
+.sign small{display:block;font:400 1.05rem/1.4 Playfair,Georgia,serif;color:var(--ink);margin-bottom:4px}
+.sign .man{position:absolute;right:-6px;bottom:-34px;width:215px;pointer-events:none}
+.turn{appearance:none;background:none;border:0;color:#dcd6c8;font:400 1rem/1 Playfair,Georgia,serif;text-decoration:underline;text-underline-offset:5px;padding:16px;margin-top:18px;cursor:pointer}
+
+@media (min-width:900px) and (min-height:520px){
+ .front{--w:min(100vw - 80px,(100svh - 160px)*1.46,980px);aspect-ratio:3/2;padding:calc(var(--w)*.014)}
+ .front picture:after{background:linear-gradient(90deg,rgba(7,12,30,.8) 0,rgba(7,12,30,.45) 45%,transparent 68%)}
+ .title{left:6%;top:12%;width:48%}
+ .front .man{left:auto;right:3%;bottom:-4%;width:45%}
+ .reverse{width:min(100vw - 60px,1240px,(100svh - 110px)*2.1);display:grid;grid-template-columns:1.62fr 1fr;padding:18px;align-items:center}
+ .note{padding:0 6px 0 26px;margin-left:22px;border-left:1px solid var(--line)}
+ h1{font-size:clamp(2.6rem,4vw,3.4rem)}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+ <div class="card front" id="front">
+  <picture><source media="(min-width:900px) and (min-height:520px)" srcset="/christmas/front-wide.jpg"><img src="/christmas/front-tall.jpg" alt="A brick house at night, lit up for Christmas with snow on the roof"></picture>
+  <img class="title" src="/christmas/title.webp" width="900" height="439" alt="Love To Your House">
+  <canvas class="man" id="wave" width="560" height="532" role="img" aria-label="A snowman in a woolly hat and headphones, waving"></canvas>
+ </div>
+ <button class="open" id="open">Open your card</button>
+ <p class="hint" id="hint">There’s a song inside, so turn your sound up</p>
+
+ <article class="card reverse" id="reverse" hidden>
+  <video class="film" id="film" controls playsinline preload="metadata" poster="/christmas/poster.jpg" aria-label="Love To Your House, a Christmas song from the Olatoyes, with the words on screen"></video>
+  <div class="note">
+   <div class="top">
+    <h1 id="hello" tabindex="-1">Merry Christmas</h1>
+    <div class="stamp" aria-hidden="true"><div><img src="/christmas/stamp.jpg" width="300" height="360" alt=""></div>
+     <svg class="mark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="35"/><path id="arc" d="M60 60m-41.500 0a41.500 41.500 0 1 1 83 0a41.500 41.500 0 1 1-83 0" stroke="none"/><text fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="11.500" font-weight="700" textLength="252"><textPath href="#arc">LOVE TO YOUR HOUSE • WITH JOY • </textPath></text><text x="60" y="57" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="14" font-weight="700">25 DEC</text><text x="60" y="74" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="14" font-weight="700">2026</text></svg></div>
+   </div>
+   <p class="to"><span>To</span> <b id="who">you and yours</b></p>
+   <p>We made you a song this year. Turn it up, clear some space in the kitchen and have a dance on us.</p>
+   <p>May the Lord bless you and keep you, and give you His peace through the whole new year.</p>
+   <div class="sign"><p><small>With love,</small>The Olatoyes</p>
+    <canvas class="man" id="dance" width="560" height="532" role="img" aria-label="The snowman, dancing along to the song"></canvas></div>
+  </div>
+ </article>
+ <button class="turn" id="turn" hidden>Turn the card over</button>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},P='/christmas/',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var film=$('film'),opened=false,busy=false;
+// Put a name on the card by ending the link with # and the name, for example /christmas/#Auntie-Bisi
+try{var n=decodeURIComponent(location.hash.slice(1)).replace(/[-_+]+/g,' ').trim().slice(0,40);if(n)$('who').textContent=n}catch(e){}
+// Phones get the lighter film, bigger screens the full HD one.
+film.src=Math.min(screen.width,screen.height)>=700?'/hub/lovehouse/film.mp4':P+'film.mp4';
+
+/* the snowman: sheets of drawings, eight to a beat, kept in step with the song */
+var BEATS=[0.28,0.81,1.34,1.86,2.4,2.93,3.45,3.98,4.51,5.04,5.57,6.1,6.63,7.16,7.69,8.22,8.75,9.28,9.81,10.34,10.87,11.4,11.93,12.46,12.99,13.51,14.04,14.58,15.1,15.62,16.16,16.68,17.21,17.73,18.26,18.79,19.32,19.84,20.37,20.9,21.43,21.96,22.48,23.02,23.55,24.07,24.6,25.13,25.66,26.19,26.71,27.24,27.77,28.3,28.83,29.36,29.89,30.41,30.94,31.47,32.01,32.54,33.06,33.59,34.12,34.64,35.17,35.71,36.23,36.76,37.29,37.81,38.35,38.88,39.4,39.93,40.45,40.99,41.51,42.05,42.57,43.1,43.63,44.16,44.69,45.22,45.74,46.27,46.8,47.33,47.86,48.39,48.91,49.45,49.97,50.5,51.03,51.56,52.09,52.62,53.14,53.67,54.2,54.74,55.26,55.79,56.31,56.84,57.38,57.9,58.43,58.96,59.48,60.01,60.53,61.06,61.6,62.12,62.65,63.18,63.7,64.24,64.76,65.29,65.82,66.35,66.87,67.4,67.94,68.46,68.99,69.52,70.05,70.58,71.1,71.63,72.16,72.69,73.21,73.74,74.27,74.8,75.32,75.85,76.38,76.9,77.43,77.96,78.48,79.01,79.54,80.07,80.6,81.12,81.65,82.18,82.71,83.24,83.76,84.29,84.82,85.34,85.87,86.4,86.92,87.45,87.98,88.51,89.04,89.57,90.09,90.62,91.15,91.68,92.2,92.73,93.25,93.77,94.3,94.83,95.35,95.88,96.4,96.93,97.46,97.98,98.51,99.04,99.57,100.09,100.62,101.14,101.67,102.2,102.72,103.25,103.78,104.3,104.83,105.35,105.88,106.41,106.93,107.46,107.98,108.51,109.04,109.57,110.09,110.61,111.14,111.67,112.2,112.72,113.24,113.77,114.3,114.82,115.35,115.88,116.4,116.93,117.45,117.98,118.5,119.03,119.55,120.08,120.61,121.13,121.66,122.19,122.71,123.23,123.76,124.26,124.76,125.25,125.75,126.25,126.75,127.25,127.75,128.25,128.77,129.29,129.82,130.35,130.87,131.4,131.91,132.45,132.97,133.5,134.01,134.53,135.05,135.58,136.1,136.63,137.16,137.68,138.2,138.73,139.26,139.78,140.32,140.83,141.36,141.88,142.42,142.93,143.46,143.99,144.5,145.03,145.56,146.08,146.61,147.13,147.66,148.18,148.71,149.23,149.76,150.28,150.81,151.33,151.86,152.39,152.92,153.44,153.97,154.49,155.02,155.54,156.06,156.58,157.12,157.64,158.16,158.69,159.21,159.74,160.25,160.78,161.31,161.84,162.36,162.88,163.4,163.92,164.44,164.97,165.49,166.02,166.55,167.07,167.59,168.11,168.64,169.16,169.7,170.21,170.73,171.25,171.79,172.3,172.83,173.35,173.88,174.39,174.92,175.44,175.98,176.49,177.01,177.53,178.07,178.58,179.11,179.63,180.15,180.67,181.2,181.71,182.24,182.76,183.29,183.8,184.33,184.85,185.37,185.9,186.42,186.94,187.47,187.99,188.51,189.03,189.54,190.08,190.6,191.12,191.64,192.16,192.68,193.21,193.71,194.25,194.77,195.29,195.81,196.33,196.85,197.35,197.89,198.41,198.94,199.45,199.98,200.5,201.02,201.54,202.05,202.57,203.09,203.62,204.13,204.65,205.18,205.69,206.22,206.73,207.26,207.77,208.29,208.82,209.35,209.86,210.38,210.9,211.41,211.94,212.45,212.99,213.5,214.02,214.55,215.06,215.59,216.11,216.63,217.15,217.68,218.19,218.69,219.22,219.75,220.28,220.8,221.32,221.84,222.36,222.88,223.4,223.92,224.44,224.95,225.47,225.99,226.52,227.04,227.56,228.07,228.59,229.12,229.65,230.17,230.7,231.22,231.73,232.26,232.77,233.3,233.81,234.35,234.85,235.38,235.9,236.43,236.94,237.46,237.98,238.52,239.02,239.55,240.08,240.6,241.12,241.64,242.17];
+var S={wav:[16,4,560,532],run:[32,8,350,332],azo:[32,8,350,332],afr:[32,8,350,332],two:[32,8,350,332]},ORDER=['two','azo','run','afr'];
+function need(m){var s=S[m];if(!s.img){s.img=new Image();s.img.src=P+'snowman-'+m+'.webp'}return s.img.complete&&s.img.naturalWidth}
+function beat(t){var a=0,b=BEATS.length-1,m;if(t<=BEATS[0])return 0;if(t>=BEATS[b])return b;while(b-a>1){m=a+b>>1;BEATS[m]<=t?a=m:b=m}return Math.max(0,a+(t-BEATS[a])/(BEATS[b]-BEATS[a])-(t<122?.45:.94))}
+function draw(cv,m,i){var s=S[m],k=m+i;if(cv._k===k||!need(m))return;cv._k=k;var c=cv.getContext('2d');c.clearRect(0,0,560,532);c.drawImage(s.img,i%s[1]*s[2],(i/s[1]|0)*s[3],s[2],s[3],0,0,560,532)}
+function man(now){
+ var w=still?3:(now/1000/.527*8|0)%16;
+ if(!opened)return draw($('wave'),'wav',w);
+ if(film.paused||still||film.currentTime<9.7)return draw($('dance'),'wav',w);
+ var b=beat(film.currentTime),m=ORDER[(b/8|0)%4];
+ if(!need(m))return draw($('dance'),'wav',w);
+ draw($('dance'),m,m==='run'?(b%2*8|0)+16*((b/4|0)%2):(b*8|0)%32);
+}
+
+/* snow */
+var cv=$('snow'),c=cv.getContext('2d'),W,H,D,fl=[];
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}
+size();addEventListener('resize',function(){if(innerWidth!==W||Math.abs(innerHeight-H)>120)size()});
+for(var i=0;i<(innerWidth<700?46:90);i++){var z=Math.random();fl.push({x:Math.random(),y:Math.random(),r:.8+z*2.2,v:16+z*34,p:Math.random()*7,a:.35+z*.5})}
+function snow(t){c.clearRect(0,0,W,H);c.fillStyle='#fff';fl.forEach(function(f){c.globalAlpha=f.a;c.beginPath();c.arc(f.x*W+Math.sin(t*.6+f.p)*14,(f.y*H+t*f.v)%(H+10)-5,f.r,0,7);c.fill()})}
+function loop(now){if(!still)snow(now/1000);man(now);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* turning the card over */
+function flip(from,to,mid){
+ if(busy)return;busy=true;
+ function swap(){from.hidden=true;from.classList.remove('away');to.hidden=false;mid();if(still){busy=false;return}
+  to.classList.add('back');void to.offsetWidth;to.classList.remove('back');setTimeout(function(){busy=false},340)}
+ if(still)return swap();from.classList.add('away');setTimeout(swap,330);
+}
+function play(){var p=film.play();if(p&&p.catch)p.catch(function(){})}
+function openCard(){
+ if(opened||busy)return;play();   // inside the tap, so the phone allows sound
+ ORDER.forEach(need);
+ flip($('front'),$('reverse'),function(){opened=true;document.body.classList.add('opened');$('open').hidden=$('hint').hidden=true;$('turn').hidden=false;scrollTo(0,0);$('hello').focus({preventScroll:true});if(film.paused)play()});
+}
+$('open').onclick=$('front').onclick=openCard;
+$('turn').onclick=function(){if(busy)return;film.pause();flip($('reverse'),$('front'),function(){opened=false;document.body.classList.remove('opened');$('open').hidden=$('hint').hidden=false;$('turn').hidden=true;scrollTo(0,0);$('open').focus({preventScroll:true})})};
+})();
+</script>
+<noscript><style>#open,#hint,#snow{display:none}</style><p><a style="color:#f0c068" href="/christmas/film.mp4">Watch our Christmas film</a></p></noscript>
+</body>
+</html>
