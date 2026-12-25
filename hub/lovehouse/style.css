@@ -1,0 +1,17 @@
+/* Love To Your House on Family TV: a landing screen with four things to play, and the film full screen. */
+#view-lovehouse{position:fixed;inset:0;z-index:500;display:none;background:#0b1020 url(/hub/lovehouse/home.jpg) center/cover;overflow:hidden;color:#fff6e6;font-family:'Figtree',system-ui,sans-serif}
+#view-lovehouse:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,18,.94) 4%,rgba(6,8,18,.72) 34%,transparent 62%)}
+.lh-title{position:absolute;left:5vw;top:10vh;width:39vw}
+.lh-sub{position:absolute;left:5.6vw;top:30vh;width:36vw;font-size:3.1vh;line-height:1.4;font-weight:500;text-shadow:0 2px 12px #000}
+.lh-row{position:absolute;left:5vw;right:5vw;bottom:9.5vh;display:flex;gap:2vw}
+.lh-tile{position:relative;flex:1;border-radius:1.6vh;overflow:hidden;background:#141a2e;box-shadow:0 1vh 3vh rgba(0,0,0,.5);opacity:.78;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s;outline:.45vh solid transparent}
+.lh-tile img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.lh-tile b,.lh-tile span{display:block;padding:0 1.2vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lh-tile b{font-size:2.7vh;font-weight:700;margin-top:1.3vh}.lh-tile span{font-size:2.1vh;margin:.3vh 0 1.5vh;color:#e6d8bd}
+.lh-tile.on{transform:scale(1.07);opacity:1;outline-color:#f4c86a;z-index:1}
+#view-lovehouse video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .5s;z-index:2}
+#view-lovehouse.lh-on video{opacity:1}
+.lh-note{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:5vh;font-weight:700;text-shadow:0 2px 14px #000;z-index:3}
+.lh-hint{position:absolute;left:0;right:0;bottom:2.6vh;text-align:center;font-size:2.3vh;white-space:pre;text-shadow:0 1px 8px #000;transition:opacity .5s;z-index:3}.lh-away{opacity:0}
+#view-lovehouse.lh-film .lh-title,#view-lovehouse.lh-film .lh-sub,#view-lovehouse.lh-film .lh-row{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#view-lovehouse *{transition:none!important}}
