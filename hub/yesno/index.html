@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Yes No Game</title>
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2);font-display:swap}
+@font-face{font-family:Nunito;font-weight:700;src:url(nunito-700.woff2);font-display:swap}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-900.woff2);font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#B5152F;color:#FFF6E3;font:700 1.7vw/1.3 Nunito,system-ui,sans-serif}
+h1,h2,.big{font-family:"Lilita One",Nunito,system-ui,sans-serif;font-weight:400;line-height:1;margin:0}
+[hidden]{display:none!important}
+section{position:fixed;inset:0;padding:5vh 5vw 10vh}
+#hint{white-space:pre;position:fixed;left:5vw;right:5vw;bottom:3.4vh;font-size:1.35vw;color:#FFD9CF;z-index:3}
+#lobby{display:flex;gap:4vw}
+#left{flex:1;display:flex;flex-direction:column}
+#lobby h1{font-size:7.4vw}
+#lobby p{margin:2vh 0 0;font-size:1.9vw;max-width:46vw}
+#join{width:27vw;flex:none;text-align:center;background:#FFF6E3;color:#3B0714;border-radius:2vw;padding:1.6vw;align-self:flex-start}
+#qr svg{display:block;width:100%;height:auto}
+#qr{height:23.8vw;display:flex;align-items:center;justify-content:center;font-size:1.6vw}
+#join b{display:block;font-size:1.7vw}#join i{font:400 3.6vw/1.1 "Lilita One",monospace;letter-spacing:.14em;color:#B5152F}
+#who{display:flex;flex-wrap:wrap;gap:1vw;margin-top:3vh;align-content:flex-start;flex:1;overflow:hidden}
+.chip{background:#7E0B20;border-radius:3vw;padding:.7vh 1.5vw .7vh .8vw;font-size:1.8vw;font-weight:900;display:flex;align-items:center;gap:.8vw;height:max-content}
+.dot{width:1.7vw;height:1.7vw;border-radius:50%;flex:none}
+#opts{display:flex;gap:1.2vw}
+#opts div{background:#7E0B20;border:.3vw solid transparent;border-radius:1.2vw;padding:1.4vh 1.6vw;font-weight:900;font-size:1.7vw}
+#opts .on{border-color:#FFF6E3;background:#FFCB3D;color:#3B0714}
+#count{display:flex;align-items:center;justify-content:center;text-align:center}
+#count .big{font-size:34vw}
+#count .pop{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(.3)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
+#play{display:flex;flex-direction:column;gap:3vh}
+#bar{display:flex;align-items:center;gap:3vw}
+#ask{flex:1;background:#FFF6E3;color:#3B0714;border-radius:1.6vw;padding:2vh 2vw;height:17vh;display:flex;flex-direction:column;justify-content:center}
+#ask small{font-size:1.35vw;color:#8C1027}#ask b{font-size:2.7vw;line-height:1.1;font-weight:900}
+#clock{font-size:7vw;width:19vw;text-align:right}
+#clock.low{color:#FFCB3D}
+#board{flex:1;display:grid;gap:1.4vw;grid-auto-rows:minmax(0,1fr)}
+.p{background:#7E0B20;border-radius:1.5vw;padding:0 1.8vw;display:flex;flex-direction:column;justify-content:center;border-left:1vw solid var(--c);position:relative;overflow:hidden}
+.p b{font-size:var(--n);line-height:1.1;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p .h{display:flex;gap:.3vw;margin-top:.8vh}.h svg{width:var(--h);height:var(--h);fill:#FFCB3D}.h .x{fill:#A6354A}
+.p em{font-style:normal;font-size:1.25vw;color:#FFD9CF;margin-top:.5vh}
+.p.out{background:#5B0616;color:#D99AA6}.p.out b{text-decoration:line-through}
+.p.hit{animation:hit .5s}
+@keyframes hit{25%{transform:translateX(-1vw)}50%{transform:translateX(1vw)}75%{transform:translateX(-.5vw)}}
+#flash{background:#FFCB3D;color:#3B0714;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5;padding:4vh 4vw}
+#flash h2{font-size:9vw;overflow-wrap:anywhere}#flash p{font-size:2.8vw;margin:3vh 0 0;font-weight:900}
+#end{display:flex;gap:5vw;align-items:center}
+#win{flex:1.2}#win small{font-size:2.2vw}#win h1{font-size:8vw;color:#FFCB3D;margin:1vh 0 2vh;overflow-wrap:anywhere}#win p{font-size:2vw;margin:.8vh 0}
+#table{flex:1;display:grid;gap:1vh}
+.r{display:flex;align-items:center;gap:1vw;background:#7E0B20;border-radius:1vw;padding:.9vh 1.4vw;font-weight:900}.r span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r i{font-style:normal;font-size:1.4vw;color:#FFD9CF}
+#toast{position:fixed;left:50%;bottom:10vh;transform:translateX(-50%);background:#3B0714;border-radius:3vw;padding:1.4vh 2.4vw;z-index:9;font-size:1.8vw;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section id="lobby">
+ <div id="left"><h1>The Yes No Game</h1><p>Chat to each other. Say yes or no and you lose a life. Hear someone slip up? Catch them on your phone.</p><div id="who"></div><div id="opts"><div></div><div></div><div></div></div></div>
+ <div id="join"><b>Scan to join</b><div id="qr">Connecting…</div><b>or type this code</b><i id="code"></i></div>
+</section>
+<section id="count" hidden><div class="big" id="num"></div></section>
+<section id="play" hidden><div id="bar"><div id="ask"><small>Stuck? Ask someone</small><b id="q"></b></div><div id="clock" class="big"></div></div><div id="board"></div></section>
+<section id="flash" hidden><h2 id="fT"></h2><p id="fP"></p></section>
+<section id="end" hidden><div id="win"><small id="wS"></small><h1 id="wN"></h1><p id="wP"></p><p id="wC"></p></div><div id="table"></div></section>
+<div id="hint"></div><div id="toast" hidden></div>
+<script src="../cubiverse/vendor/supabase.js"></script>
+<script src="../cubiverse/vendor/qrcode.js"></script>
+<script src="../cubiverse/link.js?v=2"></script>
+<script src="questions.js?v=1"></script>
+<script src="tv.js?v=1"></script>
+</body>
+</html>

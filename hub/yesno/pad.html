@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B5152F">
+<title>The Yes No Game</title>
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2);font-display:swap}
+@font-face{font-family:Nunito;font-weight:700;src:url(nunito-700.woff2);font-display:swap}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-900.woff2);font-display:swap}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#B5152F}
+body{margin:0;min-height:100vh;color:#FFF6E3;font:700 17px/1.4 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 90px);max-width:560px;margin:auto}
+[hidden]{display:none!important}
+h1{font:400 40px/1 "Lilita One",Nunito,sans-serif;margin:0 0 10px;overflow-wrap:anywhere}p{margin:0 0 16px}
+button{font:900 18px/1.1 Nunito,system-ui,sans-serif;border:0;border-radius:16px;min-height:54px;padding:0 20px;background:#7E0B20;color:#FFF6E3;touch-action:manipulation}
+button.go{background:#FFCB3D;color:#3B0714;width:100%;min-height:64px;font-size:22px}
+button:active{filter:brightness(1.2)}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:block;margin:14px 0 6px}
+input{width:100%;height:58px;border-radius:14px;border:0;padding:0 16px;font:900 22px Nunito,system-ui,sans-serif;color:#3B0714;background:#FFF6E3;-webkit-user-select:text;user-select:text}
+#code{text-transform:uppercase;letter-spacing:.2em}
+.list{display:grid;gap:10px;margin:16px 0}
+.row{display:flex;align-items:center;gap:8px;background:#7E0B20;border-radius:16px;padding:8px 8px 8px 12px;border-left:8px solid var(--c)}
+.row .nm{flex:1}.row .nm b{display:block;font-size:20px;line-height:1.15;font-weight:900;overflow-wrap:anywhere}.row small{font-size:14px;color:#FFD9CF}
+.row button{background:#FFF6E3;color:#3B0714;min-width:68px;min-height:60px;padding:0 10px;font-size:21px}
+.row.out{opacity:.65}.row.out button{visibility:hidden}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:0 4px}.seg .on{background:#FFCB3D;color:#3B0714}
+.add{display:flex;gap:8px;margin-bottom:20px}
+#top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FFCB3D;color:#3B0714;border-radius:16px;padding:12px 16px;font-size:20px;font-weight:900}
+#ask{background:#FFF6E3;color:#3B0714;border-radius:16px;padding:14px 16px;margin-top:12px;display:flex;gap:12px;align-items:center}#ask div{flex:1}#ask small{font-size:14px;color:#8C1027}#ask b{display:block;font-size:20px;line-height:1.2}#ask button{min-height:48px;padding:0 16px;font-size:16px}
+#undo{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:528px;margin:auto;width:auto;background:#3B0714;min-height:60px;border:2px solid #FFF6E3;z-index:3}
+.full{position:fixed;inset:0;background:#FFCB3D;color:#3B0714;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:6}.full h1{font-size:64px}.full.n h1{font-size:180px}
+#finish{margin-top:14px;width:100%}
+</style>
+</head>
+<body>
+<form id="join"><h1>The Yes No Game</h1><p id="jP">Say yes or no and you lose a life.</p><label for="name">Your name</label><input id="name" maxlength="12" autocomplete="off" spellcheck="false"><div id="codeW"><label for="code">Code on the TV</label><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p></p><button class="go">Join</button></form>
+<main id="wait" hidden><h1 id="wT">Joining…</h1><p id="wP"></p>
+ <div id="boss" hidden><label>Lives each</label><div class="seg" id="sL"></div><label>Time</label><div class="seg" id="sM"></div><p></p><button class="go" id="start">Start</button></div>
+ <div class="list" id="who"></div>
+ <form class="add" id="addF"><input id="addN" maxlength="12" placeholder="Add someone with no phone" aria-label="Name of someone with no phone" autocomplete="off" style="font-size:17px"><button>Add</button></form></main>
+<main id="play" hidden><div id="top"><span id="me"></span><span id="clock"></span></div><div id="ask"><div><small>Try asking</small><b id="q"></b></div><button id="next" type="button">Next</button></div><p style="margin:16px 0 0">Heard a slip? Tap the word they said.</p><div class="list" id="rows"></div><button id="finish" hidden>Finish the game</button></main>
+<main id="end" hidden><h1 id="eT"></h1><p id="eP"></p><div class="list" id="eL"></div><button class="go" id="again" hidden>Play again</button></main>
+<button id="undo" hidden></button>
+<div class="full" id="full" hidden><h1 id="fT"></h1><p id="fP" style="font-size:22px"></p></div>
+<script src="../cubiverse/vendor/supabase.js"></script>
+<script src="../cubiverse/link.js?v=2"></script>
+<script src="questions.js?v=1"></script>
+<script src="pad.js?v=1"></script>
+</body>
+</html>
