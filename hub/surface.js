@@ -500,6 +500,8 @@ function playWorldIntro(url, onDone) {
 function openDestination(dest, label, opts) {
   probe('OPEN: ' + dest);
   closeAllWorlds();
+  // Opened from inside a World (Butterflii from Elsie's World): Back goes there first.
+  window._returnWorld = (opts && opts.from) ? { dest: opts.from, focus: dest } : null;
   const introUrl = WORLD_INTROS[dest];
   if (introUrl) {
     playWorldIntro(introUrl, function () { openDestinationNow(dest, label, opts); });
@@ -547,6 +549,12 @@ function onEmmaExit() {
 // Called by fos-watch when Watch exits back to Home
 function onWatchExit() {
   _inDestination = false;
+  const back = window._returnWorld;
+  if (back) {
+    window._returnWorld = null;
+    openDestinationNow(back.dest, '', { focus: back.focus });
+    return;
+  }
   // Opened from a Home slide: go back to that slide, as Emma's World does.
   if (window._returnToSpotlight) {
     window._returnToSpotlight = false;
