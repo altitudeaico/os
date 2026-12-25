@@ -262,6 +262,7 @@ html.fos-debug #fos-probe {
 <link rel="stylesheet" href="/hub/grandma/style.css?v=1">
 <link rel="stylesheet" href="/hub/louder/style.css?v=1">
 <link rel="stylesheet" href="/hub/lovehouse/style.css?v=1">
+<link rel="stylesheet" href="/hub/showedup/style.css?v=1">
 <link rel="stylesheet" href="/hub/worlds/style.css?v=1">
 <script src="/hub/christmas/season.js?v=1798107628"></script>
 <script src="/hub/butterflii/home-card.js?v=1"></script>
@@ -270,6 +271,7 @@ html.fos-debug #fos-probe {
 <script src="/hub/louder/home-card.js?v=1"></script>
 <script src="/hub/lovehouse/home-card.js?v=1"></script>
 <script src="/hub/yesno/home-card.js?v=1"></script>
+<script src="/hub/showedup/home-card.js?v=1"></script>
 </head>
 <body>
 
@@ -376,34 +378,35 @@ html.fos-debug #fos-probe {
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="/hub/fos-tv-name-r1798203312.js"></script>
-<script src="/hub/fos-focus-r1798203312.js"></script>
-<script src="/hub/fos-nav-r1798203312.js"></script>
-<script src="/hub/fos-cubiverse-r1798203312.js"></script>
-<script src="/hub/fos-world-r1798203312.js"></script>
-<script src="/hub/fos-emma-r1798203312.js"></script>
-<script src="/hub/fos-elsie-r1798203312.js"></script>
-<script src="/hub/fos-academy-r1798203312.js"></script>
-<script src="/hub/fos-watch-r1798203312.js"></script>
+<script src="/hub/fos-tv-name-r1798230511.js"></script>
+<script src="/hub/fos-focus-r1798230511.js"></script>
+<script src="/hub/fos-nav-r1798230511.js"></script>
+<script src="/hub/fos-cubiverse-r1798230511.js"></script>
+<script src="/hub/fos-world-r1798230511.js"></script>
+<script src="/hub/fos-emma-r1798230511.js"></script>
+<script src="/hub/fos-elsie-r1798230511.js"></script>
+<script src="/hub/fos-academy-r1798230511.js"></script>
+<script src="/hub/fos-watch-r1798230511.js"></script>
 <script src="/hub/christmas/media-catalog.js?v=1796717400"></script>
-<script src="/hub/fos-christmas-player-r1798203312.js"></script>
-<script src="/hub/fos-christmas-ambience-r1798203312.js"></script>
-<script src="/hub/fos-christmas-games-r1798203312.js"></script>
-<script src="/hub/fos-entertainment-r1798203312.js"></script>
-<script src="/hub/fos-atmosphere-r1798203312.js"></script>
-<script src="/hub/fos-christmas-r1798203312.js"></script>
+<script src="/hub/fos-christmas-player-r1798230511.js"></script>
+<script src="/hub/fos-christmas-ambience-r1798230511.js"></script>
+<script src="/hub/fos-christmas-games-r1798230511.js"></script>
+<script src="/hub/fos-entertainment-r1798230511.js"></script>
+<script src="/hub/fos-atmosphere-r1798230511.js"></script>
+<script src="/hub/fos-christmas-r1798230511.js"></script>
 <script src="/hub/butterflii/vendor/qrcode.js?v=204"></script>
-<script src="/hub/fos-butterflii-r1798203312.js"></script>
-<script src="/hub/fos-grandma-r1798203312.js"></script>
-<script src="/hub/fos-louder-r1798203312.js"></script>
-<script src="/hub/fos-lovehouse-r1798203312.js"></script>
-<script src="/hub/fos-yesno-r1798203312.js"></script>
-<script src="/hub/surface-r1798203312.js"></script>
+<script src="/hub/fos-butterflii-r1798230511.js"></script>
+<script src="/hub/fos-grandma-r1798230511.js"></script>
+<script src="/hub/fos-louder-r1798230511.js"></script>
+<script src="/hub/fos-lovehouse-r1798230511.js"></script>
+<script src="/hub/fos-yesno-r1798230511.js"></script>
+<script src="/hub/fos-showedup-r1798230511.js"></script>
+<script src="/hub/surface-r1798230511.js"></script>
 <script>
 /* Self-update: the TV reloads itself when a new build is published.
    FOS_BUILD is stamped by scripts/tv-release.sh together with hub/version.json.
    It never reloads mid-video or mid-song, or while someone is pressing keys. */
-var FOS_BUILD = '20261225125512';
+var FOS_BUILD = '20261225202831';
 (function () {
   var CHECK_MS = 120000, QUIET_MS = 30000, lastKey = Date.now(), pending = null;
   document.addEventListener('keydown', function () { lastKey = Date.now(); }, true);
@@ -422,6 +425,7 @@ var FOS_BUILD = '20261225125512';
     if (window.FOSLouder && window.FOSLouder.busy()) return true;
     if (window.FOSLovehouseView && window.FOSLovehouseView.busy()) return true;
     if (window.FOSYesNo && window.FOSYesNo.busy()) return true;
+    if (window.FOSShowedUp && window.FOSShowedUp.busy()) return true;
     return Date.now() - lastKey < QUIET_MS;
   }
   function tryReload() {
