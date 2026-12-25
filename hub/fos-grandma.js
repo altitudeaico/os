@@ -1,6 +1,6 @@
-/* Grandma's Birthday on Family TV: films and a photo gallery. The website is public, so every file in
-   hub/grandma/vault is encrypted and opens only with the family code, entered once on each TV. The TV
-   keeps the key, never sends it anywhere, and unlocks pictures and films in its own memory. */
+/* Grandma's Birthday on Family TV: films and a photo gallery. Files in hub/grandma/vault are scrambled.
+   When vault.json carries the key (owner's choice, 25 Dec 2026) it opens with no code, so anyone on the
+   site can see it. Without the key there, each TV asks once for the family code. */
 (function(g){'use strict';
 var BASE='/hub/grandma/',VAULT=BASE+'vault/',SAVED='fos-grandma-key',COLS=5;
 var view=null,stage=null,screen='',info=null,key=null,box=null,items=[],focus=0,digits='',run=0,timer=null,idle=null,urls={},film=null,abort=null,at=0,playing=false;
@@ -94,7 +94,7 @@ g.addEventListener('resize',fit);
 g.fosGrandmaOpen=function(){if(!view){view=el('section');view.id='view-grandma';stage=el('div','gm-stage');view.appendChild(stage);document.body.appendChild(view);}
  view.style.display='block';_inDestination=true;fit();message('One moment…');var mine=run;
  if(!S){message('This TV cannot open private photos.','It needs a newer version of Family TV.');return Promise.resolve();}
- return fetch(VAULT+'vault.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('missing');return r.json();}).then(function(j){info=j;var s=read();
+ return fetch(VAULT+'vault.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('missing');return r.json();}).then(function(j){info=j;var s=info.key?{salt:info.salt,key:info.key}:read();
   if(!s||s.salt!==info.salt){if(mine===run)lock();return;}
   return useKey(b64(s.key)).then(unlock).then(function(){if(mine===run)home();},function(e){if(mine!==run)return;if(e&&e.name==='OperationError'){save(null);lock();}else throw e;});
  }).catch(function(){if(mine===run)message('The photos would not load.','Check the internet, then come back and try again.');});};

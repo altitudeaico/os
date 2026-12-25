@@ -3,8 +3,10 @@
 
 This repository and its website are public, so nothing readable is ever committed:
 every file is encrypted (AES-256-GCM) with a key made from the family code.
+With --open the key is published beside the files: no code to enter, and anyone on the site can see them.
 
   FAMILY_CODE=<16 digits> python3 scripts/grandma-vault.py <folder>
+  python3 scripts/grandma-vault.py <folder> --open
 
 <folder>/collection.json lists what to include, in order:
   {"films":[{"file","title","line","poster"}],"photos":[{"file","group"}]}
@@ -17,16 +19,18 @@ from PIL import Image
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROUNDS = 600_000
-code = re.sub(r"\D", "", os.environ.get("FAMILY_CODE", ""))
+OPEN = "--open" in sys.argv
+code = "".join(secrets.choice("0123456789") for _ in range(16)) if OPEN else re.sub(r"\D", "", os.environ.get("FAMILY_CODE", ""))
 if len(code) != 16:
-    sys.exit("Set FAMILY_CODE to the 16 digit family code.")
+    sys.exit("Set FAMILY_CODE to the 16 digit family code, or use --open for no code.")
 src = Path(sys.argv[1])
 out = Path(__file__).resolve().parent.parent / "hub/grandma/vault"
 out.mkdir(parents=True, exist_ok=True)
 for old in out.iterdir():
     old.unlink()
 salt = secrets.token_bytes(16)
-box = AESGCM(hashlib.pbkdf2_hmac("sha256", code.encode(), salt, ROUNDS, 32))
+key = hashlib.pbkdf2_hmac("sha256", code.encode(), salt, ROUNDS, 32)
+box = AESGCM(key)
 
 
 def lock(data, name=None):
@@ -54,5 +58,8 @@ for p in want["photos"]:
     thumb, w, h = small(src / p["file"], (420, 300))
     photos.append({"id": lock((src / p["file"]).read_bytes()), "group": p["group"], "thumb": thumb, "w": w, "h": h})
 index = lock(json.dumps({"films": films, "photos": photos}).encode())
-(out / "vault.json").write_text(json.dumps({"salt": base64.b64encode(salt).decode(), "rounds": ROUNDS, "index": index}) + "\n")
+head = {"salt": base64.b64encode(salt).decode(), "rounds": ROUNDS, "index": index}
+if OPEN:
+    head["key"] = base64.b64encode(key).decode()
+(out / "vault.json").write_text(json.dumps(head) + "\n")
 print(f"Locked {len(films)} films and {len(photos)} photos.")
