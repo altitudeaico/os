@@ -246,6 +246,7 @@ if (window.FOSShowedUpCard) window.FOSShowedUpCard.place(HOME_CARDS);
 if (window.FOSCubiverseHome) { window.FOSCubiverseHome.place(HOME_CARDS); window.FOSCubiverseHome.placeSlide(SPOTLIGHT_ITEMS); }
 if (window.FOSLoveHouse) { window.FOSLoveHouse.place(HOME_CARDS); window.FOSLoveHouse.placeSlide(SPOTLIGHT_ITEMS); }
 if (window.FOSYesNoHome) { window.FOSYesNoHome.place(HOME_CARDS); window.FOSYesNoHome.placeSlide(SPOTLIGHT_ITEMS); }
+if (window.FOSLightsOn) { window.FOSLightsOn.place(HOME_CARDS); window.FOSLightsOn.placeSlide(SPOTLIGHT_ITEMS); }
 
 /* ── Home is a SPECIAL card: it owns a rotating collection of editorial
    Spotlight items. Every other card shows its single hero. This helper
@@ -279,14 +280,14 @@ async function applyHomeCardsFromDB() {
   // On any failure we keep the code list (safe fallback).
   try {
     const hdr = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY };
-    const url = SUPABASE_URL + '/rest/v1/home_cards?select=dest,label,img,hero,heading,meta,active,sort_order&or=(active.eq.true,dest.eq.christmas,dest.eq.butterflii,dest.eq.cubiverse,dest.eq.grandma,dest.eq.louder,dest.eq.lovehouse,dest.eq.yesno,dest.eq.showedup)&order=sort_order';
+    const url = SUPABASE_URL + '/rest/v1/home_cards?select=dest,label,img,hero,heading,meta,active,sort_order&or=(active.eq.true,dest.eq.christmas,dest.eq.butterflii,dest.eq.cubiverse,dest.eq.grandma,dest.eq.louder,dest.eq.lovehouse,dest.eq.lightson,dest.eq.yesno,dest.eq.showedup)&order=sort_order';
     const r = await fetch(url, { headers: hdr, cache: 'no-store' });
     if (!r.ok) return;
     const rows = await r.json();
     if (Array.isArray(rows) && rows.length) {
       HOME_CARDS.length = 0;
       HOME_CARDS.season = null;
-      let butterfliiSaved = false, cubiverseSaved = false, grandmaSaved = false, louderSaved = false, lovehouseSaved = false, yesnoSaved = false, showedupSaved = false;
+      let butterfliiSaved = false, cubiverseSaved = false, grandmaSaved = false, louderSaved = false, lovehouseSaved = false, lightsonSaved = false, yesnoSaved = false, showedupSaved = false;
       rows.forEach(function (x) {
         // The Christmas card's saved settings; fos-christmas places it, in season only.
         if (x.dest === 'christmas') { HOME_CARDS.season = { row: x, at: HOME_CARDS.length }; return; }
@@ -296,6 +297,7 @@ async function applyHomeCardsFromDB() {
         if (x.dest === 'louder') { louderSaved = true; if (!x.active) return; } // hidden in Control
         if (x.dest === 'showedup') { showedupSaved = true; if (!x.active) return; } // hidden in Control
         if (x.dest === 'lovehouse') { lovehouseSaved = true; if (!x.active) return; } // hidden in Control
+        if (x.dest === 'lightson') { lightsonSaved = true; if (!x.active) return; } // hidden in Control
         if (x.dest === 'yesno') { yesnoSaved = true; if (!x.active) return; } // hidden in Control
         HOME_CARDS.push({ label:x.label, img:x.img, dest:x.dest, hero:x.hero, heading:x.heading, meta:x.meta });
       });
@@ -305,6 +307,7 @@ async function applyHomeCardsFromDB() {
       if (!louderSaved && window.FOSLouderCard) window.FOSLouderCard.place(HOME_CARDS);
       if (!lovehouseSaved && window.FOSLoveHouse) window.FOSLoveHouse.place(HOME_CARDS);
       if (!yesnoSaved && window.FOSYesNoHome) window.FOSYesNoHome.place(HOME_CARDS);
+      if (!lightsonSaved && window.FOSLightsOn) window.FOSLightsOn.place(HOME_CARDS);
       if (!showedupSaved && window.FOSShowedUpCard) window.FOSShowedUpCard.place(HOME_CARDS);
     }
   } catch (e) { /* keep built-in HOME_CARDS */ }
@@ -407,6 +410,7 @@ const WORLD_KEY_HANDLERS = [
   { viewId: 'view-grandma', handlerFn: 'fosGrandmaKey' },
   { viewId: 'view-louder', handlerFn: 'fosLouderKey' },
   { viewId: 'view-lovehouse', handlerFn: 'fosLovehouseKey' },
+  { viewId: 'view-lightson', handlerFn: 'fosLightsonKey' },
   { viewId: 'view-yesno', handlerFn: 'fosYesnoKey' },
   { viewId: 'view-showedup', handlerFn: 'fosShowedupKey' },
 ];
@@ -417,7 +421,7 @@ const WORLD_KEY_HANDLERS = [
 // World to another (as a pushed navigate command does, bypassing Home)
 // leaves the previous World's screen visible underneath the new one.
 function closeAllWorlds() {
-  ['view-emma', 'view-elsie', 'view-academy', 'view-watch', 'view-christmas', 'view-entertainment', 'view-butterflii', 'view-cubiverse', 'view-grandma', 'view-louder', 'view-lovehouse', 'view-yesno', 'view-showedup', 'view-destination'].forEach(function (id) {
+  ['view-emma', 'view-elsie', 'view-academy', 'view-watch', 'view-christmas', 'view-entertainment', 'view-butterflii', 'view-cubiverse', 'view-grandma', 'view-louder', 'view-lovehouse', 'view-lightson', 'view-yesno', 'view-showedup', 'view-destination'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -430,6 +434,7 @@ function closeAllWorlds() {
   if (typeof window.fosGrandmaCleanup === 'function') { try { window.fosGrandmaCleanup(); } catch (e) {} }
   if (typeof window.fosLouderCleanup === 'function') { try { window.fosLouderCleanup(); } catch (e) {} }
   if (typeof window.fosLovehouseCleanup === 'function') { try { window.fosLovehouseCleanup(); } catch (e) {} }
+  if (typeof window.fosLightsonCleanup === 'function') { try { window.fosLightsonCleanup(); } catch (e) {} }
   if (typeof window.fosYesnoCleanup === 'function') { try { window.fosYesnoCleanup(); } catch (e) {} }
   if (typeof window.fosShowedupCleanup === 'function') { try { window.fosShowedupCleanup(); } catch (e) {} }
   if (typeof watchCleanup === 'function') { try { watchCleanup(); } catch (e) {} }
@@ -545,6 +550,7 @@ function openDestinationNow(dest, label, opts) {
   if (dest === 'grandma' && typeof window.fosGrandmaOpen === 'function') { window.fosGrandmaOpen(opts); return; }
   if (dest === 'louder' && typeof window.fosLouderOpen === 'function') { window.fosLouderOpen(opts); return; }
   if (dest === 'lovehouse' && typeof window.fosLovehouseOpen === 'function') { window.fosLovehouseOpen(opts); return; }
+  if (dest === 'lightson' && typeof window.fosLightsonOpen === 'function') { window.fosLightsonOpen(opts); return; }
   if (dest === 'yesno' && typeof window.fosYesnoOpen === 'function') { window.fosYesnoOpen(opts); return; }
   if (dest === 'showedup' && typeof window.fosShowedupOpen === 'function') { window.fosShowedupOpen(opts); return; }
   // Other destinations — placeholder for now
@@ -661,7 +667,7 @@ window.fosHandleBack = function() {
 ══════════════════════════════════════════════════════ */
 async function applySpotlightOverrides() {
   const hdr = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY };
-  const url = SUPABASE_URL + '/rest/v1/spotlight?select=welcome,eyebrow,title,meta,thumb,cta,dest,action,active,sort_order&or=(active.eq.true,dest.eq.cubiverse,dest.eq.lovehouse,dest.eq.yesno,and(dest.eq.christmas,action.eq.atmosphere))&order=sort_order';
+  const url = SUPABASE_URL + '/rest/v1/spotlight?select=welcome,eyebrow,title,meta,thumb,cta,dest,action,active,sort_order&or=(active.eq.true,dest.eq.cubiverse,dest.eq.lovehouse,dest.eq.lightson,dest.eq.yesno,and(dest.eq.christmas,action.eq.atmosphere))&order=sort_order';
   // Retry up to 3 times - a TV's wifi to Supabase can be slow/cold on first hit.
   for (var attempt = 0; attempt < 3; attempt++) {
     try {
@@ -670,17 +676,19 @@ async function applySpotlightOverrides() {
         const rows = await r.json();
         if (Array.isArray(rows) && rows.length) {
           const next = [];
-          let season = null, cubiverseSaved = false, lovehouseSaved = false, yesnoSaved = false;
+          let season = null, cubiverseSaved = false, lovehouseSaved = false, lightsonSaved = false, yesnoSaved = false;
           rows.forEach(function (x) {
             if (x.dest === 'christmas' && x.action === 'atmosphere') { season = { row: x, at: next.length }; return; }
             if (x.dest === 'cubiverse') { cubiverseSaved = true; if (!x.active) return; } // hidden in Control
             if (x.dest === 'lovehouse') { lovehouseSaved = true; if (!x.active) return; } // hidden in Control
+            if (x.dest === 'lightson') { lightsonSaved = true; if (!x.active) return; } // hidden in Control
             if (x.dest === 'yesno') { yesnoSaved = true; if (!x.active) return; } // hidden in Control
             next.push(x);
           });
           if (!cubiverseSaved && next.length && window.FOSCubiverseHome) window.FOSCubiverseHome.placeSlide(next);
           if (!lovehouseSaved && next.length && window.FOSLoveHouse) window.FOSLoveHouse.placeSlide(next);
           if (!yesnoSaved && next.length && window.FOSYesNoHome) window.FOSYesNoHome.placeSlide(next);
+          if (!lightsonSaved && next.length && window.FOSLightsOn) window.FOSLightsOn.placeSlide(next);
           if (next.length) { SPOTLIGHT_ITEMS.length = 0; next.forEach(function (x) { SPOTLIGHT_ITEMS.push(x); }); }
           SPOTLIGHT_ITEMS.season = season;
           return; // success
