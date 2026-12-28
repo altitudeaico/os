@@ -54,6 +54,7 @@ input,select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:9px 
 <script src="/hub/louder/home-card.js?v=1"></script>
 <script src="/hub/lovehouse/home-card.js?v=1"></script>
 <script src="/hub/lightson/home-card.js?v=1"></script>
+<script src="/hub/lightsvideo/home-card.js?v=1"></script>
 <script src="/hub/yesno/home-card.js?v=1"></script>
 <script src="/hub/showedup/home-card.js?v=1"></script>
 <script>
@@ -62,7 +63,7 @@ const URL_='https://fypwabbhxnnwcpfjwrda.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsI
 const sb=supabase.createClient(URL_,KEY),$=id=>document.getElementById(id),X=window.FOSChristmas,inSeason=X.active(new Date(),'auto');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const pic=u=>{try{const q=new URL(u,location.origin);return /^https?:$/.test(q.protocol)?'url("'+q.href.replace(/["\\]/g,encodeURIComponent)+'")':''}catch(e){return ''}};
-const WORLDS=[['','Nothing'],['elsie',"Elsie's World"],['butterflii','Butterflii Art Studio'],['emma',"Emma's World"],['cubiverse','Cubiverse'],['grandma',"Grandma's Birthday"],['louder','Louder'],['showedup','You Showed Up'],['lovehouse','Love To Your House'],['lightson','Leave the Lights On'],['yesno','The Yes No Game'],['academy','Academy'],['watch','Watch'],['family-time','Family Time'],['christmas','Christmas']];
+const WORLDS=[['','Nothing'],['elsie',"Elsie's World"],['butterflii','Butterflii Art Studio'],['emma',"Emma's World"],['cubiverse','Cubiverse'],['grandma',"Grandma's Birthday"],['louder','Louder'],['showedup','You Showed Up'],['lovehouse','Love To Your House'],['lightson','Leave the Lights On'],['lightsvideo','Lights On: The Video'],['yesno','The Yes No Game'],['academy','Academy'],['watch','Watch'],['family-time','Family Time'],['christmas','Christmas']];
 // Card and slide work the same way; only their table and fields differ.
 const KIND={
  card:{table:'home_cards',list:'cardList',base:X.config.homeCard,isSeason:r=>r.dest==='christmas',image:'img',name:r=>r.label,line:r=>r.heading||'',fixed:r=>r.dest==='home',
@@ -94,6 +95,8 @@ async function load(){
   FOSYesNoHome[k==='card'?'place':'placeSlide'](rows,{active:true});
   // And the Leave the Lights On card and slide.
   FOSLightsOn[k==='card'?'place':'placeSlide'](rows,{active:true});
+  // And the Leave the Lights On music video card.
+  if(k==='card')FOSLightsVideoCard.place(rows,{active:true});
   data[k]=rows}
  draw()}
 function draw(){for(const k of ['card','slide'])drawList(k);preview()}
