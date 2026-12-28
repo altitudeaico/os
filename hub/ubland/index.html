@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Unicorn and Butterfly Land</title>
+<style>
+@font-face{font-family:Bagel;src:url(bagel.woff2);font-display:swap}
+@font-face{font-family:Nunito;font-weight:700;src:url(nunito-700.woff2);font-display:swap}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-900.woff2);font-display:swap}
+:root{--plum:#4b2466;--ink:#3a1a52;--rose:#ff5fa8;--milk:#fffafd;--u:min(1vw,1.7778vh)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9b7ea;color:var(--ink);font:900 calc(var(--u)*1.7)/1.25 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+.big{font-family:Bagel,Nunito,sans-serif;font-weight:400;line-height:1}
+#hud{position:fixed;inset:calc(var(--u)*2.6) calc(var(--u)*3);pointer-events:none}
+.pill{background:var(--milk);border-radius:9em;display:inline-flex;align-items:center;gap:.5em;padding:.4em 1.1em .4em .5em;box-shadow:0 .25em 0 rgba(75,36,102,.22)}
+#gems{position:absolute;left:0;top:0;font-size:calc(var(--u)*2.7);font-family:Bagel;font-weight:400;font-variant-numeric:tabular-nums}
+#gems img{width:1.25em;height:1.25em;display:block}#gems.up{animation:bump .25s}
+body.slime #toast,body.slime #fed{display:none}
+@keyframes bump{40%{transform:scale(1.14)}}
+#fed{position:absolute;left:0;top:calc(var(--u)*5.6);font-size:calc(var(--u)*1.55);padding-left:1em}
+#goal{position:absolute;right:0;top:0;max-width:calc(var(--u)*34);padding:.5em 1.2em .5em .6em;border-radius:1.6em}
+#goal img{width:3em;height:3em;display:block}#goal b{display:block}#goal i{display:block;height:.62em;border-radius:1em;background:#ecd9f7;overflow:hidden;margin-top:.3em;width:calc(var(--u)*17)}#goal i s{display:block;height:100%;background:var(--rose);border-radius:1em;transition:width .3s}
+#join{position:absolute;right:0;bottom:0;font-size:calc(var(--u)*1.35);padding:.45em 1em}
+#ask{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:calc(var(--u)*2.2);background:var(--plum);color:#fff;padding:.42em 1.2em .42em .5em;white-space:nowrap}
+kbd{font:900 .82em Nunito;background:var(--rose);color:#fff;border-radius:9em;padding:.28em .7em;min-width:2.2em;text-align:center}
+#toast{position:absolute;left:50%;top:14%;transform:translateX(-50%);font-size:calc(var(--u)*3.4);color:#fff;text-align:center;letter-spacing:.03em;-webkit-text-stroke:calc(var(--u)*.75) var(--plum);paint-order:stroke fill;animation:rise .35s cubic-bezier(.2,1.5,.5,1);white-space:nowrap}
+@keyframes rise{from{transform:translate(-50%,1em) scale(.7)}}
+#bag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);text-align:center}
+#bag .row{display:flex;gap:calc(var(--u)*.9);align-items:flex-end;justify-content:center}
+#bag .it{width:calc(var(--u)*7.4);background:var(--milk);border-radius:calc(var(--u)*1.6);padding:.35em .2em .5em;font-size:calc(var(--u)*1.25);opacity:.88}#bag .it img{width:78%;display:block;margin:auto}#bag .it.on{background:var(--rose);color:#fff;transform:translateY(calc(var(--u)*-1.2)) scale(1.22);opacity:1;z-index:2}#bag .it.no{filter:grayscale(.8)}
+#bag p{margin:0 0 calc(var(--u)*3);display:inline-block;background:var(--plum);color:#fff;border-radius:9em;padding:.35em 1.2em}
+#sl{position:absolute;inset:0;text-align:center}#sl h2{margin:0;font-size:calc(var(--u)*4.6);color:#fff;-webkit-text-stroke:calc(var(--u)*.9) var(--plum);paint-order:stroke fill;font-weight:400}
+#sl .bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*5.6);width:calc(var(--u)*34);height:calc(var(--u)*2.4);background:var(--milk);border-radius:9em;padding:calc(var(--u)*.4)}#sl .bar s{display:block;height:100%;background:var(--rose);border-radius:9em;transition:width .18s}
+#sl .op{position:absolute;left:0;right:0;bottom:calc(var(--u)*7);display:flex;gap:calc(var(--u)*1.4);justify-content:center;align-items:flex-end}#sl .op div{width:calc(var(--u)*8.6);font-size:calc(var(--u)*1.4)}#sl .op b{display:block;width:calc(var(--u)*6);height:calc(var(--u)*6);margin:0 auto .4em;border-radius:46% 54% 52% 48%/54% 46% 56% 44%;box-shadow:inset calc(var(--u)*.9) calc(var(--u)*.9) calc(var(--u)*1.2) rgba(255,255,255,.55),inset calc(var(--u)*-.6) calc(var(--u)*-.8) calc(var(--u)*1.2) rgba(75,36,102,.22)}#sl .op.w div{width:calc(var(--u)*13)}#sl .op img{width:calc(var(--u)*7);display:block;margin:auto}#sl .op span{background:var(--milk);border-radius:9em;padding:.2em .7em;white-space:nowrap}#sl .op .on{transform:scale(1.28) translateY(calc(var(--u)*-.8))}#sl .op .on span{background:var(--rose);color:#fff}
+#title{position:fixed;inset:0;pointer-events:none}
+#logo{position:absolute;left:0;right:0;top:calc(var(--u)*2.6);text-align:center;margin:0;font-weight:400}
+#logo span{display:block;white-space:nowrap;font-size:calc(var(--u)*7.1);color:#fff;-webkit-text-stroke:calc(var(--u)*1.5) var(--plum);paint-order:stroke fill;letter-spacing:.012em}#logo span i{font-style:normal;color:#ffc2e6}#logo span u{text-decoration:none;color:#cfe3ff}
+#logo em{display:inline-block;font:900 calc(var(--u)*2.5)/1 Nunito;background:var(--rose);color:#fff;border-radius:9em;padding:.42em 1.1em;margin-top:calc(var(--u)*.8)}
+#who{position:absolute;left:0;right:0;bottom:calc(var(--u)*3);text-align:center;font-size:calc(var(--u)*2.2)}#who b{display:block;font:400 calc(var(--u)*4.4)/1.1 Bagel;color:#fff;-webkit-text-stroke:calc(var(--u)*.9) var(--plum);paint-order:stroke fill;margin-bottom:.15em}#who .pill{background:var(--plum);color:#fff}
+#scan{position:absolute;right:calc(var(--u)*3);bottom:calc(var(--u)*3);background:var(--milk);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.3);width:calc(var(--u)*17);text-align:center;font-size:calc(var(--u)*1.45)}#scan svg,#menu svg{width:100%;display:block}#scan strong{font:400 calc(var(--u)*2.6)/1.2 Bagel;letter-spacing:.08em;display:block}
+#menu{position:fixed;inset:0;background:rgba(75,36,102,.62);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*5)}
+#menu .l{display:grid;gap:calc(var(--u)*1.2);width:calc(var(--u)*36)}#menu button,.tbtn{font:900 calc(var(--u)*2.4) Nunito;border:0;color:var(--ink);background:var(--milk);border-radius:9em;padding:.6em 1.2em;text-align:left}#menu button.on{background:var(--rose);color:#fff;transform:scale(1.05)}
+#menu .r{background:var(--milk);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2);width:calc(var(--u)*27);text-align:center}#menu .r strong{font:400 calc(var(--u)*4.4)/1.2 Bagel;letter-spacing:.08em}
+#load{position:fixed;inset:0;background:#d9b7ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2.4);z-index:9;font-size:calc(var(--u)*2.4);text-align:center;padding:4vw}#load i{display:block;width:calc(var(--u)*36);height:calc(var(--u)*2);background:var(--milk);border-radius:9em;padding:calc(var(--u)*.3)}#load s{display:block;height:100%;width:4%;background:var(--rose);border-radius:9em}
+#fps{position:fixed;left:0;bottom:0;background:#000;color:#0f0;font:12px monospace;padding:2px 6px;z-index:20}
+/* playing by touch */
+#touch{position:fixed;inset:0;z-index:3}#stick{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,250,253,.5)}#knob{position:absolute;left:36px;top:36px;width:60px;height:60px;border-radius:50%;background:var(--rose)}
+#tact{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-width:112px;max-width:46vw;height:84px;border-radius:42px;border:0;background:var(--rose);color:#fff;font:900 18px/1.1 Nunito;padding:0 20px}
+#tb{position:absolute;right:max(14px,env(safe-area-inset-right));top:50%;margin-top:-70px;display:grid;gap:10px}#tb button,#tl button{height:46px;min-width:62px;border:0;border-radius:23px;background:var(--milk);color:var(--ink);font:900 15px Nunito;padding:0 14px}#tl{position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:space-between;padding:0 14px}
+body.touch{--u:max(min(1vw,1.7778vh),5.6px)}body.touch kbd{display:none}body.touch #who .pill,body.touch #ask,body.touch #join{display:none}body.touch #hud{inset:max(12px,env(safe-area-inset-top)) 12px 12px}body.touch #bag{bottom:128px}body.touch #sl .bar,body.touch #sl .op{bottom:130px}
+@media (orientation:portrait){body.touch #bag .it:not(.on):not(.nx){display:none}#logo span{white-space:normal;font-size:calc(var(--u)*13)}body.touch{--u:1.32vw}body.touch #goal{top:46px;left:0;right:auto}body.touch #fed{display:none}body.touch #scan{display:none}#menu{flex-direction:column}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+ <div id="gems" class="pill"><img alt="Sparkles"><span>0</span></div><div id="fed" class="pill"></div>
+ <div id="goal" class="pill"><img alt=""><div><b></b><i><s></s></i></div></div>
+ <div id="join" class="pill" hidden></div><div id="ask" class="pill" hidden><kbd>OK</kbd><span></span></div>
+ <div id="toast" class="big" hidden></div><div id="bag" hidden></div><div id="sl" hidden></div>
+</div>
+<div id="title" hidden><h1 id="logo" class="big"><span><i>Unicorn</i> and <u>Butterfly</u> Land</span><em>with Elsie and Emma</em></h1>
+ <div id="who"><b></b><div class="pill"><kbd>◀ ▶</kbd><span>choose</span><kbd>OK</kbd><span>play</span></div></div>
+ <div id="scan" hidden><div>Play together</div><div class="qr"></div><div>Scan with your phone</div><strong></strong></div></div>
+<div id="menu" hidden><div class="l"></div><div class="r" hidden><div>Scan to play together</div><div class="qr"></div><strong></strong><div>Up to four players</div></div></div>
+<div id="touch" hidden><div id="stick"><div id="knob"></div></div><div id="tl" hidden><button data-k="left">◀</button><button data-k="right">▶</button></div><div id="tb"><button data-k="bag">Build</button><button data-k="dance">Dance</button><button data-k="back">Menu</button></div><button id="tact">Go</button></div>
+<div id="load"><div class="big" style="font-size:calc(var(--u)*5);color:#fff">Waking up the unicorns</div><i><s></s></i><span></span></div>
+<script src="../cubiverse/three.min.js"></script>
+<script src="../cubiverse/vendor/supabase.js"></script>
+<script src="../cubiverse/vendor/qrcode.js"></script>
+<script src="../cubiverse/link.js?v=2"></script>
+<script src="kit.js?v=1"></script>
+<script src="world.js?v=1"></script>
+<script src="people.js?v=1"></script>
+<script src="sound.js?v=1"></script>
+<script src="slime.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

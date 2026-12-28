@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#4b2466">
+<title>Unicorn and Butterfly Land</title>
+<style>
+@font-face{font-family:Bagel;src:url(bagel.woff2);font-display:swap}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-900.woff2);font-display:swap}
+:root{--plum:#4b2466;--ink:#3a1a52;--rose:#ff5fa8;--milk:#fffafd;--me:#ff4f98}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#cfa8ea;color:var(--ink);font:900 17px/1.3 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+body{padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 16px)}
+[hidden]{display:none!important}h1{font:400 34px/1.05 Bagel,Nunito;margin:0 0 8px;color:#fff;-webkit-text-stroke:8px var(--plum);paint-order:stroke fill}
+button{font:900 18px/1.15 Nunito;border:0;border-radius:30px;min-height:54px;padding:0 20px;background:var(--milk);color:var(--ink);touch-action:none}button:active,button.on{background:var(--rose);color:#fff}
+button.go{background:var(--rose);color:#fff;width:100%;min-height:66px;font-size:23px}
+input{width:100%;height:58px;border:0;border-radius:29px;padding:0 22px;font:900 21px Nunito;color:var(--ink);background:var(--milk);-webkit-user-select:text;user-select:text}label{display:block;margin:14px 0 6px}
+#join,#msg{max-width:460px;margin:auto}#code{text-transform:uppercase;letter-spacing:.2em}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px}
+#pad{position:absolute;inset:0;padding:inherit}#top{display:flex;justify-content:space-between;align-items:center;gap:8px}#top .p{background:var(--milk);border-radius:20px;padding:8px 16px;font-size:19px}#top .n{background:var(--me);color:#fff}
+#stick{position:absolute;left:calc(env(safe-area-inset-left) + 20px);bottom:calc(env(safe-area-inset-bottom) + 26px);width:min(46vw,210px,52vh);aspect-ratio:1;border-radius:50%;background:var(--milk)}#knob{position:absolute;inset:27%;border-radius:50%;background:var(--me)}
+#act{position:absolute;right:calc(env(safe-area-inset-right) + 20px);bottom:calc(env(safe-area-inset-bottom) + 26px);width:min(42vw,200px,50vh);aspect-ratio:1;border-radius:50%;background:var(--rose);color:#fff;font-size:21px;padding:10px;overflow-wrap:anywhere}#act:active{transform:scale(.94)}
+#say{text-align:center;margin:12px auto 0;background:var(--plum);color:#fff;border-radius:20px;padding:8px 18px;width:fit-content}
+#row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#row button{flex:1;padding:0 8px;min-width:76px}
+#bagB{margin-top:14px;text-align:center}#bagB .r{display:flex;gap:10px;align-items:center}#bagB .r div{flex:1;background:var(--milk);border-radius:26px;padding:12px;font-size:20px}#bagB .r button{min-width:70px;min-height:66px;font-size:26px}#bagB .d{display:flex;gap:10px;margin-top:10px}#bagB .d button{flex:1}
+#sl{position:absolute;inset:0;padding:inherit;display:flex;flex-direction:column;text-align:center;gap:14px}#sq{flex:1;min-height:0;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;font:400 46px Bagel;color:#fff;background:var(--sc,#ff6fbe);box-shadow:inset 14px 16px 26px rgba(255,255,255,.55),inset -12px -16px 26px rgba(75,36,102,.25);transition:transform .16s cubic-bezier(.3,2.4,.5,1)}#sq.d{transform:scale(1.08,.84)}#bar{height:20px;border-radius:10px;background:var(--milk);padding:4px}#bar i{display:block;height:100%;border-radius:8px;background:var(--rose);width:5%}
+#ops{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;align-content:center}#ops button{min-height:72px;box-shadow:inset 0 0 0 6px var(--b,transparent)}
+@media (orientation:landscape) and (max-height:520px){#row{position:absolute;left:0;right:0;justify-content:center;padding:0 260px}#row button{min-height:46px;font-size:16px}#bagB{padding:0 250px}#ops{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<form id="join"><h1>Unicorn and Butterfly Land</h1><label for="name">Your name</label><input id="name" maxlength="10" autocomplete="off" spellcheck="false"><label>Who do you want to be?</label><div class="kinds"><button type="button" data-w="elsie">Elsie</button><button type="button" data-w="emma">Emma</button><button type="button" data-w="unicorn">Unicorn</button><button type="button" data-w="butterfly">Butterfly</button></div><div id="codeW"><label for="code">Code on the TV</label><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><p></p></div><button class="go">Join</button></form>
+<main id="msg" hidden><h1></h1><p></p><button class="go" hidden></button></main>
+<main id="pad" hidden><div id="top"><span class="p n"></span><span class="p g"></span><button data-k="menu">Menu</button></div><div id="row"><button data-k="bag">Build</button><button data-k="wave">Wave</button><button data-k="dance">Dance</button><button data-k="cheer">Cheer</button></div>
+ <div id="bagB" hidden><div class="r"><button data-k="left">◀</button><div></div><button data-k="right">▶</button></div><div class="d"><button data-k="turn">Turn</button><button data-k="bag">Done</button></div></div><div id="say" hidden></div><div id="stick"><div id="knob"></div></div><button id="act">Wave</button></main>
+<main id="sl" hidden><h1></h1><div id="ops"></div><button id="sq">Squish!</button><div id="bar"><i></i></div><button class="go" id="mk">Choose</button></main>
+<script src="../cubiverse/vendor/supabase.js"></script>
+<script src="../cubiverse/link.js?v=2"></script>
+<script src="slime.js?v=1"></script>
+<script src="pad.js?v=1"></script>
+</body>
+</html>
