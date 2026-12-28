@@ -1,0 +1,7 @@
+/* Anchor Still Holds on Family TV: one film, full screen. */
+#view-anchor{position:fixed;inset:0;z-index:500;display:none;background:#0b0b0e;overflow:hidden;color:#f4efe6;font-family:'Figtree',system-ui,sans-serif}
+#view-anchor video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0b0e;opacity:0;transition:opacity .4s}
+#view-anchor.an-on video{opacity:1}
+.an-note{position:absolute;left:0;right:0;bottom:12vh;text-align:center;font-size:4.6vh;font-weight:700;text-shadow:0 2px 12px #000}
+.an-hint{position:absolute;left:0;right:0;bottom:3vh;text-align:center;font-size:2.4vh;white-space:pre;text-shadow:0 1px 8px #000;transition:opacity .5s}.an-away{opacity:0}
+@media (prefers-reduced-motion:reduce){#view-anchor *{transition:none!important}}
