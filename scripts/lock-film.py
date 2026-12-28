@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scramble the You Showed Up film for the public site.
+"""Scramble the You Said Yes film for the public site.
 
   scripts/lock-film.py FILM.mp4 CODE_FILE
 

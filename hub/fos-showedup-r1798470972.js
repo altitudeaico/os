@@ -1,4 +1,4 @@
-/* You Showed Up on Family TV. film.bin is scrambled because the site is public and the film shows other
+/* You Said Yes on Family TV. film.bin is scrambled because the site is public and the film shows other
    families' children. Each TV asks once for the 12 number code and keeps the key; nothing is sent anywhere. */
 (function(g){'use strict';
 var BASE='/hub/showedup/',SAVED='fos-showedup-key',HINT='OK  Pause     ◀ ▶  Skip 10 seconds     Back  Family TV',KEYS=['1','2','3','4','5','6','7','8','9','Clear','0','Delete'];
