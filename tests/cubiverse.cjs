@@ -35,6 +35,11 @@ assert(page.includes('set joy(v){joy=v}'));
 for(const f of ['music.js'])assert(page.includes(fs.readFileSync('scripts/cubiverse-tv/'+f,'utf8')),'Rebuild: '+f);
 const mw={document:{addEventListener(){}},CUBI_STORE:{getItem:()=>null}};mw.window=mw;vm.runInNewContext(fs.readFileSync('scripts/cubiverse-tv/music.js','utf8'),mw);
 for(const g of ['hub','obby','race','coins','tower','color','rlgl','tag']){assert(mw.CUBI_MUSIC.songs[g],g);for(const f of mw.CUBI_MUSIC.songs[g]){assert(fs.existsSync(`hub/cubiverse/music/${f}.mp3`),f);const l=mw.CUBI_MUSIC.loops[f];assert(f==='hub-1'||l[1]-l[0]>15,f);}}
+// Each phone's own view: same world on both, seated phones only, and a choice of what the TV shows.
+assert(page.includes(fs.readFileSync('scripts/cubiverse-tv/net.js','utf8')),'Rebuild: net.js');
+for(const t of ['NET.seeded(()=>startGame0(id))','NET.frame(dt)','NET.host()','NET.stop()','NET.scan()','const Math=Object.create(window.Math)'])assert(page.includes(t),t);
+const pad=fs.readFileSync('hub/cubiverse/pad.html','utf8'),padjs=fs.readFileSync('hub/cubiverse/pad.js','utf8');for(const i of padjs.match(/\$\('([a-zA-Z]+)'\)/g).map(x=>x.slice(3,-2)))assert(pad.includes('id="'+i+'"'),'pad.html is missing '+i);
+assert(padjs.includes('?mirror=1'));assert(fs.readFileSync('hub/cubiverse/link.js','utf8').includes('answer:function(sdp,send'));
 // Home: one card after Emma's World, one slide after the welcome, pictures present, saved rows win.
 const hc={};vm.runInNewContext(fs.readFileSync('hub/cubiverse/home-card.js','utf8'),{window:hc});const HC=hc.FOSCubiverseHome;
 const cs=[{dest:'home'},{dest:'elsie'},{dest:'emma'},{dest:'watch'}];HC.place(cs);HC.place(cs);assert.equal(cs.map(c=>c.dest).join(),'home,elsie,emma,cubiverse,watch');

@@ -2,6 +2,7 @@
    (setSong) and this plays it. Each file has its opening, then a loop; the two numbers are where the
    loop starts and ends in seconds. Made by scripts/cubiverse-tv/loops.py. */
 (function(){'use strict';
+if(window.CUBI_MIRROR){window.CUBI_MUSIC={play:function(){}};return}
 var DIR='/hub/cubiverse/music/',LOOP={
  'obby-1':[4.9149,24.4546],'obby-2':[12.1479,39.1177],'race-1':[30.3059,76.2758],'race-2':[16.0228,56.4051],
  'coins-1':[8.6301,37.1702],'coins-2':[7.2717,26.3371],'tower-1':[18.0719,48.2984],'tower-2':[8.604,27.4243],

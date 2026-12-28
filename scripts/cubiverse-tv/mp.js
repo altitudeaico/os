@@ -5,10 +5,10 @@ const MP=window.CUBI_MP=(()=>{
  const COL=['#FF4F93','#2F9BFF','#22C55E','#FFB020'],P=[null,null,null,null];
  const ARENA={coins:1,color:1,rlgl:1,tag:1};
  const KEEP={race:['done','spawn','saveT','bk','stars'],obby:['won','t0','stars','boost','slow','spd','cpPos','bk','cps'],tower:['won','max','cp','bk']};
- let run=null,cur=null,inUp=false,view={},views=[],hidden=[],order=0,firstAt=0,final=false;
+ let run=null,cur=null,inUp=false,view={},own=[0,0,0,0],views=[],hidden=[],order=0,firstAt=0,final=false;
  const looks=store.get('cube-looks',{});
- const others=()=>P.slice(1).filter(Boolean),multi=()=>others().length>0,all=()=>[{i:0,e:me,name:(P[0]&&P[0].name)||NAME||'You',d:run?run.d0:{}}].concat(others());
- const course=()=>G&&!!KEEP[kind()],kind=()=>G?(G.id==='xobby'?'obby':G.id):'';
+ const others=()=>P.slice(1).filter(Boolean),multi=()=>others().length>0,all=()=>[{i:0,id:P[0]?P[0].id:'',e:me,name:(P[0]&&P[0].name)||NAME||'You',d:run?run.d0:{}}].concat(others());
+ const course=()=>!!(G&&KEEP[kind()]),kind=()=>G?(G.id==='xobby'?'obby':G.id):'';
  function by(h,fn){const g=G,k=KEEP[kind()],me0=me,cur0=cur,b0=g.bots,r0=g.rb,s0={};k.forEach(x=>{s0[x]=g[x];g[x]=h.st[x]});g.bots=[];g.rb=null;me=h.e;cur=h;
   try{return fn()}finally{if(G===g||g){k.forEach(x=>{h.st[x]=g[x];g[x]=s0[x]});g.bots=b0;g.rb=r0}if(me===h.e)me=me0;cur=cur0}}
  function reskin(e,av){scene.remove(e.A.g);HAIRLITE=true;e.A=makeAvatar(av);HAIRLITE=false;e.av=av;scene.add(e.A.g)}
@@ -18,7 +18,7 @@ const MP=window.CUBI_MP=(()=>{
   else if(course()){const late=T>4,o=[0,-2.6,2.6,-4.6][h.i],x=me.p.x+(late?0:G.id==='tower'?0:o),z=me.p.z+(!late&&G.id==='tower'?o:0);
    const e=ent(h.av,x,me.p.y,z,true);e.human=h;h.e=e;e.own=true;h.st={};KEEP[kind()].forEach(k=>{const v=run.st0[k];h.st[k]=v&&v.clone?v.clone():Array.isArray(v)?v.map(c=>Object.assign({},c)):v});
    if(kind()==='race')h.st.spawn=e.p.clone();if(kind()==='obby')h.st.t0=T}
-  if(h.e){nameTag(h.e,h.name,COL[h.i]);h.ring=ring(h.i)}}
+  if(h.e){nameTag(h.e,h.name,COL[h.i]);h.ring=ring(h.i);if(G.id==='tag'&&G.it===h.e)G.setIt(h.e,null)}}
  function off(h){if(h.ring&&scene)scene.remove(h.ring);h.ring=null;const e=h.e;h.e=null;if(!e||!scene)return;e.human=null;if(e.own){e.alive=false;e.A.g.visible=false;if(e.tag)scene.remove(e.tag);const i=ENTS.indexOf(e);if(i>=0)ENTS.splice(i,1);scene.remove(e.A.g)}else{if(G.id==='race')e.kin=true;nameTag(e,h.was||'Player')}}
  function tagMe(){if(!me||!scene)return;const p=P[0];if(multi()||p){nameTag(me,p?p.name:NAME||'You',COL[0]);if(!run.ring)run.ring=ring(0)}}
 
@@ -29,11 +29,11 @@ const MP=window.CUBI_MP=(()=>{
   g.update=function(dt){const b=g.done||g.won;inUp=true;try{up.call(g,dt)}finally{inUp=false}if(G!==g||!me)return;if(!b&&(g.done&&g.id==='race'))g.placeCount++;
    if(course()&&!g.frozen)others().forEach(h=>{if(!h.e)return;const w=h.st.done;by(h,()=>up.call(g,dt));if(!w&&h.st.done&&g.id==='race')g.placeCount++});after()};
   if(tc)g.touch=function(s,e){const h=e.human;if(h&&course())return by(h,()=>tc.call(g,s,e));return tc.call(g,s,e)};
-  others().forEach(put);tagMe();hud(true)}
+  NET.scan();others().forEach(put);tagMe();hud(true)}
 
  function control(dt){if(!run||!me)return;const fz=G.frozen;
   others().forEach(h=>{const e=h.e;if(!e||!e.alive)return;h.jq-=dt;
-   const S=split()?views[h.i].y:camYaw,ix=h.x||0,iy=h.y||0,m=Math.min(1,Math.hypot(ix,iy));
+   const S=own[h.i]||split()?views[h.i].y:camYaw,ix=h.x||0,iy=h.y||0,m=Math.min(1,Math.hypot(ix,iy));
    if(e.hop){by(h,()=>hopTick(dt));return}
    if(fz||h.d.done&&!ARENA[kind()]&&kind()!=='obby'||e.fin||(G.id==='tag'&&G.it===e&&G.freeze>0)){e.v.x=e.v.z=0;return}
    if(G.ctrl)by(h,()=>{const y=camYaw;G.ctrl(dt,ix,iy);if(!split())camYaw=y});
@@ -54,12 +54,16 @@ const MP=window.CUBI_MP=(()=>{
  function split(){return gameOn&&showing()==='split'}
  function name(){const v=showing();if(v==='all')return 'Everyone';if(v==='split')return 'Split screen';const h=all().find(h=>'p'+h.i===v);return h?h.name:''}
  function next(){if(!multi())return;const L=list(),i=L.indexOf(showing());view[course()]=L[(i+1)%L.length];if(gameOn&&showing()!=='all'&&!split()){camDist=20;camPitch=.44}hud(true);toast('👁 '+name(),1.4)}
+ /* What the TV shows, picked by name. "auto" is split screen on courses and everyone together elsewhere. */
+ function options(){return [['auto','Automatic'],['all','Everyone'],['split','Split screen']].concat(all().filter(h=>!h.i||P[h.i]).map(h=>['p'+h.i,h.name]))}
+ function chosen(){return view[course()]||'auto'}
+ function pick(v){if(!options().some(o=>o[0]===v))return;view=v==='auto'?{}:{true:v,false:v};if(gameOn){if(showing()!=='all'&&!split()){camDist=20;camPitch=.44}hud(true);toast('👁 '+name(),1.4)}}
  function target(){if(!multi())return null;const v=showing();if(v==='all'){const L=all().filter(h=>h.e&&h.e.alive&&h.e.A.g.visible);return L.length?{p:mid(L)}:null}const h=all().find(h=>'p'+h.i===v);return h&&h.e||null}
  function render(dt){const c=R.domElement,W=innerWidth,H=innerHeight;
   if(!split()){if(run&&run.was){R.setScissorTest(false);R.setViewport(0,0,W,H);cam.aspect=W/H;cam.updateProjectionMatrix();run.was=0}R.render(scene,cam);return}
   const L=all().filter(h=>h.e),n=L.length,cols=n>1?2:1,rows=n>2?2:1,w=W/cols,h0=H/rows;run.was=1;R.setScissorTest(true);cam.aspect=w/h0;cam.updateProjectionMatrix();
   const s={y:camYaw,c:camCur,t:camT.clone(),d:camDist,p:camPitch};
-  L.forEach((h,j)=>{const v=views[h.i],x=(j%cols)*w,y=H-h0-Math.floor(j/cols)*h0;if(kind()==='tower')turn(v,h.e.p);camYaw=kind()==='obby'?0:v.y;camCur=v.c;camT.copy(v.t).lerp(new THREE.Vector3(h.e.p.x,h.e.p.y+4.2,h.e.p.z),Math.min(1,dt*10));v.t.copy(camT);camDist=kind()==='obby'?22:20;camPitch=.46;
+  L.forEach((h,j)=>{const v=views[h.i],x=(j%cols)*w,y=H-h0-Math.floor(j/cols)*h0;if(kind()==='tower'&&!own[h.i])turn(v,h.e.p);camYaw=kind()==='obby'?0:v.y;camCur=v.c;camT.copy(v.t).lerp(new THREE.Vector3(h.e.p.x,h.e.p.y+4.2,h.e.p.z),Math.min(1,dt*10));v.t.copy(camT);camDist=kind()==='obby'?22:20;camPitch=.46;
    camSolve(dt);v.c=camCur;sun.position.set(h.e.p.x+35,h.e.p.y+70,h.e.p.z+25);sun.target.position.copy(h.e.p);sun.target.updateMatrixWorld();if(scene.userData.dome)scene.userData.dome.position.copy(cam.position);
    R.setViewport(x,y,w,h0);R.setScissor(x,y,w,h0);R.render(scene,cam)});
   camCur=s.c;camT.copy(s.t);camDist=s.d;camPitch=s.p;camYaw=views[0].y}
@@ -92,8 +96,11 @@ const MP=window.CUBI_MP=(()=>{
   all().forEach(h=>{const s=document.createElement('span');s.style.background=COL[h.i];s.textContent=h.name+'  '+score(h)[0];H.appendChild(s)});
   const v=document.createElement('em');v.textContent='👁 '+name();H.appendChild(v)}
 
- return {COL,begin,control,render,target,hold,hud,say,next,multi,view:name,get quiet(){return multi()},
-  set(i,p){const o=P[i];if(!p){if(o){if(i)off(o);P[i]=null;if(!i&&me&&run)tagMe()}hud(true);return}
+ return {COL,options,chosen,pick,ring,turn,yaw0(){return own[0]&&views[0]&&(joy.x||joy.y)?views[0].y:camYaw},
+  /* A phone with its own view steers by its own camera, whatever the TV is showing. */
+  face(i,y,on){own[i]=on?1:0;if(!on||!views[i])return;views[i].y=y;if(gameOn&&!split()&&showing()==='p'+i)camYaw=y},
+  begin,control,render,target,hold,hud,say,next,multi,view:name,get quiet(){return multi()},
+  set(i,p){own[i]=0;const o=P[i];if(!p){if(o){if(i)off(o);P[i]=null;if(!i&&me&&run)tagMe()}hud(true);return}
    const h=P[i]={i,id:p.id,name:p.name,x:0,y:0,h:0,jq:0,d:{},av:null};if(i){h.av=looks[p.id]||(looks[p.id]=randomAv(false));store.set('cube-looks',looks);if(gameOn)put(h)}if(gameOn)tagMe();hud(true)},
   rename(i,n){if(P[i]){P[i].name=n;if(P[i].e)nameTag(P[i].e,n,COL[i]);if(!i&&gameOn)tagMe()}},
   input(i,x,y,h){const p=P[i];if(p){p.x=x;p.y=y;p.h=h}},jump(i){const p=P[i];if(p)p.jq=.18},
