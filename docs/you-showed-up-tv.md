@@ -1,6 +1,6 @@
-# You Showed Up on Family TV
+# You Said Yes on Family TV
 
-Home card "You Showed Up" (dest `showedup`, straight after Home) opens `hub/fos-showedup.js`, which plays the church teams' thank you film full screen.
+Home card "You Said Yes" (28 Dec 2026: replaced the "You Showed Up" lyric video, so the ids and folder still say `showedup`; dest `showedup`, straight after Home) opens `hub/fos-showedup.js`, which plays the church teams' thank you film full screen.
 
 - **Locked.** This repository and the website are public, and the film names and shows people from the church, including children. So the film is encrypted (AES-256-GCM, key from a 12 number code by PBKDF2-SHA256, 600,000 rounds). Each TV asks for the code once and keeps the key made from it. The code is never in this repository. The card and its art are not locked, and they name and show nobody.
 - **Remote:** OK pauses and plays, left and right skip 10 seconds, Back returns to Home.
