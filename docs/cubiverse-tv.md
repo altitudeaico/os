@@ -58,3 +58,15 @@ The menu's **Multiplayer** tile opens a joining screen with a large QR code, the
 - Red Light, Green Light stops the music on RED. It and Tag borrow the Colour Rush and Coin Rush tracks until they have their own.
 - Music On/Off is on the menu and is remembered per girl. Sound effects stay on.
 - To add a track: `python3 scripts/cubiverse-tv/loops.py tag-1=146=song.mp3`, put the printed times in `LOOP`, name the file in `SONGS`, then rebuild.
+
+## Each phone's own view
+
+During a game each phone shows the world from behind its own player, with the controls on top. `scripts/cubiverse-tv/net.js` runs on both ends.
+
+- The TV plays the game. The phone opens the same page with `?mirror=1`, builds the same world from the TV's random seed, and is told about 30 times a second where players and moving things are. It draws and decides nothing.
+- Phone and TV talk directly over the home network (WebRTC data channel, introduced over the `cubi-tv-CODE` channel, with public STUN servers from Cloudflare and Google). If that fails after a few seconds, the same news goes over Supabase Realtime about 6 times a second. That uses Realtime message quota, so it is only the fallback.
+- A phone with its own view steers by its own camera, whatever the TV shows.
+- "My view: On/Off" on the phone's waiting screen turns it off, for an older phone. A phone without 3D graphics keeps the plain controller.
+- The game uses its own `Math.random`, because three.js draws on the real one and would put a phone that joins late out of step.
+
+What the TV shows: Automatic (split screen on courses, everyone together elsewhere), Everyone, Split screen, or one player. Choose it on a phone with **TV view**, on the Multiplayer screen with **TV shows**, or with Play/Pause on the remote during a game.
