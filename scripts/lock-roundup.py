@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Scramble the 2026 family film, Look What We Made, for the public site.
 
-  scripts/lock-roundup.py FILM.mp4 CODE_FILE
+  scripts/lock-roundup.py FILM.mp4 CODE_FILE [--open]
+
+--open publishes the key too, so nobody is asked for the code (how the film is now).
 
 Writes hub/roundup2026/<id>.bin (several parts) and hub/roundup2026/lock.json, and removes older copies.
 CODE_FILE holds the 12 number code. Keep it outside this repository; it is never written here.
@@ -28,5 +30,7 @@ for old in out.glob('*.bin'): old.unlink()
 b=lambda x:base64.b64encode(x).decode();parts=[];STEP=30_000_000 # GitHub warns above 50 MB a file
 for i in range(0,len(film),STEP):
     name=secrets.token_hex(8)+'.bin';data=seal(film[i:i+STEP]);(out/name).write_bytes(data);parts.append(dict(file=name,size=len(data)))
-(out/'lock.json').write_text(json.dumps(dict(salt=b(salt),rounds=rounds,check=b(seal(b'ok')),parts=parts))+'\n')
+lock=dict(salt=b(salt),rounds=rounds,check=b(seal(b'ok')),parts=parts)
+if '--open' in sys.argv: lock['open']=b(hashlib.pbkdf2_hmac('sha256',code.encode(),salt,rounds)) # no code asked for: anyone can watch
+(out/'lock.json').write_text(json.dumps(lock)+'\n')
 print('locked',len(parts),'parts',sum(p['size'] for p in parts))

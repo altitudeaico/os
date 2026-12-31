@@ -1,6 +1,6 @@
-/* Look What We Made, the 2026 family film, on Family TV. The film is scrambled because the site is public and
-   it shows family photos and other families' children. Each TV asks once for the 12 number code and keeps the
-   key; nothing is sent anywhere. Same lock as You Said Yes, but the film comes in several parts. */
+/* Look What We Made, the 2026 family film, on Family TV. No code is asked for since 31 Dec 2026 (Bolaji's choice, with
+   the other parents' agreement): lock.json carries the key as "open". Without "open", each TV asks once for the
+   12 number code and keeps the key. Same lock as You Said Yes, but the film comes in several parts. */
 (function(g){'use strict';
 var BASE='/hub/roundup2026/',SAVED='fos-roundup-key',HINT='OK  Pause     ◀ ▶  Skip 10 seconds     Back  Family TV',KEYS=['1','2','3','4','5','6','7','8','9','Clear','0','Delete'];
 var view=null,video=null,note=null,hint=null,idle=null,done=false,run=0,abort=null,url='',info=null,pad=null,sel=4,digits='',retry=null;
@@ -49,7 +49,7 @@ function play(){var v=video;done=false;note.textContent='';var p=v.play();if(p&&
 g.fosRoundupOpen=function(){if(!view){view=el('section');view.id='view-roundup';document.body.appendChild(view);}var mine=clear();view.style.display='block';_inDestination=true;
  if(!S){fail('This TV cannot open the film.',g.fosRoundupOpen);return;}
  note.textContent='One moment…';tell('Back  Family TV');
- fetch(BASE+'lock.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('missing');return r.json();}).then(function(j){if(mine!==run)return;info=j;var k=saved();
+ fetch(BASE+'lock.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('missing');return r.json();}).then(function(j){if(mine!==run)return;info=j;var k=j.open||saved(); // an open key means no code is asked for
   if(!k){askCode();return;}
   return keyFrom(b64(k)).then(function(key){if(mine===run)film(key);},function(){if(mine===run){saved('');askCode();}});
  }).catch(function(){if(mine===run)fail('The film did not load.',g.fosRoundupOpen);});};
