@@ -11,10 +11,11 @@ const i=fs.readFileSync('hub/index.html','utf8');for(const t of [/fos-newyear-r\
 // A picture leaves scrambled, and comes back only with the key and only under its own name.
 const store={},w={crypto,atob,btoa,URL:{createObjectURL:b=>b}};
 const fetch=async(u,o)=>{const n=u.split('/').pop();if(o.method==='POST'){store[n]=o.body;return {ok:true,json:async()=>({})};}return {ok:true,arrayBuffer:async()=>store[n].slice().buffer};};
-vm.runInNewContext(fs.readFileSync('hub/newyear/boards.js','utf8'),{window:w,fetch,crypto,atob,btoa,Uint8Array,TextEncoder,TextDecoder,URL:w.URL,Blob});
+vm.runInNewContext(fs.readFileSync('hub/newyear/boards.js','utf8'),{window:w,fetch,crypto,atob,btoa,Uint8Array,TextEncoder,TextDecoder,URL:w.URL,Blob,Promise});
 const V=w.FOSBoards,mk=()=>crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']),k=await mk();
 const it=await V.add(k,'elsie','W',new TextEncoder().encode('Paint every day'));assert.match(it.name,/^elsie-\d{13}-[a-z0-9]{8}\.bin$/);
 assert(!Buffer.from(store[it.name]).includes('Paint'));assert.equal((await V.get(k,it)).words,'Paint every day');
 await assert.rejects(V.get(await mk(),it));store['emma-1'+it.name.slice(7)]=store[it.name];await assert.rejects(V.get(k,{name:'emma-1'+it.name.slice(7)}));
-console.log('PASS: New Year 2027 card, wiring, locked opening and scrambled boards.');
+const all=fs.readFileSync('hub/newyear/index.html','utf8')+fs.readFileSync('hub/fos-newyear.js','utf8');assert(!/fosRoundupOpen|id="code"|#k=/.test(all),'no code is asked for');
+console.log('PASS: New Year 2027 card, wiring, no code, and boards that come back.');
 })();

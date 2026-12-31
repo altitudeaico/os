@@ -3,7 +3,7 @@
    key; nothing is sent anywhere. Same lock as You Said Yes, but the film comes in several parts. */
 (function(g){'use strict';
 var BASE='/hub/roundup2026/',SAVED='fos-roundup-key',HINT='OK  Pause     ◀ ▶  Skip 10 seconds     Back  Family TV',KEYS=['1','2','3','4','5','6','7','8','9','Clear','0','Delete'];
-var view=null,video=null,note=null,hint=null,idle=null,done=false,run=0,abort=null,url='',info=null,pad=null,sel=4,digits='',retry=null,unlock=null;
+var view=null,video=null,note=null,hint=null,idle=null,done=false,run=0,abort=null,url='',info=null,pad=null,sel=4,digits='',retry=null;
 var S=g.crypto&&g.crypto.subtle;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
@@ -26,10 +26,7 @@ function askCode(say){clear();digits='';sel=4;var box=el('div','ru-lock'),row=el
 function mark(){pad.keys.forEach(function(b,i){b.classList.toggle('ru-sel',i===sel);});}
 function press(k){if(!pad||digits.length>=12)return;digits=k==='Clear'?'':k==='Delete'?digits.slice(0,-1):digits+k;
  pad.row.querySelectorAll('i').forEach(function(d,i){d.textContent=digits[i]||'';});pad.say.textContent='';if(digits.length<12)return;
- var mine=run,raw=null;pad.say.textContent='Checking…';derive(digits).then(function(r){raw=r;return keyFrom(r);}).then(function(k2){if(mine!==run)return;saved(to64(raw));go(k2);},function(){if(mine===run)askCode('That code did not work. Please try again.');});}
-
-// Another part of Family TV can ask for the code only (New Year does): then the film does not play.
-function go(key){var u=unlock;unlock=null;if(u){cleanup();u();}else film(key);}
+ var mine=run,raw=null;pad.say.textContent='Checking…';derive(digits).then(function(r){raw=r;return keyFrom(r);}).then(function(k2){if(mine!==run)return;saved(to64(raw));film(k2);},function(){if(mine===run)askCode('That code did not work. Please try again.');});}
 
 /* ── Film ── */
 // Fetches and unscrambles one part at a time, so the TV never holds the whole scrambled film as well.
@@ -49,12 +46,12 @@ function film(key){var mine=clear();abort=g.AbortController?new AbortController(
  }).catch(function(){if(mine===run)fail('The film did not load.',function(){film(key);});});}
 function play(){var v=video;done=false;note.textContent='';var p=v.play();if(p&&p.catch)p.catch(function(){if(v===video&&v.paused&&!v.error)note.textContent='Press OK to play';});}
 
-g.fosRoundupOpen=function(opts){unlock=opts&&opts.unlock||null;if(!view){view=el('section');view.id='view-roundup';document.body.appendChild(view);}var mine=clear();view.style.display='block';_inDestination=true;
+g.fosRoundupOpen=function(){if(!view){view=el('section');view.id='view-roundup';document.body.appendChild(view);}var mine=clear();view.style.display='block';_inDestination=true;
  if(!S){fail('This TV cannot open the film.',g.fosRoundupOpen);return;}
  note.textContent='One moment…';tell('Back  Family TV');
  fetch(BASE+'lock.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('missing');return r.json();}).then(function(j){if(mine!==run)return;info=j;var k=saved();
   if(!k){askCode();return;}
-  return keyFrom(b64(k)).then(function(key){if(mine===run)go(key);},function(){if(mine===run){saved('');askCode();}});
+  return keyFrom(b64(k)).then(function(key){if(mine===run)film(key);},function(){if(mine===run){saved('');askCode();}});
  }).catch(function(){if(mine===run)fail('The film did not load.',g.fosRoundupOpen);});};
 g.fosRoundupKey=function(k,c){if(!isOpen())return false;
  if(pad&&k==='Backspace'){press('Delete');return true;}

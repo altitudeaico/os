@@ -1,7 +1,7 @@
 /* New Year 2027 on Family TV: the opening with our characters, everyone's vision board, and the 2026 film.
-   Pictures are added from a phone (hub/newyear/) and are scrambled before they leave it; see newyear/boards.js. */
+   Pictures are added from a phone (hub/newyear/); no code is asked for. See newyear/boards.js. */
 (function(g){'use strict';
-var V=g.FOSBoards,PAGE='https://olatoyefamily.com/hub/newyear/',view=null,run=0,key=null,raw='',mode='',items=[],focus=[0,0],timers=[],poll=null,video=null,vurl='',chars={},cache={},order=[],show=null,rung=false;
+var V=g.FOSBoards,PAGE='https://olatoyefamily.com/hub/newyear/',view=null,run=0,key=null,mode='',items=[],focus=[0,0],timers=[],poll=null,video=null,vurl='',chars={},cache={},order=[],show=null,rung=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function who(id){return V.who.filter(function(w){return w.id===id;})[0];}
 function later(f,ms){var m=run;timers.push(setTimeout(function(){if(m===run)f();},ms));}
@@ -46,8 +46,8 @@ function mark(){view.querySelectorAll('.ny-tile').forEach(function(e,i){e.classL
 function act(){if(focus[0]===0){board(V.who[focus[1]].id);return;}var a=ACTS[focus[1]][0];if(a==='add')add();else if(a==='again')opening();else if(a==='all')board('');else{g._returnWorld={dest:'newyear',focus:'film'};cleanup();g.openDestinationNow('roundup2026','Look What We Made',{});}}
 
 /* ── Add from a phone ── */
-function qr(){var u=PAGE+'#k='+encodeURIComponent(raw),q=g.qrcode(0,'M');q.addData(u);q.make();var n=q.getModuleCount(),c=el('canvas','ny-qr'),z=10,x;c.width=c.height=(n+8)*z;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#1C1411';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*z,(r+4)*z,z,z);return c;}
-function add(){clear('add');var b=el('div','ny-add'),t=el('div');t.append(el('h1','','Add to your vision board'),steps(['Point your phone’s camera at the square.','Tap the link, then choose whose board it is.','Take a photo or pick one. It pops up here.']),el('p','ny-small','This square opens the boards, so only show it to people you want to have them.'));b.append(qr(),t);view.appendChild(b);hint('Back  Vision boards');}
+function qr(){var q=g.qrcode(0,'M');q.addData(PAGE);q.make();var n=q.getModuleCount(),c=el('canvas','ny-qr'),z=10,x;c.width=c.height=(n+8)*z;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#1C1411';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*z,(r+4)*z,z,z);return c;}
+function add(){clear('add');var b=el('div','ny-add'),t=el('div');t.append(el('h1','','Add to your vision board'),steps(['Point your phone’s camera at the square.','Tap the link, then choose whose board it is.','Take a photo or pick one. It pops up here.']));b.append(qr(),t);view.appendChild(b);hint('Back  Vision boards');}
 function steps(a){var o=el('ol');a.forEach(function(x){o.appendChild(el('li','',x));});return o;}
 
 /* ── One board, or every board in turn ── */
@@ -62,10 +62,7 @@ function paint(){var s=show,it=s.list[s.at],w=who(it.who),m=run,side=view.queryS
 function step(d){show.at=(show.at+d+show.list.length)%show.list.length;paint();}
 
 g.fosNewyearOpen=function(opts){opts=opts||{};if(!view){view=el('section');view.id='view-newyear';view.className='ny';document.body.appendChild(view);}clear('note');view.style.display='block';_inDestination=true;if(!V.able){message('This TV cannot open the boards.');return;}
- var m=run,s=V.saved();view.appendChild(el('div','ny-note ny-wait','2027'));
- V.lock().then(function(info){if(m!==run)return;if(!s)throw 0;return V.keyFrom(V.b64(s),info).then(function(k){if(m!==run)return;key=k;raw=s;watch();refresh().catch(function(){});if(opts.focus==='film'){focus=[1,0];hub();}else{focus=[0,0];opening();}},function(){throw 0;});}).catch(function(e){if(m!==run)return;if(e!==0){message('The boards did not load.');return;}
-  // This TV does not know the code yet: ask once, with the film's own number pad.
-  cleanup();g.fosRoundupOpen({unlock:function(){g.fosNewyearOpen(opts);}});});};
+ var m=run;V.key().then(function(k){if(m!==run)return;key=k;watch();refresh().catch(function(){});if(opts.focus==='film'){focus=[1,0];hub();}else{focus=[0,0];opening();}},function(){if(m===run)message('The boards did not load.');});};
 g.fosNewyearKey=function(k,c){if(!isOpen())return false;var ok=k==='Enter'||k==='OK'||c===13||c===23||c===66,x=k==='ArrowRight'||c===39?1:k==='ArrowLeft'||c===37?-1:0,y=k==='ArrowDown'||c===40?1:k==='ArrowUp'||c===38?-1:0;
  if(k==='Escape'||k==='GoBack'||k==='Backspace'||c===4||c===27||c===8||c===461){if(mode==='hub'||mode==='note'||mode==='opening')leave();else hub();return true;}
  if(mode==='opening'){if(ok)hub();}

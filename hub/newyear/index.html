@@ -22,9 +22,7 @@ h2{font-size:27px;margin:26px 0 12px;line-height:1.1}
 .big{display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;border-radius:16px;background:#f6b62f;color:#1c1411;font-size:22px;margin-bottom:10px;padding:10px 16px;text-align:center}
 .big.two{background:#fff1d8}.big:disabled{opacity:.45}
 label.big{cursor:pointer}label.big input{position:absolute;opacity:0;width:1px;height:1px}label.big:focus-within{outline:3px solid #fff;outline-offset:3px}
-textarea,#code{width:100%;border:0;border-radius:14px;background:#fff1d8;color:#1c1411;padding:14px 16px;font-size:18px}
-#code{font-size:28px;letter-spacing:.08em;text-align:center;margin:14px 0 12px}
-.words{margin-top:18px}.words label{display:block;font-weight:600;margin-bottom:8px}.words .big{margin-top:10px}
+textarea,.words{margin-top:18px}.words label{display:block;font-weight:600;margin-bottom:8px}.words .big{margin-top:10px}
 #say{position:fixed;left:18px;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:524px;margin:auto;background:#1c1411;color:#ffd36b;font-weight:600;text-align:center;padding:14px 16px;border-radius:14px;box-shadow:0 8px 30px #0008}#say:empty{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .it{position:relative;border-radius:14px;overflow:hidden;background:#083f3d;min-height:130px}.it img{display:block;width:100%;height:190px;object-fit:cover}
@@ -37,7 +35,6 @@ textarea,#code{width:100%;border:0;border-radius:14px;background:#fff1d8;color:#
 <main>
 <h1><i>2</i>0<i>2</i><i>7</i> Vision boards</h1>
 <p class="sub" id="sub">One moment…</p>
-<form id="lock" hidden><label for="code">Enter the family film code (12 numbers)</label><input id="code" inputmode="numeric" autocomplete="off" maxlength="16"><button class="big">Open the boards</button><p>Or scan the square on the TV: New Year 2027, then Add from your phone.</p></form>
 <div id="app" hidden>
 <div class="who" id="who" role="group" aria-label="Whose board"></div>
 <h2 id="name"></h2>
@@ -49,24 +46,19 @@ textarea,#code{width:100%;border:0;border-radius:14px;background:#fff1d8;color:#
 </div>
 <p id="say" role="status"></p>
 </main>
-<script src="/hub/newyear/boards.js?v=1"></script>
+<script src="/hub/newyear/boards.js?v=2"></script>
 <script>
 {
 const V=window.FOSBoards,$=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let key=null,info=null,who='',items=[],busy=0;const seen={};
+let key=null,who='',items=[],busy=0;const seen={};
 let sayT;const say=t=>{$('say').textContent=t;clearTimeout(sayT);if(!/…$/.test(t))sayT=setTimeout(()=>{$('say').textContent=''},5000)},W=()=>V.who.find(w=>w.id===who);
 const mine=()=>who==='family'?'our':W().name+'’s';
 async function start(){
- // The TV's square carries the key after the #, which browsers never send to a website. Take it, then hide it.
- const m=/^#k=(.+)$/.exec(location.hash);let raw=V.saved();
- if(m){try{raw=decodeURIComponent(m[1])}catch(e){}history.replaceState(null,'',location.pathname)}
+ if(location.hash)history.replaceState(null,'',location.pathname);
  if(!V.able){$('sub').textContent='This browser cannot open the boards. Please try Safari or Chrome.';return}
- try{info=await V.lock()}catch(e){$('sub').textContent='The boards did not load. Check your internet and refresh this page.';return}
- if(raw){try{key=await V.keyFrom(V.b64(raw),info);V.saved(raw)}catch(e){V.saved('')}}
- key?app():($('sub').textContent='These are just for our family.',$('lock').hidden=false);
+ try{key=await V.key()}catch(e){$('sub').textContent='The boards did not load. Please refresh this page.';return}
+ app();
 }
-$('lock').onsubmit=async e=>{e.preventDefault();const c=$('code').value.replace(/\D/g,'');if(c.length!==12){say('The code has 12 numbers.');return}say('Checking…');
- try{const raw=await V.fromCode(c,info);key=await V.keyFrom(raw,info);V.saved(V.to64(raw));$('lock').hidden=true;say('');app()}catch(x){say('That code did not work. Please try again.')}};
 function app(){$('sub').textContent='Whose board is it? Pictures pop up on the TV.';$('app').hidden=false;
  for(const w of V.who){const b=el('button');b.type='button';b.style.setProperty('--c',w.c);b.style.setProperty('--k',w.ink);b.dataset.w=w.id;const f=el('div','f'+(w.id==='family'?' all':''));
   for(const p of w.id==='family'?['daddy','mummy','elsie']:[w.id]){const i=el('img');i.alt='';f.append(i);(seen['c'+p]=seen['c'+p]||V.pack(key,p,'image/webp')).then(u=>{i.src=u},()=>{})}
